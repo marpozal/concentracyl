@@ -24,3 +24,4 @@ Si el portal cambia sus campos o devuelve datos raros, la actualización se para
 ## Privacidad
 
 Sin cookies ni analítica, y sin cargar nada de servidores de terceros: todo se sirve desde la propia web.
+Actualizado
