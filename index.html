@@ -457,8 +457,7 @@ const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 function syncControls() { $('fase').value = S.fase; ['supMin', 'supMax', 'yMin', 'yMax'].forEach((k) => ($(k).value = S[k])); renderEstados(); renderRanges(); }
 
 function initControls() {
-  $('metrics').innerHTML = METRICS.map(([k, l]) => `<button class="chip" type="button" data-m="${k}" aria-pressed="${S.metric === k}">${l}</button>`).join('');
-  $('metrics').addEventListener('click', (e) => { const b = e.target.closest('[data-m]'); if (!b) return; S.metric = b.dataset.m; renderMetrics(); renderMap(); });
+  $('metrics').addEventListener('click', (e) => { if (e.target.closest('[data-all]')) return closeProv(); const b = e.target.closest('[data-m]'); if (!b) return; S.metric = b.dataset.m; renderMetrics(); renderMap(); });
   $('fase').insertAdjacentHTML('beforeend', FC.map((l, k) => `<option value="${k}">${l}</option>`).join(''));
   $('fase').addEventListener('change', (e) => { S.fase = e.target.value; S.shown = 12; renderTable(); });
   $('estados').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.e) S.estado = b.dataset.e; else S.plazo = !S.plazo; S.shown = 12; renderEstados(); renderTable(); });
@@ -496,7 +495,10 @@ function initControls() {
 }
 
 function renderAll() { renderMetrics(); renderMap(); renderKPIs(); renderPlazos(); renderRecent(); renderEstados(); renderRanges(); renderTable(); renderStats(); renderCmpBar(); }
-function renderMetrics() { $('metrics').querySelectorAll('[data-m]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === S.metric)); }
+function renderMetrics() {
+  if (S.prov) { $('metrics').innerHTML = `<button class="chip" type="button" data-all aria-pressed="false">← Toda Castilla y León</button>`; return; }
+  $('metrics').innerHTML = METRICS.map(([k, l]) => `<button class="chip" type="button" data-m="${k}" aria-pressed="${S.metric === k}">${l}</button>`).join('');
+}
 function renderKPIs() {
   $('kCurso').textContent = fmt(S.zs.filter((z) => z.fase < 9).length);
   $('kSup').textContent = fmt(Object.values(byP).reduce((a, b) => a + b.sup, 0));
@@ -622,7 +624,7 @@ function openZone(i, push) {
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px"><strong>Fase ${z.fase + 1} de 10 · ${FC[z.fase]}</strong><span style="color:var(--mute)">${fdate(z.fecha)}</span></div>
       ${z.fase < 9 && z.y >= 1950 ? `<p class="since">En esta fase desde ${since(z.fecha)}, según la fecha del portal.</p>` : ''}
       <p style="margin:10px 0 0;font-size:15px;color:#4A463B">${FTXT[z.fase]}</p></div>
-    <div class="box"><div style="font-size:13px;color:var(--mute)">Qué se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>
+    ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>` : ''}
     <a class="off big" href="${esc(z.link)}" target="_blank" rel="noopener"><span>Ver documentos y planos en la ficha oficial de la Junta ↗</span><small>Memorias, bases, proyecto, planos y anuncios publicados por la Junta</small></a>
     <div class="facts"><div><small>Superficie</small><b>${fmt(z.sup)} ha</b></div><div><small>Propietarios</small><b>${fmt(z.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(z.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(z.fincas)}</b></div></div>
     ${inds ? `<div><h3 style="font-size:18px;margin:0 0 6px">Indicadores <span style="font:13px 'Source Sans 3',sans-serif;color:var(--mute)">(calculados con los datos del portal)</span></h3><table class="t fi"><tbody>${inds}</tbody></table></div>` : ''}
@@ -655,7 +657,7 @@ function fromHash() { const m = /^#zona-(\w+)$/.exec(location.hash); if (m && by
 function renderCmpBar() { $('cmpN').textContent = S.cmp.length + ' de 3 zonas para comparar'; $('cmpbar').classList.toggle('open', S.cmp.length > 0); }
 function openCmp() {
   $('cmpGrid').innerHTML = S.cmp.map((i) => { const z = S.zs[i], f = ficha(z); const r = (k) => { const v = zoneInd(z, IND.find((d) => d.k === k)); return v == null ? '—' : fmtD(v, k === 'red' ? 0 : 1) + (k === 'red' ? ' %' : ''); };
-    return `<div>${zA(z, null, 'zlink')}<div style="color:var(--mute)">${esc(S.pn[z.prov])}</div><div><strong>Fase:</strong> ${FC[z.fase]} (${fdate(z.fecha)})</div><div><strong>Presentar:</strong> ${DOCS[z.doc]} · ${f.plazoTxt}</div><div><strong>Superficie:</strong> ${fmt(z.sup)} ha</div><div><strong>Propietarios:</strong> ${fmt(z.prop)}</div><div><strong>Parcelas → fincas:</strong> ${fmt(z.parc)} → ${fmt(z.fincas)}</div><div><strong>Hectáreas por propietario:</strong> ${r('haProp')}</div><div><strong>Reducción de parcelas:</strong> ${r('red')}</div></div>`; }).join('');
+    return `<div>${zA(z, null, 'zlink')}<div style="color:var(--mute)">${esc(S.pn[z.prov])}</div><div><strong>Fase:</strong> ${FC[z.fase]} (${fdate(z.fecha)})</div>${f.d != null && f.d >= 0 ? `<div><strong>Plazo abierto:</strong> ${DOCS[z.doc]} · ${f.plazoTxt}</div>` : ''}<div><strong>Superficie:</strong> ${fmt(z.sup)} ha</div><div><strong>Propietarios:</strong> ${fmt(z.prop)}</div><div><strong>Parcelas → fincas:</strong> ${fmt(z.parc)} → ${fmt(z.fincas)}</div><div><strong>Hectáreas por propietario:</strong> ${r('haProp')}</div><div><strong>Reducción de parcelas:</strong> ${r('red')}</div></div>`; }).join('');
   $('modal').hidden = false; $('cmpClose').focus();
 }
 
@@ -675,17 +677,17 @@ function renderProvPanel() {
   const id = S.prov, t = today(), b = byP[id];
   const zs = S.zs.filter((z) => z.prov === id && z.fase < 9).sort((a, c) => ((c.plazo && c.plazo >= t) - (a.plazo && a.plazo >= t)) || c.fase - a.fase || a.titulo.localeCompare(c.titulo));
   const nPl = zs.filter((z) => z.plazo && z.plazo >= t).length;
-  $('pPanel').innerHTML = `<div class="phead"><button class="back" type="button" data-back>← Toda Castilla y León</button><span class="serif" style="font-size:26px">${esc(S.pn[id])}</span></div>
+  $('pPanel').innerHTML = `<div class="phead"><span class="serif" style="font-size:26px">${esc(S.pn[id])}</span></div>
     <div class="pstats"><div><strong>${fmt(b.curso)}</strong>en curso</div><div><strong>${nPl}</strong>con plazo abierto</div><div><strong>${fmt(b.sup)}</strong>hectáreas</div><div><strong>${fmt(b.prop)}</strong>propietarios</div></div>
     <h3>Zonas en curso</h3><p class="cap" style="margin:0">Primero las que tienen plazo abierto; después, de la fase más avanzada a la menos.</p>
     <ul class="zl">${zs.slice(0, provShown).map(zItem).join('')}</ul>
     ${zs.length > provShown ? `<button class="lnk" type="button" data-more>Ver ${Math.min(20, zs.length - provShown)} más de ${fmt(zs.length)}</button>` : ''}
     <p style="margin:10px 0 0;font-size:14px"><a href="#buscar">Ver también las finalizadas en la tabla</a></p>`;
 }
-function setProv(id) { S.prov = id; S.shown = 12; provShown = 10; renderTable(); renderMap(); renderProvPanel(); $('pPanel').hidden = false; $('hint').textContent = 'Pulsa otra provincia para cambiar'; }
-function openProv(id) { const first = !S.prov; setProv(id); if (first) $('pPanel').scrollIntoView({ behavior: smooth(), block: 'start' }); }
+function setProv(id) { S.prov = id; S.shown = 12; provShown = 10; renderTable(); renderMetrics(); renderMap(); renderProvPanel(); $('pPanel').hidden = false; $('hint').textContent = 'Pulsa otra provincia para cambiar'; }
+function openProv(id) { const first = !S.prov; setProv(id); if (first) $('metrics').scrollIntoView({ behavior: smooth(), block: 'start' }); }
 function closeProv() {
-  S.prov = null; S.shown = 12; renderTable(); renderMap();
+  S.prov = null; S.shown = 12; renderTable(); renderMetrics(); renderMap();
   $('pPanel').hidden = true; $('hint').textContent = 'Pulsa una provincia para ver sus zonas en curso';
 }
 }
