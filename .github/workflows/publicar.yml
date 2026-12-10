@@ -1,0 +1,53 @@
+name: Actualizar y publicar
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 5 * * *"   # todos los días a las 5:37 UTC (6:37 en Madrid en invierno)
+  workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar y preparar los datos del portal
+        run: python3 scripts/actualizar.py
+
+      - name: Guardar los datos si han cambiado
+        run: |
+          if git diff --quiet -- data/zonas.json; then
+            echo "Sin cambios en los datos."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/zonas.json
+            git commit -m "Datos del portal actualizados"
+            git push
+          fi
+
+      - name: Preparar la web
+        run: |
+          mkdir -p _site
+          cp -r index.html robots.txt favicon.svg data fonts _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
