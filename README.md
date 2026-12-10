@@ -1,0 +1,26 @@
+# Concentra CyL
+
+Web de las zonas de concentración parcelaria de Castilla y León con los datos abiertos de la Junta. Se actualiza sola cada día y se publica gratis en GitHub Pages, en una dirección del tipo `https://TU_USUARIO.github.io/concentracyl/`.
+
+## Qué hay en la carpeta
+
+- `index.html`: la web entera (diseño, buscador, mapa, fichas, estadísticas).
+- `data/zonas.json`: las zonas, generado por `scripts/actualizar.py`. No lo edites a mano.
+- `data/provincias-dibujo.json`: el mapa de provincias, hecho con los límites municipales de la Junta de Castilla y León (CC BY 4.0).
+- `fonts/`: las tipografías, alojadas aquí para no depender de servidores de terceros.
+- `.github/workflows/publicar.yml`: cada día a las 6:37 (hora de Madrid en invierno) descarga los datos del portal, guarda los cambios y publica la web. También se ejecuta al subir cambios.
+
+## Puesta en marcha (una vez)
+
+1. En GitHub, crea un repositorio **público** llamado, por ejemplo, `concentracyl` (con la cuenta gratuita, GitHub Pages solo funciona en repositorios públicos).
+2. Sube todo el contenido de esta carpeta, incluida la carpeta `.github`. Los pasos detallados están en el PDF «Guía de publicación en GitHub».
+3. En el repositorio: **Settings › Pages › Build and deployment › Source: GitHub Actions**.
+4. Pestaña **Actions** › «Actualizar y publicar» › **Run workflow**. En un par de minutos la web estará en `https://TU_USUARIO.github.io/concentracyl/`.
+
+## Si algo falla
+
+Si el portal cambia sus campos o devuelve datos raros, la actualización se para sin tocar la web publicada y GitHub te avisa por email de que la ejecución ha fallado. La web sigue mostrando los últimos datos buenos.
+
+## Privacidad
+
+Sin cookies ni analítica, y sin cargar nada de servidores de terceros: todo se sirve desde la propia web.
