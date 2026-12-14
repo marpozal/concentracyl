@@ -345,6 +345,7 @@ button,input,select{font:inherit;color:inherit}
         <li>Un 0 en propietarios, parcelas o fincas se trata como «sin dato» y se muestra como «—»: casi siempre corresponde a zonas en solicitud que aún no tienen esas cifras. No cuenta en medias ni indicadores. En la ficha y en el CSV se conserva el 0 del portal.</li>
         <li>Los días que quedan de plazo son días naturales hasta la fecha fin de plazo que publica el portal. Si el plazo se cuenta en días hábiles, la cifra puede no coincidir: confírmala siempre en la ficha oficial.</li>
         <li>«En curso» son las zonas en cualquier fase anterior a «Finalizada».</li>
+        <li>Al filtrar por superficie o por año, las zonas que no tienen ese dato dejan de aparecer; con el filtro sin tocar sí aparecen.</li>
       </ul>
       <h3>Datos dudosos</h3>
       <ul>
@@ -513,9 +514,10 @@ function zoneInd(z, ind) { if (/[sd]/.test(z.excl)) return null; const x = ind.n
 const nameMatch = (n, q) => !q || n.includes(q);
 function filtered() {
   const q = norm(S.q.trim()), t = today();
+  const supOn = S.supMin > 0 || S.supMax < 35000, yOn = S.yMin > 1950 || S.yMax < 2026; // con un filtro activo, las zonas sin ese dato no salen
   return S.zs.filter((z) => (!S.prov || z.prov === S.prov) && nameMatch(z.n, q) && (S.fase === '' || z.fase === +S.fase) &&
     (S.estado === 'todas' || (S.estado === 'curso' ? z.fase < 9 : z.fase === 9)) && (!S.plazo || (z.plazo && z.plazo >= t)) &&
-    (z.sup == null || (z.sup >= S.supMin && (S.supMax >= 35000 || z.sup <= S.supMax))) && (z.y >= S.yMin || z.y < 1950) && z.y <= S.yMax);
+    (z.sup == null ? !supOn : z.sup >= S.supMin && (S.supMax >= 35000 || z.sup <= S.supMax)) && (!(z.y >= 1950) ? !yOn : z.y >= S.yMin && z.y <= S.yMax));
 }
 const plazosHoy = () => { const t = today(); return S.zs.filter((z) => z.plazo && z.plazo >= t).sort((a, b) => (a.plazo < b.plazo ? -1 : 1)); };
 
