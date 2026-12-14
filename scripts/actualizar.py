@@ -42,6 +42,48 @@ def fallo(msg):
     sys.exit(1)
 
 
+CAMBIOS = os.path.join(os.path.dirname(__file__), "..", "data", "cambios.json")
+VIGILAR = ["titulo", "fase", "doc", "plazo", "sup", "prop", "parc", "fincas"]
+
+
+def registrar_cambios(viejo, nuevo):
+    """Compara los datos de ayer con los de hoy y añade las diferencias a data/cambios.json.
+
+    Es el historial de la web: el portal solo da la foto del día, así que cada cambio
+    (fase, plazo, cifras, zonas nuevas o retiradas) se guarda aquí con su fecha.
+    """
+    from datetime import datetime, timezone
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    def por_id(d):
+        c = d["cols"]
+        return {str(r[c.index("id")]): dict(zip(c, r)) for r in d["zonas"]}
+
+    a, b = por_id(viejo), por_id(nuevo)
+    nuevos = []
+    for i, z in b.items():
+        if i not in a:
+            nuevos.append({"f": hoy, "id": i, "t": "nueva", "a": z["titulo"]})
+            continue
+        for k in VIGILAR:
+            if a[i].get(k) != z.get(k):
+                nuevos.append({"f": hoy, "id": i, "t": k, "de": a[i].get(k), "a": z.get(k)})
+    for i, z in a.items():
+        if i not in b:
+            nuevos.append({"f": hoy, "id": i, "t": "retirada", "de": z["titulo"]})
+    if not nuevos:
+        return
+    try:
+        with open(CAMBIOS, encoding="utf-8") as f:
+            hist = json.load(f)
+    except FileNotFoundError:
+        hist = {"desde": hoy, "cambios": []}
+    hist["cambios"].extend(nuevos)
+    with open(CAMBIOS, "w", encoding="utf-8") as f:
+        json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"{len(nuevos)} cambios añadidos a data/cambios.json")
+
+
 def main():
     if "--archivo" in sys.argv:
         with open(sys.argv[sys.argv.index("--archivo") + 1], encoding="utf-8") as f:
@@ -94,6 +136,8 @@ def main():
     if nuevo == viejo:
         print("Sin cambios en el portal.")
         return
+    if viejo:
+        registrar_cambios(json.loads(viejo), salida)
     with open(SALIDA, "w", encoding="utf-8") as f:
         f.write(nuevo)
     print(f"data/zonas.json actualizado: {len(filas)} zonas, última actualización del portal {salida['actualizado']}"
