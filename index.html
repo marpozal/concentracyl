@@ -137,8 +137,15 @@ button,input,select{font:inherit;color:inherit}
 .plist{display:flex;flex-wrap:wrap;gap:16px}
 .pcard{flex:1 1 260px;text-align:left;background:#3A3830;border:1px solid #57533F;border-radius:6px;padding:18px 20px;color:var(--bg);text-decoration:none;display:flex;gap:18px;align-items:center;transition:background .2s}
 .pcard:hover{background:#45423A;color:var(--bg)}
-.pcard .n{font-family:Fraunces,Georgia,serif;font-size:44px;font-weight:700;color:#F0B862;line-height:1}
-.pcard strong{display:block;font-size:17px}.pcard small{display:block;font-size:13px;color:var(--line)}
+.pcard{align-items:stretch}
+.pcard .cd{flex:0 0 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid #F0B862;border-radius:6px;padding:8px 4px;color:#F0B862;text-align:center}
+.pcard .cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#F0B862;line-height:1.1}
+.pcard .cd b{font-family:Fraunces,Georgia,serif;font-size:32px;font-weight:700;line-height:1}
+.pcard .cd.urg{background:#F0B862;color:#2B2924}.pcard .cd.urg small{color:#2B2924}
+.pcard .cd.hoy b{font-size:19px;line-height:1.15}
+.pcard .tx{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.pcard strong{display:block;font-size:17px;line-height:1.25}.pcard small{display:block;font-size:13px;color:var(--line)}
+.pcard .pz{font-size:14px;margin-top:4px}.pcard .pz em{font-style:normal;color:#F0B862;font-weight:600}
 .venc h3{font-size:18px;margin:0 0 6px;color:var(--bg)}
 .venc ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .venc a{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #4A473D;color:var(--bg);text-decoration:none;font-size:15px}
@@ -548,7 +555,10 @@ function renderMap() {
 }
 function renderPlazos() {
   const ps = plazosHoy();
-  $('plist').innerHTML = ps.length ? ps.map((z) => { const d = daysTo(z.plazo); return zA(z, `<span class="n">${d}</span><span><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])} · ${FC[z.fase]}</small><span style="font-size:13px">${d === 1 ? 'día' : 'días'} para ${DOCS[z.doc]} · hasta el ${fdate(z.plazo)}</span></span>`, 'pcard'); }).join('')
+  $('plist').innerHTML = ps.length ? ps.map((z) => { const d = daysTo(z.plazo);
+    const cd = d <= 0 ? `<span class="cd urg hoy" aria-label="Último día de plazo"><small>Último</small><b>día</b></span>`
+      : `<span class="cd${d <= 3 ? ' urg' : ''}" aria-label="Quedan ${d} ${d === 1 ? 'día' : 'días'} de plazo"><small>${d === 1 ? 'Queda' : 'Quedan'}</small><b>${d}</b><small>${d === 1 ? 'día' : 'días'}</small></span>`;
+    return zA(z, `${cd}<span class="tx"><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])} · ${FC[z.fase]}</small><span class="pz">Plazo para <em>${DOCS[z.doc].toLowerCase()}</em><br>hasta el ${fdate(z.plazo)}</span></span>`, 'pcard'); }).join('')
     : '<p style="margin:0;color:var(--line)">Hoy no hay ningún plazo abierto según el portal.</p>';
   const t = today(), from = daysAgo(30);
   const v = S.zs.filter((z) => z.plazo && z.plazo < t && z.plazo >= from).sort((a, b) => (a.plazo > b.plazo ? -1 : 1));
