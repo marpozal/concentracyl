@@ -26,3 +26,4 @@ Si el portal cambia sus campos o devuelve datos raros, la actualización se para
 Sin cookies ni analítica, y sin cargar nada de servidores de terceros: todo se sirve desde la propia web.
 Actualizado
 Publicación 14/12/2026
+Datos comprobados el 14/12/2026
