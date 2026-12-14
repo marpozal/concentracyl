@@ -404,6 +404,20 @@ const IND = [
   { k: 'red', l: '% de reducción de parcelas', d: 'Cuánto baja el número de fincas respecto a las parcelas de partida. Solo zonas con fincas resultantes.', dec: 0, pct: true, num: (z) => z.parc - z.fincas, den: (z) => z.parc },
   { k: 'parcFinca', l: 'Parcelas por finca', d: 'Parcelas antiguas que agrupa de media cada finca nueva. Solo zonas con fincas resultantes.', dec: 1, num: (z) => z.parc, den: (z) => z.fincas }];
 const $ = (id) => document.getElementById(id);
+// Títulos: los que el portal da en mayúsculas se muestran como «Villaviudas de Cerrato II»; el original se ve en la ficha
+const MINUS = new Set(['de', 'del', 'la', 'las', 'los', 'el', 'y', 'e', 'en', 'a', 'o', 'u', 'con', 'por', 'sin', 'al']);
+const ROMANO = /^(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii|xiii|xiv|xv)$/;
+const nice = (t) => {
+  if (t !== t.toUpperCase()) return t;
+  let n = 0;
+  return t.toLowerCase().replace(/[\p{L}\d]+/gu, (w, off, s) => {
+    const first = n++ === 0, before = s.slice(0, off).trimEnd().slice(-1);
+    if (ROMANO.test(w)) return w.toUpperCase();
+    if (!first && MINUS.has(w) && !/[,(\-–]/.test(before)) return w;
+    if (w.length === 1) return w.toUpperCase();
+    return w[0].toUpperCase() + w.slice(1);
+  });
+};
 const OFICIAL = /^https:\/\/([a-z0-9-]+\.)*jcyl\.es(\/|$)/i; // solo enlaces a webs de la Junta
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('es-ES'));
@@ -426,7 +440,7 @@ Promise.all([fetch('data/zonas.json').then((r) => r.json()), fetch('data/provinc
   .then(([d, g]) => {
     ORIG = { fases: d.fases, docs: d.docs };
     const c = d.cols;
-    S.zs = d.zonas.map((r, i) => { const o = { i }; c.forEach((k, j) => (o[k] = r[j])); o.n = norm(o.titulo); o.y = +String(o.fecha).slice(0, 4); o.link = (OFICIAL.test(o.enlace || '') ? o.enlace : '') || d.enlaceBase.replace('{id}', encodeURIComponent(o.id)); return o; });
+    S.zs = d.zonas.map((r, i) => { const o = { i }; c.forEach((k, j) => (o[k] = r[j])); o.orig = o.titulo; o.titulo = nice(o.titulo); o.portal = { sup: o.sup, prop: o.prop, parc: o.parc, fincas: o.fincas }; ['sup', 'prop', 'parc', 'fincas'].forEach((k) => { if (o[k] === 0) o[k] = null; }); o.n = norm(o.titulo); o.y = +String(o.fecha).slice(0, 4); o.link = (OFICIAL.test(o.enlace || '') ? o.enlace : '') || d.enlaceBase.replace('{id}', encodeURIComponent(o.id)); return o; });
     S.zs.forEach((z) => (byId[z.id] = z.i));
     S.geo = g; g.provincias.forEach((p) => (S.pn[p.id] = p.nombre));
     $('stamp').textContent = 'Última actualización del portal: ' + fdate(d.actualizado);
@@ -706,9 +720,9 @@ function openZone(i, push) {
 function portalHtml(z) {
   const v = (x) => (x == null || x === '' ? '<span style="color:var(--mute)">Sin dato</span>' : esc(x));
   const n = (x) => (x == null ? v(x) : esc(fmt(x)));
-  const rows = [['Nombre de la zona', v(z.titulo)], ['Provincia', v(S.pn[z.prov])], ['Fase', v(ORIG.fases[z.fase])], ['Fecha de aprobación', v(fdate(z.fecha))],
-    ['Documento a presentar', v(ORIG.docs[z.doc])], ['Fecha fin de plazo', z.plazo ? v(fdate(z.plazo)) : v(null)], ['Superficie', n(z.sup)], ['Propietarios', n(z.prop)],
-    ['Parcelas', n(z.parc)], ['Fincas', n(z.fincas)], ['Identificador', v(z.id)], ['Actualización de metadatos', v(fdate(z.act))],
+  const rows = [['Nombre de la zona', v(z.orig)], ['Provincia', v(S.pn[z.prov])], ['Fase', v(ORIG.fases[z.fase])], ['Fecha de aprobación', v(fdate(z.fecha))],
+    ['Documento a presentar', v(ORIG.docs[z.doc])], ['Fecha fin de plazo', z.plazo ? v(fdate(z.plazo)) : v(null)], ['Superficie', n(z.portal.sup)], ['Propietarios', n(z.portal.prop)],
+    ['Parcelas', n(z.portal.parc)], ['Fincas', n(z.portal.fincas)], ['Identificador', v(z.id)], ['Actualización de metadatos', v(fdate(z.act))],
     ['Enlace al contenido', `<a href="${esc(z.link)}" target="_blank" rel="noopener" style="overflow-wrap:anywhere">${esc(z.link)}</a>`]];
   return `<div><h3 style="font-size:18px;margin:0 0 4px">Datos del portal de datos abiertos</h3><p class="cap" style="margin:0 0 6px">Todos los campos que publica la Junta para esta zona, tal cual.</p><table class="t pd"><tbody>${rows.map(([k, x]) => `<tr><th scope="row">${k}</th><td>${x}</td></tr>`).join('')}</tbody></table></div>`;
 }
@@ -731,7 +745,7 @@ function openCmp() {
 /* CSV */
 function downloadCSV() {
   const h = ['Zona', 'Provincia', 'Fase', 'Fecha', 'Fin de plazo', 'Superficie (ha)', 'Propietarios', 'Parcelas', 'Fincas', 'Ficha oficial'];
-  const L = [h.join(';')].concat(filtered().map((z) => [z.titulo, S.pn[z.prov], FC[z.fase], z.fecha, z.plazo || '', z.sup ?? '', z.prop ?? '', z.parc ?? '', z.fincas ?? '', z.link].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(';')));
+  const L = [h.join(';')].concat(filtered().map((z) => [z.orig, S.pn[z.prov], FC[z.fase], z.fecha, z.plazo || '', z.portal.sup ?? '', z.portal.prop ?? '', z.portal.parc ?? '', z.portal.fincas ?? '', z.link].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(';')));
   L.push('', '"Fuente: Junta de Castilla y León · Datos abiertos · Concentración Parcelaria (CC BY 4.0)"');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
   a.download = 'concentracion-parcelaria-cyl.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
