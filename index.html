@@ -41,7 +41,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <header class="wrap top">
   <a class="brand" href="./">Concentra<span> CyL</span></a>
-  <nav class="nav" aria-label="Secciones"><a href="#buscar">Buscar zonas</a><a href="#plazos">Plazos abiertos</a><a href="#cifras">Cifras</a><a href="#limites">Lo que esta web no sabe</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#buscar">Buscar zonas</a><a href="#plazos">Plazos abiertos</a><a href="#cifras">Cifras</a><a href="#metodologia">Metodología</a><a href="#limites">Lo que esta web no sabe</a></nav>
   <div class="stamp" id="stamp">Cargando datos…</div>
 </header>
 
@@ -215,6 +215,14 @@ button,input,select{font:inherit;color:inherit}
 .dubl label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px;font-weight:600}.dubl input{width:18px;height:18px;accent-color:var(--ink)}
 .sumbox{width:22px;height:22px;accent-color:var(--ink)}
 #tbl{min-width:1080px}
+.metodo{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:24px 40px}
+.metodo>h2{flex:0 1 300px;font-size:32px;margin:0;line-height:1.1}.metodo>div{flex:1 1 560px;max-width:760px}
+.metodo .lead{font-size:17px;margin:0 0 8px}.metodo h3{font-size:19px;margin:22px 0 6px}.metodo ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px}
+#informe{display:none;font-size:12pt;color:#000}
+#informe h1{font-family:Fraunces,Georgia,serif;font-size:24pt;margin:0 0 2pt}#informe h2{font-size:14pt;margin:16pt 0 4pt;break-after:avoid}
+#informe table{width:100%;border-collapse:collapse;font-size:10pt}#informe th,#informe td{border-bottom:1px solid #999;padding:3pt 4pt;text-align:left;vertical-align:top}
+#informe td.num,#informe th.num{text-align:right}#informe tr{break-inside:avoid}#informe .ik{display:grid;grid-template-columns:repeat(4,1fr);gap:6pt;margin-top:8pt}
+#informe .ik div{border:1px solid #999;padding:5pt}#informe .ik b{display:block;font-size:15pt}#informe .pie{margin-top:16pt;font-size:9pt;color:#333}
 .fnote{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#EBE4D2;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:14px;animation:rise .4s ease both}
 </style>
 <section class="wrap sec" id="buscar">
@@ -314,13 +322,49 @@ button,input,select{font:inherit;color:inherit}
 </section>
 <div class="ctip" id="ctip" hidden></div>
 
+<section id="metodologia">
+  <div class="wrap metodo">
+    <h2>Metodología</h2>
+    <div>
+      <p class="lead">Todo lo que muestra la web sale de un único conjunto de datos abiertos de la Junta, «Concentración Parcelaria». No se añade información de otras fuentes, salvo el dibujo de las provincias.</p>
+      <h3>Cómo se actualizan los datos</h3>
+      <ul>
+        <li>Cada día a las 6:37 se descarga el conjunto completo desde la API del portal.</li>
+        <li>Antes de publicar se comprueba que llegan más de 2.500 zonas, que están todos los campos y que provincias, fases y documentos tienen valores conocidos. Si algo falla, no se publica y se mantienen los datos del día anterior.</li>
+        <li>Desde el 14/12/2026 se guarda cada día qué ha cambiado respecto al anterior (fase, plazo, cifras, zonas nuevas o retiradas). El portal solo ofrece la foto del día.</li>
+      </ul>
+      <h3>Cómo se presentan</h3>
+      <ul>
+        <li>Los nombres que el portal da en mayúsculas se muestran en minúsculas con iniciales. El nombre original aparece en la ficha de cada zona y en el CSV.</li>
+        <li>Un 0 en propietarios, parcelas o fincas se trata como «sin dato» y se muestra como «—»: casi siempre corresponde a zonas en solicitud que aún no tienen esas cifras. No cuenta en medias ni indicadores. En la ficha y en el CSV se conserva el 0 del portal.</li>
+        <li>Los días que quedan de plazo son días naturales hasta la fecha fin de plazo que publica el portal. Si el plazo se cuenta en días hábiles, la cifra puede no coincidir: confírmala siempre en la ficha oficial.</li>
+        <li>«En curso» son las zonas en cualquier fase anterior a «Finalizada».</li>
+      </ul>
+      <h3>Datos dudosos</h3>
+      <ul>
+        <li>Superficie mayor de 100.000 ha: se considera un error del portal, porque ninguna zona puede ocupar tanto.</li>
+        <li>Fecha anterior a 1950: se considera errónea y la zona no aparece en los gráficos por año.</li>
+        <li>Zonas cuyo nombre dice «actualmente incluida» en otra: sus cifras pueden estar contadas dos veces.</li>
+        <li>Las zonas con superficie imposible o incluidas en otra se muestran con su aviso, pero no se suman en los totales de portada, mapa, estadísticas e indicadores. En las sumas de la tabla se incluyen y se pueden descartar una a una.</li>
+      </ul>
+      <h3>Indicadores</h3>
+      <ul>
+        <li><strong>Hectáreas por propietario:</strong> superficie entre propietarios.</li>
+        <li><strong>Parcelas por propietario:</strong> parcelas aportadas entre propietarios.</li>
+        <li><strong>% de reducción de parcelas:</strong> (parcelas − fincas) entre parcelas, por 100. Solo zonas con fincas resultantes.</li>
+        <li><strong>Parcelas por finca:</strong> parcelas aportadas entre fincas resultantes. Solo zonas con fincas resultantes.</li>
+        <li>Los valores de provincia y de Castilla y León se calculan sumando numeradores y denominadores de las zonas válidas, no promediando las zonas. Así una zona pequeña no pesa lo mismo que una grande.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <section id="limites" style="background:#E9E2CF">
   <div class="wrap" style="padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:40px">
     <h2 style="flex:0 1 300px;font-size:32px;margin:0;line-height:1.1">Lo que esta web no sabe</h2>
     <ul style="flex:1 1 560px;margin:0;padding-left:20px;display:grid;gap:10px;font-size:16px">
       <li>Los datos no indican el municipio ni la localización de cada zona, así que el mapa solo puede mostrarlas por provincia.</li>
       <li id="exclLi">No se suman en los totales las zonas con datos que parecen erróneos o que están incluidas en otra zona.</li>
-      <li>Cada zona trae solo su fase actual y una fecha; no hay historial de fases.</li>
+      <li>Cada zona trae solo su fase actual y una fecha. La web guarda los cambios desde el 14/12/2026; antes de esa fecha no hay historial.</li>
       <li>Los plazos son los que publica el portal. Confírmalos siempre en la ficha oficial de la zona.</li>
       <li>Las explicaciones de cada fase son orientativas y no sustituyen a la información oficial.</li>
       <li>La superficie se muestra en hectáreas, como entendemos que la publica el portal.</li>
@@ -328,6 +372,7 @@ button,input,select{font:inherit;color:inherit}
   </div>
 </section>
 </main>
+<div id="informe" aria-hidden="true"></div>
 
 <footer class="wrap" style="padding-top:28px;padding-bottom:48px;font-size:13px;color:var(--mute);display:grid;gap:8px">
   <p style="margin:0">Proyecto independiente con datos abiertos de la Junta de Castilla y León. No es una web oficial. Sin cookies ni analítica, y sin cargar nada de servidores de terceros.</p>
@@ -360,7 +405,7 @@ button,input,select{font:inherit;color:inherit}
 .since{margin:8px 0 0;font-size:14px;font-weight:600;color:#8A4E0C}
 .t.fi{font-size:14px}.t.fi th{font-size:14px;color:var(--ink);border-bottom:1px solid var(--soft);font-weight:400;white-space:normal}.t.fi td{padding:8px 10px;font-size:13px;color:var(--mute)}.t.fi td.num{color:var(--ink);font-size:15px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;font-size:13px}.meta dt{color:var(--mute)}.meta dd{margin:0;font-weight:600}
-@media print{body>*:not(#drawer){display:none!important}.drawer{position:static!important;transform:none!important;visibility:visible!important;box-shadow:none!important;width:auto!important;height:auto!important;overflow:visible!important}.noprint{display:none!important}.off{border:1px solid #000;color:#000!important;background:none!important}.dz{padding:0}}
+@media print{body:not(.pp)>*:not(#drawer){display:none!important}body.pp>*:not(#informe){display:none!important}body.pp #informe{display:block!important}.drawer{position:static!important;transform:none!important;visibility:visible!important;box-shadow:none!important;width:auto!important;height:auto!important;overflow:visible!important}.noprint{display:none!important}.off{border:1px solid #000;color:#000!important;background:none!important}.dz{padding:0}}
 .off.big{flex-direction:column;gap:2px;padding:12px 16px;text-align:center;min-height:64px}.off.big small{font-weight:400;font-size:13px;opacity:.85}
 .t.pd{font-size:14px}.t.pd th{font-size:13px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--soft);white-space:normal;width:42%;vertical-align:top;padding:8px 10px 8px 0}.t.pd td{padding:8px 0;font-size:14px}
 .cmpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -519,7 +564,7 @@ function initControls() {
   $('tq').addEventListener('input', (e) => { S.q = e.target.value; $('q').value = S.q; S.shown = 12; renderTable(); });
   const togOff = (e) => { const s = e.target.closest('[data-s]'); if (!s) return; const i = +s.dataset.s; s.checked ? S.off.delete(i) : S.off.add(i); renderTable(); };
   $('sums').addEventListener('change', togOff); $('rows').addEventListener('change', togOff);
-  $('sums').addEventListener('click', (e) => { if (e.target.id === 'offClear') { S.off.clear(); renderTable(); } });
+  $('sums').addEventListener('click', (e) => { if (e.target.id === 'offClear') { S.off.clear(); renderTable(); } if (e.target.id === 'sumCsv') csvOf(filtered().filter((z) => !S.off.has(z.i)), 'zonas-sumadas.csv'); });
   $('rows').addEventListener('change', (e) => { const c = e.target.closest('[data-c]'); if (!c) return; const i = +c.dataset.c; if (c.checked) { if (S.cmp.length >= 3) { c.checked = false; return; } S.cmp.push(i); } else S.cmp = S.cmp.filter((x) => x !== i); renderCmpBar(); });
   $('moreBtn').addEventListener('click', () => { S.shown += 24; renderTable(); });
   $('recBtn').addEventListener('click', () => { S.recShown += 16; renderRecent(); });
@@ -532,7 +577,7 @@ function initControls() {
   $('cmpOpen').addEventListener('click', openCmp); $('cmpClose').addEventListener('click', () => ($('modal').hidden = true));
   $('modal').addEventListener('click', (e) => { if (e.target === $('modal')) $('modal').hidden = true; });
   $('cmpClear').addEventListener('click', () => { S.cmp = []; renderCmpBar(); renderTable(); });
-  $('pPanel').addEventListener('click', (e) => { if (e.target.closest('[data-back]')) return closeProv(); if (e.target.closest('[data-more]')) { provShown += 20; renderProvPanel(); } });
+  $('pPanel').addEventListener('click', (e) => { if (e.target.closest('[data-back]')) return closeProv(); if (e.target.closest('[data-more]')) { provShown += 20; renderProvPanel(); } if (e.target.closest('[data-informe]')) printInforme(S.prov); });
   $('fMode').innerHTML = [['n', 'Número de zonas'], ['p', '% de cada provincia']].map(([k, l]) => `<button class="chip" type="button" data-fm="${k}" aria-pressed="${S.fMode === k}">${l}</button>`).join('');
   $('fMode').addEventListener('click', (e) => { const b = e.target.closest('[data-fm]'); if (!b) return; S.fMode = b.dataset.fm; $('fMode').querySelectorAll('[data-fm]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.fm === S.fMode)); renderFunnel(); });
   $('fFin').addEventListener('change', (e) => { S.fFin = e.target.checked; renderFunnel(); });
@@ -631,8 +676,9 @@ function renderSums(list) {
   const pr = provsAZ().filter((id) => P[id]).map((id) => `<tr><td>${esc(S.pn[id])}</td><td class="num">${fmt(P[id].n)}</td><td class="num">${fmt(Math.round(P[id].sup))}</td></tr>`).join('');
   const fr = FC.map((l, k) => (F[k].n ? `<tr><td>${l}</td><td class="num">${fmt(F[k].n)}</td><td class="num">${fmt(Math.round(F[k].sup))}</td></tr>` : '')).join('');
   $('sums').innerHTML = `<div class="sh"><strong>${head}</strong><span>${nOff ? `<span style="font-size:14px">${fmt(nOff)} ${nOff === 1 ? 'descartada' : 'descartadas'}</span> <button class="lnk" type="button" id="offClear">Volver a sumarlas todas</button>` : `<span style="font-size:14px;color:var(--mute)">Desmarca «Sumar» en las zonas que no quieras incluir.</span>`}</span></div>
-    <div class="kv"><div><small>Superficie</small><b>${fmt(Math.round(t.sup))}</b> ha</div><div><small>Propietarios</small><b>${fmt(t.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(t.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(t.fincas)}</b></div></div>
+    <div class="kv" data-sumcsv><div><small>Superficie</small><b>${fmt(Math.round(t.sup))}</b> ha</div><div><small>Propietarios</small><b>${fmt(t.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(t.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(t.fincas)}</b></div></div>
     ${wn}
+    ${zs.length ? `<p style="margin:12px 0 0"><button class="lnk" type="button" id="sumCsv">Descargar CSV de estas ${fmt(zs.length)} zonas</button></p>` : ''}
     ${zs.length ? `<details><summary>Desglose por provincia y fase</summary><div class="dg"><table><thead><tr><th>Provincia</th><th class="num">Zonas</th><th class="num">Superficie (ha)</th></tr></thead><tbody>${pr}</tbody></table><table><thead><tr><th>Fase</th><th class="num">Zonas</th><th class="num">Superficie (ha)</th></tr></thead><tbody>${fr}</tbody></table></div></details>` : ''}`;
 }
 
@@ -743,12 +789,13 @@ function openCmp() {
 }
 
 /* CSV */
-function downloadCSV() {
+function downloadCSV() { csvOf(filtered(), 'concentracion-parcelaria-cyl.csv'); }
+function csvOf(list, name) {
   const h = ['Zona', 'Provincia', 'Fase', 'Fecha', 'Fin de plazo', 'Superficie (ha)', 'Propietarios', 'Parcelas', 'Fincas', 'Ficha oficial'];
-  const L = [h.join(';')].concat(filtered().map((z) => [z.orig, S.pn[z.prov], FC[z.fase], z.fecha, z.plazo || '', z.portal.sup ?? '', z.portal.prop ?? '', z.portal.parc ?? '', z.portal.fincas ?? '', z.link].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(';')));
+  const L = [h.join(';')].concat(list.map((z) => [z.orig, S.pn[z.prov], FC[z.fase], z.fecha, z.plazo || '', z.portal.sup ?? '', z.portal.prop ?? '', z.portal.parc ?? '', z.portal.fincas ?? '', z.link].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(';')));
   L.push('', '"Fuente: Junta de Castilla y León · Datos abiertos · Concentración Parcelaria (CC BY 4.0)"');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'concentracion-parcelaria-cyl.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 /* Provincia: lista primero, mapa de apoyo debajo */
@@ -758,12 +805,31 @@ function renderProvPanel() {
   const id = S.prov, t = today(), b = byP[id];
   const zs = S.zs.filter((z) => z.prov === id && z.fase < 9).sort((a, c) => ((c.plazo && c.plazo >= t) - (a.plazo && a.plazo >= t)) || c.fase - a.fase || a.titulo.localeCompare(c.titulo));
   const nPl = zs.filter((z) => z.plazo && z.plazo >= t).length;
-  $('pPanel').innerHTML = `<div class="phead"><span class="serif" style="font-size:26px">${esc(S.pn[id])}</span></div>
+  $('pPanel').innerHTML = `<div class="phead"><span class="serif" style="font-size:26px">${esc(S.pn[id])}</span><button class="lnk" type="button" data-informe>Imprimir informe de la provincia</button></div>
     <div class="pstats"><div><strong>${fmt(b.curso)}</strong>en curso</div><div><strong>${nPl}</strong>con plazo abierto</div><div><strong>${fmt(b.sup)}</strong>hectáreas</div><div><strong>${fmt(b.prop)}</strong>propietarios</div></div>
     <h3>Zonas en curso</h3><p class="cap" style="margin:0">Primero las que tienen plazo abierto; después, de la fase más avanzada a la menos.</p>
     <ul class="zl">${zs.slice(0, provShown).map(zItem).join('')}</ul>
     ${zs.length > provShown ? `<button class="lnk" type="button" data-more>Ver ${Math.min(20, zs.length - provShown)} más de ${fmt(zs.length)}</button>` : ''}
     <p style="margin:10px 0 0;font-size:14px"><a href="#buscar">Ver también las finalizadas en la tabla</a></p>`;
+}
+function printInforme(id) {
+  const b = byP[id], t = today(), I = indP[id] || {};
+  const curso = S.zs.filter((z) => z.prov === id && z.fase < 9).sort((a, c) => c.fase - a.fase || a.titulo.localeCompare(c.titulo));
+  const pl = curso.filter((z) => z.plazo && z.plazo >= t);
+  const r = (v, d) => (v == null || !isFinite(v) ? '—' : fmtD(v, d));
+  $('informe').innerHTML = `<h1>Concentración parcelaria en ${esc(S.pn[id])}</h1>
+    <div>${esc($('stamp').textContent)} · Informe generado el ${fdate(t)}</div>
+    <div class="ik"><div><b>${fmt(b.n)}</b>zonas</div><div><b>${fmt(b.curso)}</b>en curso</div><div><b>${fmt(b.fin)}</b>finalizadas</div><div><b>${pl.length}</b>con plazo abierto</div>
+      <div><b>${fmt(Math.round(b.sup))}</b>hectáreas</div><div><b>${fmt(b.prop)}</b>propietarios</div><div><b>${fmt(b.parc)}</b>parcelas aportadas</div><div><b>${fmt(b.fincas)}</b>fincas resultantes</div></div>
+    <h2>Zonas por fase</h2><table><thead><tr><th>Fase</th><th class="num">Zonas</th></tr></thead><tbody>${FC.map((l, k) => `<tr><td>${k + 1}. ${l}</td><td class="num">${fmt(b.ph[k])}</td></tr>`).join('')}</tbody></table>
+    <h2>Indicadores</h2><table><thead><tr><th>Indicador</th><th class="num">${esc(S.pn[id])}</th><th class="num">Castilla y León</th></tr></thead><tbody>${IND.map((d) => `<tr><td>${d.l}</td><td class="num">${r(I[d.k] && I[d.k].v, d.dec)}${d.pct ? ' %' : ''}</td><td class="num">${r(indCyL[d.k] && indCyL[d.k].v, d.dec)}${d.pct ? ' %' : ''}</td></tr>`).join('')}</tbody></table>
+    <h2>Plazos abiertos</h2>${pl.length ? `<table><thead><tr><th>Zona</th><th>Fase</th><th>Plazo para</th><th>Hasta el</th></tr></thead><tbody>${pl.map((z) => `<tr><td>${esc(z.titulo)}</td><td>${FC[z.fase]}</td><td>${DOCS[z.doc]}</td><td>${fdate(z.plazo)}</td></tr>`).join('')}</tbody></table>` : '<p>Ninguno según el portal.</p>'}
+    <h2>Zonas en curso (${fmt(curso.length)})</h2><table><thead><tr><th>Zona</th><th>Fase</th><th>Fecha</th><th class="num">Superficie (ha)</th><th class="num">Propietarios</th></tr></thead><tbody>${curso.map((z) => `<tr><td>${esc(z.titulo)}</td><td>${FC[z.fase]}</td><td>${fdate(z.fecha)}</td><td class="num">${fmt(z.sup)}</td><td class="num">${fmt(z.prop)}</td></tr>`).join('')}</tbody></table>
+    <p class="pie">Fuente: Junta de Castilla y León · Datos abiertos · Concentración Parcelaria (CC BY 4.0). Proyecto independiente, no oficial. Los plazos deben confirmarse en la ficha oficial de cada zona.</p>`;
+  document.body.classList.add('pp');
+  const fin = () => { document.body.classList.remove('pp'); window.removeEventListener('afterprint', fin); };
+  window.addEventListener('afterprint', fin);
+  try { window.print(); } catch (e) { fin(); }
 }
 function setProv(id) { S.prov = id; S.shown = 12; provShown = 10; renderTable(); renderMetrics(); renderMap(); renderProvPanel(); $('pPanel').hidden = false; $('hint').textContent = 'Pulsa otra provincia para cambiar'; }
 function openProv(id) { const first = !S.prov; setProv(id); if (first) $('metrics').scrollIntoView({ behavior: smooth(), block: 'start' }); }
