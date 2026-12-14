@@ -87,8 +87,12 @@ button,input,select{font:inherit;color:inherit}
 .mapbox{position:relative;background:var(--sand);border-radius:6px;padding:12px;min-height:200px}
 .dib{position:relative;aspect-ratio:640/500}
 .dib svg{position:absolute;inset:0;width:100%;height:100%}
-.pv{stroke:var(--bg);stroke-width:1.4;cursor:pointer;transition:fill .35s}
-.pv:hover,.pv:focus-visible{stroke:var(--ink);stroke-width:2.4;outline:none}
+.dib .fills{filter:drop-shadow(0 1px 1.5px rgba(40,36,25,.18))}
+.pv{stroke:none;cursor:pointer;transition:fill .35s,opacity .25s}.pv:focus-visible{outline:none}
+.dib .bd{fill:none;stroke:#FBF8F0;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.dib .ct{fill:none;stroke:#6E6852;stroke-width:1.1;stroke-linejoin:round;pointer-events:none}
+.dib .hl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;pointer-events:none}
+.dib .hv{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;pointer-events:none;opacity:.85}
 .pl{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:600;pointer-events:none;white-space:nowrap}
 .pl.inv{color:var(--paper)}
 .tip{position:absolute;left:20px;top:20px;background:var(--paper);border:1px solid var(--line);padding:12px 14px;border-radius:4px;font-size:14px;line-height:1.5;box-shadow:0 10px 30px rgba(43,42,38,.12);pointer-events:none}
@@ -103,7 +107,7 @@ button,input,select{font:inherit;color:inherit}
 .hint{font-size:14px;color:var(--mute)}
 .ppanel{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px;animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
 .phead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.pv.dim{opacity:.35}.pv.sel{stroke:var(--ink);stroke-width:2.6}
+.pv.dim{opacity:.35}
 .ppanel h3{font-size:19px;margin:14px 0 4px}
 .zl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
 .zl button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;text-align:left;border:0;border-top:1px solid var(--soft);background:transparent;padding:10px 0;cursor:pointer;min-height:44px}
@@ -530,13 +534,16 @@ function renderMap() {
   const vals = Object.values(byP).map((b) => b[S.metric]); const mx = Math.max(...vals), mn = Math.min(...vals);
   const bk = (v) => Math.min(4, Math.floor(((v - mn) / (mx - mn || 1)) * 5));
   const g = S.geo, label = METRICS.find((m) => m[0] === S.metric)[1];
-  $('dib').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}">${g.provincias.map((p) => `<path class="pv${S.prov ? (S.prov === p.id ? ' sel' : ' dim') : ''}" d="${p.d}" fill="${PAL[bk(byP[p.id][S.metric])]}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.nombre)}: ${fmt(byP[p.id][S.metric])} (${esc(label)}). Ver sus zonas"></path>`).join('')}</svg>` +
+  const selD = S.prov ? g.provincias.find((p) => p.id === S.prov).d : '';
+  $('dib').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}"><g class="fills">${g.provincias.map((p) => `<path class="pv${S.prov ? (S.prov === p.id ? ' sel' : ' dim') : ''}" d="${p.d}" fill="${PAL[bk(byP[p.id][S.metric])]}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.nombre)}: ${fmt(byP[p.id][S.metric])} (${esc(label)}). Ver sus zonas"></path>`).join('')}</g><path class="bd" d="${g.bordes || ''}"></path><path class="ct" d="${g.contorno || ''}"></path><path class="hv" d=""></path><path class="hl" d="${selD}"></path></svg>` +
     g.provincias.map((p) => `<span class="pl${bk(byP[p.id][S.metric]) >= 3 ? ' inv' : ''}" style="left:${(p.cx / g.w) * 100}%;top:${(p.cy / g.h) * 100}%">${esc(p.nombre)}</span>`).join('');
   const svg = $('dib').querySelector('svg');
   svg.addEventListener('click', (e) => { const p = e.target.closest('[data-p]'); if (p) openProv(p.dataset.p); });
   svg.addEventListener('keydown', (e) => { const p = e.target.closest('[data-p]'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProv(p.dataset.p); } });
-  svg.addEventListener('mouseover', (e) => { const p = e.target.closest('[data-p]'); if (!p) return; const b = byP[p.dataset.p]; $('tip').innerHTML = `<b>${esc(S.pn[p.dataset.p])}</b>${fmt(b.curso)} en curso · ${fmt(b.fin)} finalizadas<br>${fmt(b.sup)} ha · ${fmt(b.prop)} propietarios`; $('tip').hidden = false; });
-  svg.addEventListener('mouseleave', () => ($('tip').hidden = true));
+  const hv = svg.querySelector('.hv'), setHv = (p) => hv.setAttribute('d', p && p.dataset.p !== S.prov ? p.getAttribute('d') : '');
+  svg.addEventListener('focusin', (e) => setHv(e.target.closest('[data-p]'))); svg.addEventListener('focusout', () => setHv(null));
+  svg.addEventListener('mouseover', (e) => { const p = e.target.closest('[data-p]'); setHv(p); if (!p) return; const b = byP[p.dataset.p]; $('tip').innerHTML = `<b>${esc(S.pn[p.dataset.p])}</b>${fmt(b.curso)} en curso · ${fmt(b.fin)} finalizadas<br>${fmt(b.sup)} ha · ${fmt(b.prop)} propietarios`; $('tip').hidden = false; });
+  svg.addEventListener('mouseleave', () => { $('tip').hidden = true; setHv(null); });
   $('legend').innerHTML = `<span style="margin-right:6px;align-self:center">${esc(label)}</span>` + PAL.map((c, k) => `<span><i style="background:${c}"></i>${fmt(Math.round(mn + ((mx - mn) * k) / 5))}</span>`).join('');
 }
 function renderPlazos() {
