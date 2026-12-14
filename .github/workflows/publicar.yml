@@ -58,7 +58,7 @@ jobs:
       - name: Preparar la web
         run: |
           mkdir -p _site
-          cp -r index.html robots.txt favicon.svg data fonts _site/
+          cp -r index.html 404.html robots.txt favicon.svg data fonts _site/
           python3 scripts/csp.py _site/index.html
 
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
