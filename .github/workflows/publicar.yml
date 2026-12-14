@@ -7,47 +7,63 @@ on:
     - cron: "37 5 * * *"   # todos los días a las 5:37 UTC (6:37 en Madrid en invierno)
   workflow_dispatch:         # botón "Run workflow" para lanzarlo a mano
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# Por defecto, ningún permiso. Cada trabajo pide solo lo que necesita.
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  publicar:
+  datos:
+    name: Descargar datos y guardar historial
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: write        # solo para guardar data/zonas.json y data/cambios.json
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
       - name: Descargar y preparar los datos del portal
         run: python3 scripts/actualizar.py
 
-      - name: Guardar los datos si han cambiado
+      - name: Guardar los datos y el historial si han cambiado
         run: |
-          if git diff --quiet -- data/zonas.json; then
+          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
             echo "Sin cambios en los datos."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/zonas.json
+            [ -f data/cambios.json ] && git add data/cambios.json
             git commit -m "Datos del portal actualizados"
             git push
           fi
+
+  publicar:
+    name: Publicar la web
+    needs: datos
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: main            # la versión con los datos recién guardados
 
       - name: Preparar la web
         run: |
           mkdir -p _site
           cp -r index.html robots.txt favicon.svg data fonts _site/
+          python3 scripts/csp.py _site/index.html
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b  # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa  # v3
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
