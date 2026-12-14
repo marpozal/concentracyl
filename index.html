@@ -188,6 +188,21 @@ button,input,select{font:inherit;color:inherit}
 .cmpbox{width:22px;height:22px;accent-color:var(--olive)}
 .more{text-align:center;padding:22px}
 .more button{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:12px 26px;cursor:pointer;font-weight:600}
+.tq{flex:1 1 260px}.tq input{width:100%;min-height:44px;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font:inherit;background:#fff}
+.sums{border:1.5px solid var(--ink);border-radius:8px;padding:16px 18px;margin:0 0 16px;background:#FBF8F0}
+.sums .sh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.sums .sh strong{font-family:Fraunces,serif;font-size:19px}
+.sums .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px}
+.sums .kv div{border-top:1px solid var(--soft);padding-top:6px}.sums .kv small{display:block;color:var(--mute);font-size:13px}.sums .kv b{font-size:22px;font-variant-numeric:tabular-nums}
+.sums .wn{font-size:13px;color:var(--mute);margin:10px 0 0}
+.sums details{margin-top:12px}.sums summary{cursor:pointer;font-weight:600;font-size:14px;min-height:36px;display:flex;align-items:center}
+.dg{display:flex;flex-wrap:wrap;gap:24px;margin-top:8px}.dg table{border-collapse:collapse;font-size:14px;flex:1 1 280px}
+.dg th,.dg td{padding:5px 8px;border-bottom:1px solid var(--soft);text-align:left}.dg td.num,.dg th.num{text-align:right;font-variant-numeric:tabular-nums}
+.dub{color:#9A4A12;font-weight:600;white-space:nowrap}.dub::after{content:' ⚠';font-size:12px}
+.dubl{margin:12px 0 0;padding:10px 12px;background:#F6E7D3;border-radius:6px;font-size:14px}.dubl ul{margin:6px 0 8px;padding-left:18px}.dubl li{margin:3px 0}
+.dubl label{display:inline-flex;gap:8px;align-items:center;cursor:pointer;min-height:36px;font-weight:600}.dubl input{width:18px;height:18px;accent-color:var(--ink)}
+.sumbox{width:22px;height:22px;accent-color:var(--ink)}
+#tbl{min-width:1080px}
 .fnote{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#EBE4D2;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:14px;animation:rise .4s ease both}
 </style>
 <section class="wrap sec" id="buscar">
@@ -197,14 +212,16 @@ button,input,select{font:inherit;color:inherit}
   </div>
   <div class="fnote" id="fnote" hidden></div>
   <div class="filters">
+    <div class="tq"><label class="lbl" for="tq">Nombre de la zona</label><input id="tq" type="search" autocomplete="off" placeholder="Por ejemplo, Villa, Campos o II"></div>
     <div><label class="lbl" for="fase">Fase</label><select id="fase"><option value="">Todas las fases</option></select></div>
     <div><span class="lbl">Estado</span><div class="chips" id="estados"></div></div>
     <div class="rng"><span class="lbl" id="supT">Superficie</span><input type="range" id="supMin" min="0" max="35000" step="250" value="0" aria-label="Superficie mínima"><input type="range" id="supMax" min="0" max="35000" step="250" value="35000" aria-label="Superficie máxima"></div>
     <div class="rng"><span class="lbl" id="yT">Año de la fecha</span><input type="range" id="yMin" min="1950" max="2026" value="1950" aria-label="Año desde"><input type="range" id="yMax" min="1950" max="2026" value="2026" aria-label="Año hasta"></div>
   </div>
+  <div class="sums" id="sums" aria-live="polite"></div>
   <div class="scroll">
     <table class="t" id="tbl">
-      <thead><tr><th scope="col" style="width:34%">Zona</th><th scope="col" style="width:12%">Provincia</th><th scope="col" style="width:18%">Fase</th><th scope="col" style="width:11%">Fecha</th><th scope="col" class="num" style="width:10%">Superficie (ha)</th><th scope="col" class="num" style="width:9%">Propietarios</th><th scope="col" style="width:6%;text-align:center">Comparar</th></tr></thead>
+      <thead><tr><th scope="col" style="width:4%;text-align:center">Sumar</th><th scope="col" style="width:24%">Zona</th><th scope="col" style="width:9%">Provincia</th><th scope="col" style="width:14%">Fase</th><th scope="col" style="width:9%">Fecha</th><th scope="col" style="width:9%">Fin de plazo</th><th scope="col" class="num" style="width:8%">Superficie (ha)</th><th scope="col" class="num" style="width:7%">Propietarios</th><th scope="col" class="num" style="width:6%">Parcelas</th><th scope="col" class="num" style="width:5%">Fincas</th><th scope="col" style="width:5%;text-align:center">Comparar</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -389,7 +406,7 @@ const privada = (z) => /iniciativa privada/i.test(z.titulo);
 const tagCls = (z) => (z.fase === 9 ? 'fin' : z.plazo && z.plazo >= today() ? 'hot' : 'cur');
 const zA = (z, inner, cls) => `<a class="${cls === undefined ? 'zlink' : cls}" href="#zona-${esc(z.id)}" data-zid="${esc(z.id)}">${inner == null ? esc(z.titulo) : inner}</a>`;
 
-const S = { zs: [], pn: {}, geo: null, metric: 'curso', prov: null, q: '', fase: '', estado: 'todas', plazo: false, supMin: 0, supMax: 35000, yMin: 1950, yMax: 2026, shown: 12, cmp: [], fMode: 'n', fFin: false, fHide: new Set(), ind: 'haProp', pSort: ['nombre', 1], recShown: 8 };
+const S = { zs: [], pn: {}, geo: null, metric: 'curso', prov: null, q: '', fase: '', estado: 'todas', plazo: false, supMin: 0, supMax: 35000, yMin: 1950, yMax: 2026, shown: 12, cmp: [], off: new Set(), fMode: 'n', fFin: false, fHide: new Set(), ind: 'haProp', pSort: ['nombre', 1], recShown: 8 };
 let byP = {}, byId = {}, indP = {}, indCyL = {}, ORIG = { fases: [], docs: [] };
 
 Promise.all([fetch('data/zonas.json').then((r) => r.json()), fetch('data/provincias-dibujo.json').then((r) => r.json())])
@@ -413,9 +430,10 @@ function aggregate() {
   IND.forEach((ind) => { indCyL[ind.k] = calc(S.zs, ind); Object.keys(S.pn).forEach((id) => { (indP[id] = indP[id] || {})[ind.k] = calc(S.zs.filter((z) => z.prov === id), ind); }); });
 }
 function zoneInd(z, ind) { if (/[sd]/.test(z.excl)) return null; const x = ind.num(z), y = ind.den(z); if (x == null || !y || ((ind.k === 'red' || ind.k === 'parcFinca') && !z.fincas)) return null; return (x / y) * (ind.pct ? 100 : 1); }
+const nameMatch = (n, q) => !q || n.includes(q);
 function filtered() {
   const q = norm(S.q.trim()), t = today();
-  return S.zs.filter((z) => (!S.prov || z.prov === S.prov) && (!q || z.n.includes(q)) && (S.fase === '' || z.fase === +S.fase) &&
+  return S.zs.filter((z) => (!S.prov || z.prov === S.prov) && nameMatch(z.n, q) && (S.fase === '' || z.fase === +S.fase) &&
     (S.estado === 'todas' || (S.estado === 'curso' ? z.fase < 9 : z.fase === 9)) && (!S.plazo || (z.plazo && z.plazo >= t)) &&
     (z.sup == null || (z.sup >= S.supMin && (S.supMax >= 35000 || z.sup <= S.supMax))) && (z.y >= S.yMin || z.y < 1950) && z.y <= S.yMax);
 }
@@ -471,6 +489,10 @@ function initControls() {
     if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $('sugg').hidden = true; $('modal').hidden = true; openZone(byId[a.dataset.zid], true); }
   });
   window.addEventListener('hashchange', fromHash);
+  $('tq').addEventListener('input', (e) => { S.q = e.target.value; $('q').value = S.q; S.shown = 12; renderTable(); });
+  const togOff = (e) => { const s = e.target.closest('[data-s]'); if (!s) return; const i = +s.dataset.s; s.checked ? S.off.delete(i) : S.off.add(i); renderTable(); };
+  $('sums').addEventListener('change', togOff); $('rows').addEventListener('change', togOff);
+  $('sums').addEventListener('click', (e) => { if (e.target.id === 'offClear') { S.off.clear(); renderTable(); } });
   $('rows').addEventListener('change', (e) => { const c = e.target.closest('[data-c]'); if (!c) return; const i = +c.dataset.c; if (c.checked) { if (S.cmp.length >= 3) { c.checked = false; return; } S.cmp.push(i); } else S.cmp = S.cmp.filter((x) => x !== i); renderCmpBar(); });
   $('moreBtn').addEventListener('click', () => { S.shown += 24; renderTable(); });
   $('recBtn').addEventListener('click', () => { S.recShown += 16; renderRecent(); });
@@ -551,8 +573,34 @@ function renderTable() {
   const list = filtered();
   $('count').textContent = fmt(list.length);
   $('provF').textContent = S.prov ? ' en ' + S.pn[S.prov] : '';
-  $('rows').innerHTML = list.slice(0, S.shown).map((z) => `<tr><td>${zA(z)}</td><td>${esc(S.pn[z.prov])}</td><td><span class="tag ${tagCls(z)}">${FC[z.fase]}</span></td><td>${fdate(z.fecha)}</td><td class="num">${fmt(z.sup)}</td><td class="num">${fmt(z.prop)}</td><td style="text-align:center"><input class="cmpbox" type="checkbox" data-c="${z.i}" aria-label="Comparar ${esc(z.titulo)}"${S.cmp.includes(z.i) ? ' checked' : ''}></td></tr>`).join('');
+  $('rows').innerHTML = list.slice(0, S.shown).map((z) => `<tr><td style="text-align:center"><input class="sumbox" type="checkbox" data-s="${z.i}" aria-label="Sumar ${esc(z.titulo)}"${S.off.has(z.i) ? '' : ' checked'}></td><td>${zA(z)}</td><td>${esc(S.pn[z.prov])}</td><td><span class="tag ${tagCls(z)}">${FC[z.fase]}</span></td><td>${fdate(z.fecha)}</td><td>${z.plazo ? fdate(z.plazo) : '—'}</td><td class="num">${dc(z, 's', z.sup)}</td><td class="num">${dc(z, 'd', z.prop)}</td><td class="num">${dc(z, 'd', z.parc)}</td><td class="num">${dc(z, 'd', z.fincas)}</td><td style="text-align:center"><input class="cmpbox" type="checkbox" data-c="${z.i}" aria-label="Comparar ${esc(z.titulo)}"${S.cmp.includes(z.i) ? ' checked' : ''}></td></tr>`).join('');
   $('empty').hidden = list.length > 0; $('more').hidden = list.length <= S.shown;
+  if ($('tq').value !== S.q) $('tq').value = S.q;
+  renderSums(list);
+}
+const dubS = (z) => /[sd]/.test(z.excl), dubD = (z) => /d/.test(z.excl);
+const dubWhy = (z) => (z.excl.includes('d') ? 'figura como incluida en otra zona: sus cifras pueden estar repetidas' : 'la superficie del portal (' + fmt(z.sup) + ' ha) parece errónea');
+function dc(z, k, v) { const bad = k === 's' ? dubS(z) : dubD(z); return bad && v != null ? `<span class="dub" title="Dato que puede ser erróneo: ${esc(dubWhy(z))}">${fmt(v)}</span>` : fmt(v); }
+function renderSums(list) {
+  const zs = list.filter((z) => !S.off.has(z.i)), nOff = list.length - zs.length;
+  const t = { sup: 0, prop: 0, parc: 0, fincas: 0 }, ex = { s: 0, d: 0 }, P = {}, F = FC.map(() => ({ n: 0, sup: 0 }));
+  zs.forEach((z) => {
+    const okS = true;
+    t.sup += z.sup || 0;
+    { t.prop += z.prop || 0; t.parc += z.parc || 0; t.fincas += z.fincas || 0; }
+    (P[z.prov] = P[z.prov] || { n: 0, sup: 0 }).n++; if (okS) P[z.prov].sup += z.sup || 0;
+    F[z.fase].n++; if (okS) F[z.fase].sup += z.sup || 0;
+  });
+  const head = `Suma de <span>${fmt(zs.length)}</span> de las ${fmt(list.length)} zonas de la búsqueda`;
+  const dz = list.filter(dubS);
+  const wn = dz.length ? `<div class="dubl"><strong>${fmt(dz.length)} ${dz.length === 1 ? 'zona tiene datos' : 'zonas tienen datos'} que pueden ser erróneos</strong> (marcados con ⚠ en la tabla). Desmarca las que no quieras sumar.
+    <ul style="list-style:none;padding-left:0">${dz.slice(0, 12).map((z) => `<li><label style="font-weight:400;align-items:flex-start"><input type="checkbox" data-s="${z.i}"${S.off.has(z.i) ? '' : ' checked'} aria-label="Sumar ${esc(z.titulo)}"><span>${zA(z, null, '')} (${esc(S.pn[z.prov])}): ${esc(dubWhy(z))}. Superficie ${fmt(z.sup)} ha · ${fmt(z.prop)} propietarios · ${fmt(z.parc)} parcelas · ${fmt(z.fincas)} fincas.</span></label></li>`).join('')}${dz.length > 12 ? `<li>y ${fmt(dz.length - 12)} más (márcalas en la tabla).</li>` : ''}</ul></div>` : '';
+  const pr = provsAZ().filter((id) => P[id]).map((id) => `<tr><td>${esc(S.pn[id])}</td><td class="num">${fmt(P[id].n)}</td><td class="num">${fmt(Math.round(P[id].sup))}</td></tr>`).join('');
+  const fr = FC.map((l, k) => (F[k].n ? `<tr><td>${l}</td><td class="num">${fmt(F[k].n)}</td><td class="num">${fmt(Math.round(F[k].sup))}</td></tr>` : '')).join('');
+  $('sums').innerHTML = `<div class="sh"><strong>${head}</strong><span>${nOff ? `<span style="font-size:14px">${fmt(nOff)} ${nOff === 1 ? 'descartada' : 'descartadas'}</span> <button class="lnk" type="button" id="offClear">Volver a sumarlas todas</button>` : `<span style="font-size:14px;color:var(--mute)">Desmarca «Sumar» en las zonas que no quieras incluir.</span>`}</span></div>
+    <div class="kv"><div><small>Superficie</small><b>${fmt(Math.round(t.sup))}</b> ha</div><div><small>Propietarios</small><b>${fmt(t.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(t.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(t.fincas)}</b></div></div>
+    ${wn}
+    ${zs.length ? `<details><summary>Desglose por provincia y fase</summary><div class="dg"><table><thead><tr><th>Provincia</th><th class="num">Zonas</th><th class="num">Superficie (ha)</th></tr></thead><tbody>${pr}</tbody></table><table><thead><tr><th>Fase</th><th class="num">Zonas</th><th class="num">Superficie (ha)</th></tr></thead><tbody>${fr}</tbody></table></div></details>` : ''}`;
 }
 
 /* Estadísticas interactivas */
