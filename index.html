@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Concentra CyL · Concentración parcelaria en Castilla y León</title>
 <meta name="description" content="Las zonas de concentración parcelaria de Castilla y León: fase, superficie, propietarios y plazos para alegaciones o recursos, con datos abiertos de la Junta.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -403,6 +404,7 @@ const IND = [
   { k: 'red', l: '% de reducción de parcelas', d: 'Cuánto baja el número de fincas respecto a las parcelas de partida. Solo zonas con fincas resultantes.', dec: 0, pct: true, num: (z) => z.parc - z.fincas, den: (z) => z.parc },
   { k: 'parcFinca', l: 'Parcelas por finca', d: 'Parcelas antiguas que agrupa de media cada finca nueva. Solo zonas con fincas resultantes.', dec: 1, num: (z) => z.parc, den: (z) => z.fincas }];
 const $ = (id) => document.getElementById(id);
+const OFICIAL = /^https:\/\/([a-z0-9-]+\.)*jcyl\.es(\/|$)/i; // solo enlaces a webs de la Junta
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => (n == null ? '—' : Number(n).toLocaleString('es-ES'));
 const fmtD = (n, d) => (n == null || !isFinite(n) ? '—' : n.toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: d }));
@@ -424,7 +426,7 @@ Promise.all([fetch('data/zonas.json').then((r) => r.json()), fetch('data/provinc
   .then(([d, g]) => {
     ORIG = { fases: d.fases, docs: d.docs };
     const c = d.cols;
-    S.zs = d.zonas.map((r, i) => { const o = { i }; c.forEach((k, j) => (o[k] = r[j])); o.n = norm(o.titulo); o.y = +String(o.fecha).slice(0, 4); o.link = o.enlace || d.enlaceBase.replace('{id}', o.id); return o; });
+    S.zs = d.zonas.map((r, i) => { const o = { i }; c.forEach((k, j) => (o[k] = r[j])); o.n = norm(o.titulo); o.y = +String(o.fecha).slice(0, 4); o.link = (OFICIAL.test(o.enlace || '') ? o.enlace : '') || d.enlaceBase.replace('{id}', encodeURIComponent(o.id)); return o; });
     S.zs.forEach((z) => (byId[z.id] = z.i));
     S.geo = g; g.provincias.forEach((p) => (S.pn[p.id] = p.nombre));
     $('stamp').textContent = 'Última actualización del portal: ' + fdate(d.actualizado);
