@@ -496,6 +496,8 @@ Promise.all([fetch('data/zonas.json').then((r) => r.json()), fetch('data/provinc
     S.zs = d.zonas.map((r, i) => { const o = { i }; c.forEach((k, j) => (o[k] = r[j])); o.orig = o.titulo; o.titulo = nice(o.titulo); o.portal = { sup: o.sup, prop: o.prop, parc: o.parc, fincas: o.fincas }; ['sup', 'prop', 'parc', 'fincas'].forEach((k) => { if (o[k] === 0) o[k] = null; }); o.n = norm(o.titulo); o.y = +String(o.fecha).slice(0, 4); o.link = (OFICIAL.test(o.enlace || '') ? o.enlace : '') || d.enlaceBase.replace('{id}', encodeURIComponent(o.id)); return o; });
     S.zs.forEach((z) => (byId[z.id] = z.i));
     S.geo = g; g.provincias.forEach((p) => (S.pn[p.id] = p.nombre));
+    // Para buscar, el nombre sin la provincia entre paréntesis: «Caracena (Soria)» no debe salir al buscar «Soria».
+    S.zs.forEach((z) => { const pv = norm(S.pn[z.prov] || ''); z.nq = pv ? z.n.split('(' + pv + ')').join(' ').replace(/\s+/g, ' ').trim() : z.n; });
     $('stamp').innerHTML = 'Última modificación en el portal: ' + fdate(d.actualizado);
     fetch('data/comprobado.json').then((r) => (r.ok ? r.json() : null)).then((c) => { if (c && /^\d{4}-\d{2}-\d{2}$/.test(c.fecha)) $('stamp').innerHTML = 'Datos comprobados el ' + fdate(c.fecha) + '<br>Última modificación en el portal: ' + fdate(d.actualizado); }).catch(() => {});
     const ex = S.zs.filter((z) => z.excl);
@@ -515,7 +517,7 @@ const nameMatch = (n, q) => !q || n.includes(q);
 function filtered() {
   const q = norm(S.q.trim()), t = today();
   const supOn = S.supMin > 0 || S.supMax < 35000, yOn = S.yMin > 1950 || S.yMax < 2026; // con un filtro activo, las zonas sin ese dato no salen
-  return S.zs.filter((z) => (!S.prov || z.prov === S.prov) && nameMatch(z.n, q) && (S.fase === '' || z.fase === +S.fase) &&
+  return S.zs.filter((z) => (!S.prov || z.prov === S.prov) && nameMatch(z.nq, q) && (S.fase === '' || z.fase === +S.fase) &&
     (S.estado === 'todas' || (S.estado === 'curso' ? z.fase < 9 : z.fase === 9)) && (!S.plazo || (z.plazo && z.plazo >= t)) &&
     (z.sup == null ? !supOn : z.sup >= S.supMin && (S.supMax >= 35000 || z.sup <= S.supMax)) && (!(z.y >= 1950) ? !yOn : z.y >= S.yMin && z.y <= S.yMax));
 }
@@ -657,7 +659,7 @@ function renderRanges() {
 function renderSugg() {
   const q = norm(S.q.trim()), box = $('sugg');
   if (q.length < 2) { box.hidden = true; return; }
-  const list = S.zs.filter((z) => z.n.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || ((a.fase === 9) - (b.fase === 9))).slice(0, 6);
+  const list = S.zs.filter((z) => z.nq.includes(q)).sort((a, b) => (b.nq.startsWith(q) - a.nq.startsWith(q)) || ((a.fase === 9) - (b.fase === 9))).slice(0, 6);
   const lugs = LUG ? LUG.filter((l) => l.n.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || ((a.tipo === 'e') - (b.tipo === 'e')) || a.n.localeCompare(b.n)).slice(0, 4) : [];
   const lugHtml = lugs.map((l) => `<a class="sg" href="#lugar-${esc(l.k)}" data-lug="${esc(l.k)}"><span><strong>${esc(l.nombre)}</strong> · ${l.tipo === 'm' ? 'municipio' : 'pueblo de ' + esc(l.municipio)} (${esc(S.pn[l.prov])})</span><small>${l.zs.length} ${l.zs.length === 1 ? 'zona' : 'zonas'}</small></a>`).join('');
   box.innerHTML = list.length || lugs.length ? lugHtml + list.map((z) => zA(z, `<span><strong>${esc(z.titulo)}</strong> · ${esc(S.pn[z.prov])}</span><small>${FC[z.fase]}</small>`, 'sg')).join('') : '<p style="margin:0;padding:12px 16px;color:var(--mute)">Ninguna zona, municipio ni pueblo con ese nombre.</p>';

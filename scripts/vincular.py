@@ -43,6 +43,9 @@ RUIDO = [
     r"\b(i|ii|iii|iv|v|vi|vii|viii|ix|x)\b$", r"\b(primera|segunda|tercera) (fase|parte)\b",
     r"\bampliacion\b", r"\b(1|2|3)\b$",
 ]
+# Nombres de provincia: en un título como «Caracena (Soria)» indican la
+# provincia, no el municipio capital, así que nunca cuentan como lugar.
+PROVINCIAS = {"avila", "burgos", "leon", "palencia", "salamanca", "segovia", "soria", "valladolid", "zamora"}
 PARTICULAS = {"de", "del", "la", "las", "los", "el", "y", "e", "en", "canal", "zona", "rio"}
 
 
@@ -99,6 +102,8 @@ def trozos(titulo):
     for c in crudos:
         for v in (norm(con_articulo(c.strip())), limpiar(con_articulo(c.strip()))):
             v = v.replace("(", "").replace(")", "").strip()
+            if v in PROVINCIAS and c is not crudos[0]:
+                continue
             if v and v not in vistos and len(v) >= 3 and v not in PARTICULAS:
                 vistos.add(v)
                 out.append(v)
@@ -175,6 +180,8 @@ def main():
         # Si nombra municipios, los demás trozos tienen que estar dentro de ellos.
         marco = set()
         for x in re.findall(r"\((.*?)\)", titulo):
+            if limpiar(x) in PROVINCIAS:
+                continue
             for r in resolver(prov, limpiar(x), indice):
                 if r["tipo"] == "Municipio":
                     marco.add(r["codmun"])

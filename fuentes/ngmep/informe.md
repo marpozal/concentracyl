@@ -4,12 +4,12 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2923 | 91.6 |
+| Vinculadas | 2920 | 91.5 |
 |   de ellas, revisadas a mano | 4 | 0.1 |
 |   de ellas, con más de un municipio | 45 | 1.4 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 8 | 0.3 |
-| Sin vincular | 261 | 8.2 |
+| Sin vincular | 264 | 8.3 |
 
 Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.
 
@@ -55,6 +55,7 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | MOVILLA | Burgos |
 | Ocilla-Ladrera | Burgos |
 | Páramo de Villanueva Río Ubierna | Burgos |
+| Quintanilla del Monte (Burgos) | Burgos |
 | REVILLA VALLEGERA | Burgos |
 | SANTA MARÍA DE MERCADILLO | Burgos |
 | SILANES | Burgos |
@@ -263,6 +264,7 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | Canal de San José Demarcación 1 | Zamora |
 | Canal de San José Demarcación 3 | Zamora |
 | Canal de San José demarcación 2 | Zamora |
+| Carbajosa de Alba (Zamora) - Iniciativa privada | Zamora |
 | DEHESA DE CEJINAS | Zamora |
 | DOMEZ DE ALBA | Zamora |
 | El Cubo de la Tierra del Vino | Zamora |
@@ -270,6 +272,7 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | GEMA DEL VINO | Zamora |
 | GRANUCILLO DE VIDRIALES | Zamora |
 | LOSILLA DE ALBA | Zamora |
+| La Torre de Aliste (Zamora) - Iniciativa privada | Zamora |
 | Las Puentes de Uña Quintana | Zamora |
 | MORALES DEL REY | Zamora |
 | MORALES DEL REY (SEC.) | Zamora |
