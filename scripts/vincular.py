@@ -19,6 +19,7 @@ Salidas:
 import argparse
 import csv
 import json
+import math
 import os
 import re
 import unicodedata
@@ -43,6 +44,9 @@ RUIDO = [
     r"\b(i|ii|iii|iv|v|vi|vii|viii|ix|x)\b$", r"\b(primera|segunda|tercera) (fase|parte)\b",
     r"\bampliacion\b", r"\b(1|2|3)\b$",
 ]
+# Nombres de provincia: en un título como «Caracena (Soria)» indican la
+# provincia, no el municipio capital, así que nunca cuentan como lugar.
+PROVINCIAS = {"avila", "burgos", "leon", "palencia", "salamanca", "segovia", "soria", "valladolid", "zamora"}
 PARTICULAS = {"de", "del", "la", "las", "los", "el", "y", "e", "en", "canal", "zona", "rio"}
 
 
@@ -91,6 +95,8 @@ def trozos(titulo):
     t = titulo.lower()
     for a, b in ABREV:
         t = re.sub(a, b, t)
+    t = re.sub(r"\bs-\d+\b", " ", t)          # «Boñar-Vegaquemada S-1»: S-1 es el sector
+    t = re.sub(r"^payuelos \d+\.\s*", "", t)  # «Payuelos 09. Joarilla-Izagre»
     t = con_articulo(t.strip())
     fuera = re.sub(r"\(.*?\)", " ", t)
     crudos = [fuera] + re.findall(r"\((.*?)\)", t)
@@ -99,6 +105,8 @@ def trozos(titulo):
     for c in crudos:
         for v in (norm(con_articulo(c.strip())), limpiar(con_articulo(c.strip()))):
             v = v.replace("(", "").replace(")", "").strip()
+            if v in PROVINCIAS and c is not crudos[0]:
+                continue
             if v and v not in vistos and len(v) >= 3 and v not in PARTICULAS:
                 vistos.add(v)
                 out.append(v)
@@ -156,6 +164,38 @@ def resolver(prov, trozo, indice):
     return list(porm.values())
 
 
+LEJOS_KM = 20
+
+
+def km(a, b):
+    """Distancia aproximada en km entre dos entidades del NGMEP."""
+    try:
+        la1, lo1, la2, lo2 = float(a["lat"]), float(a["lon"]), float(b["lat"]), float(b["lon"])
+    except (KeyError, ValueError):
+        return 0
+    f = math.cos(math.radians((la1 + la2) / 2))
+    return math.hypot((la1 - la2) * 111, (lo1 - lo2) * 111 * f)
+
+
+def abreviados(titulo):
+    """Partes del título con palabras abreviadas («Bercianos del P.», «Santib.»),
+    como patrón: cada palabra con punto vale por cualquier palabra que empiece así."""
+    t = re.sub(r"\(.*?\)", " ", titulo.lower())
+    out = []
+    for c in re.split(r"\s*(?:,|;|/| y | e |\s-\s|-)\s*", t):
+        if not re.search(r"[a-zñáéíóúü]\.", c):
+            continue
+        partes = []
+        for w in c.split():
+            base = norm(w.rstrip("."))
+            if not base:
+                continue
+            partes.append(re.escape(base) + (r"\w*" if w.endswith(".") else ""))
+        if partes:
+            out.append((norm(c), re.compile("^" + " ".join(partes) + "$")))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ngmep", help="carpeta con el NGMEP descomprimido")
@@ -166,6 +206,10 @@ def main():
     datos = json.load(open(ZONAS, encoding="utf-8"))
     c = {k: i for i, k in enumerate(datos["cols"])}
     municipios, indice = cargar_indice()
+    por_prov = {}
+    for (p, clave), filas in indice.items():
+        por_prov.setdefault(p, []).append(((p, clave), filas))
+    descartados = []
 
     vinculos, sin, ambiguas, parciales = {}, [], [], []
     for z in datos["zonas"]:
@@ -175,6 +219,8 @@ def main():
         # Si nombra municipios, los demás trozos tienen que estar dentro de ellos.
         marco = set()
         for x in re.findall(r"\((.*?)\)", titulo):
+            if limpiar(x) in PROVINCIAS:
+                continue
             for r in resolver(prov, limpiar(x), indice):
                 if r["tipo"] == "Municipio":
                     marco.add(r["codmun"])
@@ -189,6 +235,16 @@ def main():
             # Si el título entero ya coincide, no se trocea más.
             if encontrados and t == trozos(titulo)[0]:
                 break
+        # Palabras abreviadas: vale si solo un lugar de la provincia encaja.
+        for t, patron in abreviados(titulo):
+            res = {}
+            for (p, clave), filas in por_prov.get(prov, []):
+                if patron.match(clave):
+                    for r in filas:
+                        if not marco or r["codmun"] in marco:
+                            res.setdefault(r["codmun"], r)
+            if len(res) == 1:
+                encontrados.append((t, next(iter(res.values()))))
         # Un nombre repetido se resuelve si una de sus opciones está en un
         # municipio que ya sale en otra parte del título.
         ya = {r["codmun"] for _, r in encontrados}
@@ -200,6 +256,20 @@ def main():
             else:
                 quedan.append((t, rs))
         dudas = quedan
+        # Un lugar a más de LEJOS_KM de todos los demás de la zona es un homónimo
+        # («Monte y Viñas» no es el pueblo de Viñas): se descarta. Manda el
+        # primero que se encontró (el título entero o su primera parte).
+        if len(encontrados) > 1:
+            nt = limpiar(titulo)
+            encontrados.sort(key=lambda x: nt.find(x[0]) if x[0] in nt else len(nt))
+            buenos = [encontrados[0]]
+            for t, r in encontrados[1:]:
+                if min(km(r, b) for _, b in buenos) > LEJOS_KM:
+                    descartados.append((zid, titulo, prov, t, f"{r['nombre']} ({municipios.get(r['codmun'], r['codmun'])})",
+                                        round(min(km(r, b) for _, b in buenos))))
+                else:
+                    buenos.append((t, r))
+            encontrados = buenos
         lista, vistos = [], set()
         for t, r in encontrados:
             clave = (r["codmun"], r["codine"] if r["tipo"] != "Municipio" else "")
@@ -277,10 +347,13 @@ def main():
         for zid, t, p, d in sorted(parciales, key=lambda x: (x[2], x[1])):
             cands = "; ".join(f"«{tt}»: {', '.join(rs)}" for tt, rs in d)
             f.write(f"| {t} | {pn[p]} | {cands} |\n")
+        f.write(f"\n## Descartados por distancia (más de {LEJOS_KM} km del resto de la zona)\n\n| Zona | Provincia | Parte | Lugar descartado | km |\n| --- | --- | --- | --- | --- |\n")
+        for zid, t, p, tt, lugar, d in sorted(descartados, key=lambda x: (x[2], x[1])):
+            f.write(f"| {t} | {pn[p]} | «{tt}» | {lugar} | {d} |\n")
         f.write("\n## Sin vincular\n\n| Zona | Provincia |\n| --- | --- |\n")
         for zid, t, p in sorted(sin, key=lambda x: (x[2], x[1])):
             f.write(f"| {t} | {pn[p]} |\n")
-    print(f"Vinculadas {len(vinculos)}/{total} · ambiguas {len(ambiguas)} · sin vincular {len(sin)}")
+    print(f"Vinculadas {len(vinculos)}/{total} · ambiguas {len(ambiguas)} · sin vincular {len(sin)} · descartados por distancia {len(descartados)}")
 
 
 if __name__ == "__main__":
