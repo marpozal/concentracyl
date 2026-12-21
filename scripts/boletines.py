@@ -36,6 +36,7 @@ BOCYL_SUM = "https://bocyl.jcyl.es/boletin.do?fechaBoletin={:%d/%m/%Y}"
 BOCYL_CSV = "https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/bocyl/1284948181134.csv"
 
 _robots = {}
+FALLIDOS = []  # direcciones que el servidor no sirvió tras varios intentos
 
 
 def permitido(url):
@@ -62,10 +63,16 @@ def leer(url, aceptar=None, intentos=4):
             if e.code == 404:
                 return None
             if n == intentos - 1:
-                raise
-        except (urllib.error.URLError, TimeoutError):
+                # Un error del servidor en un día suelto no tira todo el trabajo:
+                # se apunta y se reintenta al final.
+                print(f"Fallo {e.code} en {url}", flush=True)
+                FALLIDOS.append(url)
+                return None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             if n == intentos - 1:
-                raise
+                print(f"Fallo de conexión en {url}: {e}", flush=True)
+                FALLIDOS.append(url)
+                return None
         time.sleep(10 * (n + 1))
     return None
 
@@ -93,6 +100,30 @@ def guardar(nombre, filas):
     print(f"{ruta}: {len(filas)} disposiciones")
 
 
+def reintentando(fechas, plantilla):
+    """Recorre las fechas y, al final, vuelve una vez sobre las que fallaron."""
+    fechas = list(fechas)
+    yield from fechas
+    pendientes = [d for d in fechas if plantilla.format(d) in FALLIDOS]
+    if pendientes:
+        print(f"Reintentando {len(pendientes)} días que fallaron", flush=True)
+        time.sleep(60)
+        for d in pendientes:
+            FALLIDOS.remove(plantilla.format(d))
+            yield d
+
+
+def guardar_fallidos(nombre):
+    """Deja constancia de los días que no se pudieron leer, para no darlos por vacíos."""
+    ruta = os.path.join(CARPETA, nombre.replace(".csv", "-fallidos.txt"))
+    if FALLIDOS:
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write("\n".join(FALLIDOS) + "\n")
+        print(f"{len(FALLIDOS)} días sin leer: {ruta}")
+    elif os.path.exists(ruta):
+        os.remove(ruta)
+
+
 def items_boe(nodo, organismo=""):
     """Recorre el JSON del sumario; organismo = departamento / epígrafe."""
     if isinstance(nodo, dict):
@@ -109,7 +140,8 @@ def items_boe(nodo, organismo=""):
 
 def boe(desde, hasta):
     filas, vistos, sin = [], set(), 0
-    for d in dias(desde, hasta):
+    nombre = f"boe-{desde}-{hasta}.csv"
+    for d in reintentando(dias(desde, hasta), BOE_API):
         raw = leer(BOE_API.format(d), aceptar="application/json")
         time.sleep(PAUSA)
         if raw is None:
@@ -126,8 +158,10 @@ def boe(desde, hasta):
                           "html": i.get("url_html", "")})
         if d.day == 1 and d.month == 1:
             print(f"BOE {d.year}: {len(filas)} disposiciones hasta ahora", flush=True)
+            guardar(nombre, filas)  # copia parcial: si algo falla, no se pierde lo hecho
     print(f"BOE: {sin} días sin sumario")
-    guardar(f"boe-{desde}-{hasta}.csv", filas)
+    guardar(nombre, filas)
+    guardar_fallidos(nombre)
 
 
 PARRAFO = re.compile(r"<h4[^>]*>(?P<org>.*?)</h4>|<p>(?P<tit>.*?)</p>\s*<ul class=\"descargaBoletin\">(?P<ul>.*?)</ul>", re.S)
@@ -139,7 +173,8 @@ def texto_html(s):
 
 def bocyl(desde, hasta):
     filas, vacios = [], 0
-    for d in dias(desde, hasta, laborables=True):
+    nombre = f"bocyl-{desde}-{hasta}.csv"
+    for d in reintentando(dias(desde, hasta, laborables=True), BOCYL_SUM):
         raw = leer(BOCYL_SUM.format(d))
         time.sleep(PAUSA)
         if not raw:
@@ -169,8 +204,10 @@ def bocyl(desde, hasta):
                           "html": urllib.parse.urljoin("https://bocyl.jcyl.es/", htm.group(1)) if htm else ""})
         if d.month == 1 and d.day <= 7 and d.weekday() == 0:
             print(f"BOCyL {d.year}: {len(filas)} disposiciones hasta ahora", flush=True)
+            guardar(nombre, filas)
     print(f"BOCyL: {vacios} días laborables sin boletín")
-    guardar(f"bocyl-{desde}-{hasta}.csv", filas)
+    guardar(nombre, filas)
+    guardar_fallidos(nombre)
 
 
 def bocyl_csv():

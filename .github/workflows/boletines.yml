@@ -18,7 +18,7 @@ jobs:
       contents: write        # solo para guardar fuentes/boletines/*.csv en esta rama
     strategy:
       fail-fast: false
-      max-parallel: 2        # como mucho dos peticiones a la vez a cada servidor
+      max-parallel: 4        # dos del BOE y dos del BOCyL: como mucho dos a la vez por servidor
       matrix:
         include:
           - { nombre: "BOE 1960-1971", args: "boe 1960 1971" }
@@ -31,6 +31,7 @@ jobs:
       - name: Recoger disposiciones
         run: python3 scripts/boletines.py ${{ matrix.args }}
       - name: Guardar en la rama
+        if: always()          # guarda lo hecho aunque el paso anterior falle
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
