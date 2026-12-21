@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 env:
-  LIMITE: "15"   # prueba: 15 zonas por grupo. Vacío = todas.
+  LIMITE: ""     # vacío = todas las zonas (la prueba fue con 15 por grupo)
 
 jobs:
   inventario:

@@ -115,7 +115,7 @@ def zona(zid):
             elif "/binarios/" in h:
                 if h not in (x["url"] for x in res["binarios"]):
                     res["binarios"].append({"url": h, "texto": texto, "pagina": url.split("/")[-3]})
-            elif re.search(r"/Plantilla100Detalle/\d+/CParcelaria/\d+/Recurso", h):
+            elif re.search(r"/Recurso\b", h):
                 res["recursos"].append({"url": h, "texto": texto})
             elif re.search(rf"/Plantilla100Detalle/\d+/(?!CParcelaria/)\w+/{zid}/CParcelaria$", h) and h not in vistas:
                 vistas.add(h)
