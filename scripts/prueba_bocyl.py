@@ -1,34 +1,23 @@
 #!/usr/bin/env python3
-"""Prueba (issue #5), BOCyL segunda parte: ¿el XML de un acuerdo trae el
-perímetro en texto? ¿bocyl.jcyl.es permite leer boletines antiguos (1983-2019)?
-Solo lee y escribe en el registro de GitHub Actions; no guarda nada."""
+"""Prueba (issue #5): estructura HTML de los sumarios antiguos del BOCyL."""
 import re
-import urllib.parse
+import time
 import urllib.request
-import urllib.robotparser
 
-UA = "concentracyl-prueba"
-URLS = [
-    "http://bocyl.jcyl.es/boletines/2020/02/03/xml/BOCYL-D-03022020-13.xml",  # Rabanales 2020
-    "https://bocyl.jcyl.es/boletines/1990/01/02/",
-    "https://bocyl.jcyl.es/boletin.do?fechaBoletin=02/01/1990",
-    "https://bocyl.jcyl.es/busquedaAvanzada.do",
-]
-rp = urllib.robotparser.RobotFileParser("https://bocyl.jcyl.es/robots.txt")
-try:
-    rp.read()
-    print("ROBOTS bocyl:", urllib.request.urlopen(urllib.request.Request("https://bocyl.jcyl.es/robots.txt", headers={"User-Agent": UA}), timeout=60).read().decode("utf-8", "replace")[:800].replace("\n", " / "))
-except Exception as e:  # noqa: BLE001
-    print("ROBOTS bocyl: error", e)
-for u in URLS:
-    print(f"URL {u}: robots {'permitido' if rp.can_fetch(UA, u) else 'PROHIBIDO'}")
-    if not rp.can_fetch(UA, u):
-        continue
+UA = {"User-Agent": "concentracyl-prueba"}
+for f in ["02/01/1990", "15/03/1995", "04/06/2005", "01/02/1984"]:
+    u = f"https://bocyl.jcyl.es/boletin.do?fechaBoletin={f}"
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as r:
-            x = r.read().decode("utf-8", "replace")
-        t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))
-        m = re.search(r"[^.]{0,200}(per[ií]metro|t[ée]rminos? municipal)[^.]{0,400}", t)
-        print(f"URL {u}: {len(x)} bytes | {m.group(0) if m else 'sin perímetro'} | INICIO {t[:300]}")
+        x = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+        try:
+            h = x.decode("utf-8")
+        except UnicodeDecodeError:
+            h = x.decode("latin-1")
+        hrefs = re.findall(r'href="([^"]+)"', h)
+        docs = [a for a in hrefs if re.search(r"\.(pdf|do|xml)", a) and "boletin" in a.lower() or "BOCYL-D" in a]
+        print(f"SUM {f}: {len(h)} chars, {len(docs)} enlaces de documentos; ejemplos {docs[:4]}")
+        i = h.find(docs[0]) if docs else -1
+        print(f"HTML {f}: {re.sub(r'\s+', ' ', h[max(0, i - 1500):i + 400])}")
     except Exception as e:  # noqa: BLE001
-        print(f"URL {u}: error {e}")
+        print(f"SUM {f}: error {e}")
+    time.sleep(2)
