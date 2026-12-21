@@ -25,8 +25,8 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from boletines import leer  # noqa: E402  (mismas pausas, reintentos y robots.txt)
-from vincular import cargar_indice, limpiar, norm  # noqa: E402
+from boletines import leer, permitido  # noqa: E402  (mismas pausas, reintentos y robots.txt)
+from vincular import cargar_indice, km, limpiar, norm  # noqa: E402
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SALIDA = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
@@ -64,6 +64,9 @@ def emparejar():
 def texto(r):
     """Texto de la disposición: la versión HTML del boletín, sin etiquetas."""
     url = r["html"] or r["pdf"]
+    # Algunas páginas del BOE están retiradas por el robots.txt (datos personales): se respetan.
+    if url and not permitido(url):
+        return url, "robots.txt no permite leerla"
     raw = leer(url) if url else None
     if not raw:
         return url, ""
@@ -74,7 +77,7 @@ def texto(r):
     h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
     t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
     # El BOE antiguo no tiene versión HTML («Texto no disponible»): se lee el PDF.
-    if len(t) < 300 and r["pdf"]:
+    if len(t) < 300 and r["pdf"] and permitido(r["pdf"]):
         raw = leer(r["pdf"])
         if raw:
             try:
@@ -87,8 +90,10 @@ def texto(r):
 
 
 ZONA_TXT = re.compile(r"concentraci\S{0,4}n\s+parcelari\S{0,3}\s+de\s+(?:la\s+)?zona\s+(?:de\s+|del\s+)?(.{2,90}?)\s*[\(\{\[]", re.I | re.S)
-LIMITES = re.compile(r"cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
-TRAS = re.compile(r"(t\S{0,2}rminos?\s+municipal(?:es)?|entidad(?:es)?\s+locales?\s+menor(?:es)?|anejos?|pueblos?|localidad(?:es)?)\s+(?:de\s+|del\s+)(.{3,160}?)(?=[.;:(]|\s+(?:cuy|con\s+exc|excep|excluy|perten|y\s+la\s+parte|dicho|en\s+la\s+provincia)|$)", re.I | re.S)
+LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
+CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn)inos?(?:\s+mun\S{2,9})?|municipios?|entidad(?:es)?\s+local(?:es)?\s+menor(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
+ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|monte\b|margen|r\S{0,2}o\b|sector|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
+NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|dicho\s+nombre|misma\s+denominaci\S+n)")
 
 
 def parecido(a, b):
@@ -123,52 +128,100 @@ def perimetro(seg):
     if not m:
         return ""
     p = seg[m.start():m.start() + 1500]
+    p = re.sub(r"\xad\s*|(?<=[a-zñ])-\s+(?=[a-zñ])", "", p)  # palabras partidas al final de línea
     lim = LIMITES.search(p)
     return p[:lim.start()] if lim else p
 
 
+def candidatos(per, nombre_zona):
+    """Nombres citados tras «término municipal de», «entidad local menor de», «anejo de»…
+    Devuelve (texto, es_pueblo). Se para en cuanto el texto deja de ser una lista de nombres."""
+    out, fin_pueblo = [], -999
+    for m in CLAVE.finditer(per):
+        pueblo = not re.match(r"(?i)t|parte|munic", m.group(1))
+        # «…perteneciente al término municipal de X» o «anejo Y del término municipal de X»:
+        # X es el municipio de un pueblo ya citado, no una parte más de la zona.
+        antes = per[max(0, m.start() - 25):m.start()]
+        if not pueblo and (re.search(r"(?i)pertenecientes?\s+al?\s*$", antes)
+                           or (re.search(r"(?i)\bdel\s*$", antes) and not re.search(r"(?i)parte\s+del\s*$", antes)
+                               and m.start() - fin_pueblo < 90)):
+            continue
+        if pueblo:
+            fin_pueblo = m.end()
+        resto = re.split(r"[.;:(\[{]", per[m.end():m.end() + 220])[0]
+        for trozo in re.split(r",", resto):
+            trozo = re.sub(r"\s+", " ", trozo).strip(" -")
+            trozo = re.sub(r"(?i)^(?:y|e)\s+", "", trozo)
+            if NOMBRE_ZONA.match(trozo):
+                out.append((nombre_zona, pueblo))
+                break
+            a = ALTO.search(trozo)
+            if a:
+                trozo = trozo[:a.start()].strip()
+            if trozo:
+                out.append((trozo, pueblo))
+            if a or re.match(r"(?i)(?:la|el|los|las)\s+(?:totalidad|parte)", trozo):
+                break
+    return out
+
+
+def resolver(x, prov, indice, nombres_prov):
+    """Filas del Nomenclátor para un nombre: exacto, partido por «y»/«e», o el más parecido (OCR)."""
+    n = norm(x)
+    if (prov, n) in indice:
+        return [(x, indice[(prov, n)], "exacto")]
+    partes = [re.sub(r"(?i)^de\s+", "", p) for p in re.split(r"\s+(?:y|e)\s+", x) if p.strip()]
+    if len(partes) > 1:
+        res = []
+        for p in partes:
+            res += resolver(p, prov, indice, nombres_prov)
+        return res
+    if re.match(r"(?i)(?:la|el|los|las)\s+(?:totalidad|parte)", x):
+        return []
+    cerca = difflib.get_close_matches(n, nombres_prov, n=1, cutoff=0.86)
+    return [(x, indice[(prov, cerca[0])], "aproximado")] if cerca else []
+
+
 def lugares(per, nombre_zona, prov, indice, municipios, nombres_prov):
     """Lugares del Nomenclátor citados en la frase del perímetro. Tolera errores de OCR."""
-    cands = []
-    for m in TRAS.finditer(per):
-        # «…perteneciente al término municipal de X»: X es el municipio de un pueblo ya citado, no la zona entera.
-        if re.search(r"(?i)pertenecientes?\s+al?\s*(?:l\s+)?$", per[max(0, m.start() - 25):m.start()]):
-            continue
-        for x in re.split(r",|\s+y\s+|\s+e\s+", m.group(2)):
-            x = re.sub(r"\s+", " ", x).strip(" -")
-            x = re.sub(r"(?i)^.*\b(?:menor(?:es)?|anejos?|municipal(?:es)?|pueblos?|localidad(?:es)?)\s+del?\s+", "", x)
-            if re.match(r"(?i)(?:la|el)\s+(?:totalidad|parte)\b", x):
-                continue
-            if re.fullmatch(r"(?i)(el\s+)?(mismo\s+nombre|misma\s+denominaci\S+n)", x) or re.search(r"(?i)mismo\s+nombre", x):
-                x = nombre_zona
-            if x:
-                cands.append((x, not re.match(r"(?i)t", m.group(1))))  # True: pueblo (entidad, anejo…)
-    if re.search(r"(?i)mismo\s+nombre", per) and nombre_zona not in [c[0] for c in cands]:
-        cands.append((nombre_zona, False))
+    # «…perteneciente al término municipal de X»: los pueblos citados son de X.
+    marco = set()
+    for m in re.finditer(r"(?i)pertenecientes?\s+al?\s+t\S{0,3}(?:rm|nn|rn)ino\s+mun\S{2,9}\s+de[il1]?\s+([^,.;(]{3,60})", per):
+        for _, filas, _ in resolver(m.group(1).strip(), prov, indice, nombres_prov):
+            marco |= {r["codmun"] for r in filas if r["tipo"] == "Municipio"}
+    orden = {"Entidad local menor": 0, "Entidad singular": 1, "Entidad colectiva": 2, "Otras entidades": 3, "Municipio": 4}
     out, vistos = [], set()
-    for x, pueblo in cands:
-        n = norm(x)
-        filas, metodo = indice.get((prov, n)), "exacto"
-        if not filas:
-            # OCR: «Palencla», «Villameı'lel»… se busca el nombre más parecido de la provincia.
-            cerca = difflib.get_close_matches(n, nombres_prov, n=1, cutoff=0.86)
-            if not cerca:
-                continue
-            filas, metodo = indice[(prov, cerca[0])], "aproximado"
-        # «término municipal de X» → el municipio; «entidad local menor / anejo de X» → el pueblo.
-        orden = {"Entidad local menor": 0, "Entidad singular": 1, "Entidad colectiva": 2, "Otras entidades": 3, "Municipio": 4}
-        if pueblo:
-            elegidas = sorted([r for r in filas if r["tipo"] != "Municipio"], key=lambda r: orden.get(r["tipo"], 9))[:1] or filas[:1]
-        else:
-            elegidas = [r for r in filas if r["tipo"] == "Municipio"] or sorted(filas, key=lambda r: orden.get(r["tipo"], 9))[:1]
-        for r in elegidas:
-            clave = (r["codmun"], "" if r["tipo"] == "Municipio" else r["codine"])
-            if clave in vistos:
-                continue
-            vistos.add(clave)
-            out.append({"nombre": r["nombre"], "tipo": r["tipo"], "codmun": r["codmun"],
-                        "municipio": municipios.get(r["codmun"], ""), "entidad": clave[1],
-                        "texto": x[:80], "metodo": metodo})
+    for x, pueblo in candidatos(per, nombre_zona):
+        res = resolver(x, prov, indice, nombres_prov)
+        if not res and x != nombre_zona and difflib.SequenceMatcher(None, norm(x), limpiar(nombre_zona)).ratio() >= 0.7:
+            x = nombre_zona  # el nombre de la zona mal leído por el OCR («Villazaltt», «Fonti09O»)
+        if x == nombre_zona and not res:
+            res = resolver(limpiar(nombre_zona), prov, indice, nombres_prov)
+        if not res and x == nombre_zona:
+            # «del mismo nombre» con un nombre de zona que no es un lugar: lo resuelve el cruce por nombre.
+            out.append({"nombre": x, "tipo": "", "codmun": "", "municipio": "", "entidad": "", "texto": x, "metodo": "mismo nombre"})
+            continue
+        for texto, filas, metodo in res:
+            # «término municipal de X» → el municipio; «entidad local menor / anejo de X» → el pueblo.
+            if marco and any(r["codmun"] in marco for r in filas):
+                filas = [r for r in filas if r["codmun"] in marco]
+            if pueblo:
+                elegidas = sorted([r for r in filas if r["tipo"] != "Municipio"], key=lambda r: orden.get(r["tipo"], 9))[:1] or filas[:1]
+            else:
+                elegidas = [r for r in filas if r["tipo"] == "Municipio"] or sorted(filas, key=lambda r: orden.get(r["tipo"], 9))[:1]
+            for r in elegidas:
+                clave = (r["codmun"], "" if r["tipo"] == "Municipio" else r["codine"])
+                if clave in vistos:
+                    continue
+                vistos.add(clave)
+                out.append({"nombre": r["nombre"], "tipo": r["tipo"], "codmun": r["codmun"],
+                            "municipio": municipios.get(r["codmun"], ""), "entidad": clave[1],
+                            "texto": texto[:80], "metodo": metodo, "_fila": r})
+    # Un nombre leído de forma aproximada que cae lejos (>20 km) de los leídos sin error es otro lugar.
+    exactos = [x["_fila"] for x in out if x["metodo"] == "exacto"]
+    out = [x for x in out if x["metodo"] != "aproximado" or not exactos or min(km(x["_fila"], e) for e in exactos) <= 20]
+    for x in out:
+        x.pop("_fila", None)
     return out
 
 
@@ -181,7 +234,15 @@ def main():
     if limite:
         disp = disp[:: max(1, len(disp) // limite)][:limite]  # muestra repartida por años y boletines
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
+    # Textos ya descargados en una ejecución anterior: no se vuelven a pedir.
     cache = {}
+    previos = SALIDA.replace(".jsonl", "-textos.jsonl.gz")
+    if os.path.exists(previos):
+        with gzip.open(previos, "rt", encoding="utf-8") as g:
+            for linea in g:
+                x = json.loads(linea)
+                cache[x["id"]] = (x.get("url", ""), x["texto"])
+        print(f"Textos ya descargados: {len(cache)}", flush=True)
     nombres = {}
     for (p, clave) in indice:
         nombres.setdefault(p, []).append(clave)
@@ -199,7 +260,7 @@ def main():
                                 "id": r["id"], "fecha": r["fecha"], "titulo": r["titulo"], "url": url,
                                 "caracteres": len(t), "estado": estado, "perimetro": per, "lugares": lug},
                                ensure_ascii=False) + "\n")
-            textos.write(json.dumps({"id": r["id"], "texto": t}, ensure_ascii=False) + "\n")
+            textos.write(json.dumps({"id": r["id"], "url": url, "texto": t}, ensure_ascii=False) + "\n")
             f.flush()
             print(f"{n}/{len(disp)} {r['fecha']} {r['titulo_zona']}: {len(t)} car., {estado}, "
                   f"{', '.join(x['nombre'] for x in lug) or '-'}", flush=True)
