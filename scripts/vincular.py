@@ -28,6 +28,8 @@ ZONAS = os.path.join(RAIZ, "data", "zonas.json")
 ENTIDADES = os.path.join(RAIZ, "fuentes", "ngmep", "entidades-cyl.csv")
 SALIDA = os.path.join(RAIZ, "data", "vinculos.json")
 INFORME = os.path.join(RAIZ, "fuentes", "ngmep", "informe.md")
+# Vínculos revisados a mano: prevalecen sobre el cruce por nombre.
+REVISIONES = os.path.join(RAIZ, "fuentes", "revisiones.csv")
 
 CYL = {"05", "09", "24", "34", "37", "40", "42", "47", "49"}
 TIPOS = {"Municipio", "Entidad singular", "Otras entidades", "Entidad colectiva"}
@@ -220,6 +222,29 @@ def main():
         elif not lista:
             sin.append((zid, titulo, prov))
 
+    # Revisiones a mano (plano u oficial): sustituyen a lo deducido por nombre.
+    nombres = {}
+    with open(ENTIDADES, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            nombres.setdefault(r["codine"], r["nombre"])
+    revisadas = {}
+    if os.path.exists(REVISIONES):
+        with open(REVISIONES, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                if r["nivel"] not in ("oficial", "plano"):
+                    raise SystemExit(f"Nivel no válido en revisiones.csv: {r['nivel']}")
+                revisadas.setdefault(r["zona"], []).append({
+                    "codmun": r["codmun"], "municipio": municipios.get(r["codmun"], ""),
+                    "entidad": r["entidad"], "entidad_nombre": nombres.get(r["entidad"], "") if r["entidad"] else "",
+                    "tipo": "Entidad" if r["entidad"] else "Municipio", "texto": "",
+                    "nivel": r["nivel"], "alcance": r["alcance"], "fuente": r["fuente"],
+                    "revisado": r["revisado"], "nota": r["nota"],
+                })
+    vinculos.update(revisadas)
+    sin = [x for x in sin if x[0] not in revisadas]
+    ambiguas = [x for x in ambiguas if x[0] not in revisadas]
+    parciales = [x for x in parciales if x[0] not in revisadas]
+
     salida = {
         "nota": "Vínculos deducidos por nombre: sin confirmar. BOE y BOCyL prevalecen sobre los planos y los planos sobre el nombre.",
         "fuente": FUENTE,
@@ -238,12 +263,12 @@ def main():
         f.write("# Informe del cruce por nombre\n\n")
         f.write(f"Fuente: {FUENTE}. Zonas: {total}.\n\n")
         f.write("| Resultado | Zonas | % |\n| --- | --- | --- |\n")
-        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, con más de un municipio", varios),
+        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, revisadas a mano", len(revisadas)), ("  de ellas, con más de un municipio", varios),
                           ("  de ellas, con alguna parte ambigua", len(parciales)),
                           ("Ambiguas (nombre repetido en la provincia)", len(ambiguas)),
                           ("Sin vincular", len(sin))]:
             f.write(f"| {nombre} | {n} | {100 * n / total:.1f} |\n")
-        f.write("\nTodo este archivo es nivel «nombre»: deducido, sin confirmar.\n")
+        f.write("\nSalvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.\n")
         f.write("\n## Ambiguas\n\n| Zona | Provincia | Candidatos |\n| --- | --- | --- |\n")
         for zid, t, p, d in sorted(ambiguas, key=lambda x: (x[2], x[1])):
             cands = "; ".join(f"«{tt}»: {', '.join(rs)}" for tt, rs in d)

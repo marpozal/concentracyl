@@ -4,19 +4,19 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2919 | 91.4 |
+| Vinculadas | 2921 | 91.5 |
+|   de ellas, revisadas a mano | 2 | 0.1 |
 |   de ellas, con más de un municipio | 45 | 1.4 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
-| Ambiguas (nombre repetido en la provincia) | 11 | 0.3 |
-| Sin vincular | 262 | 8.2 |
+| Ambiguas (nombre repetido en la provincia) | 10 | 0.3 |
+| Sin vincular | 261 | 8.2 |
 
-Todo este archivo es nivel «nombre»: deducido, sin confirmar.
+Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.
 
 ## Ambiguas
 
 | Zona | Provincia | Candidatos |
 | --- | --- | --- |
-| CARRERA, LA | Ávila | «la carrera»: La Carrera (La Carrera), La Carrera (Hoyorredondo) |
 | Escalonilla | Ávila | «escalonilla»: Escalonilla (Riofrío), Escalonilla (Tolbaños) |
 | Pascualcobo | Ávila | «pascualcobo»: Pascualcobo (Pascualcobo), Pascualcobo (Riocabado) |
 | CERECEDA | Burgos | «cereceda»: Cereceda (Oña), Cereceda (Valle de Mena) |
@@ -43,7 +43,6 @@ Todo este archivo es nivel «nombre»: deducido, sin confirmar.
 | AFORADOS DE MONEO | Burgos |
 | AYNOSA, LA | Burgos |
 | CEREZO DE RIOTIRÓN | Burgos |
-| CUBILLEJO | Burgos |
 | ESCÓBADOS, LOS | Burgos |
 | FRESNO DE RIOTIRÓN | Burgos |
 | Haza II Páramo de Corcos | Burgos |
