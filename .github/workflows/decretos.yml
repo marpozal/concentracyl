@@ -20,6 +20,8 @@ jobs:
       contents: write        # solo para guardar fuentes/decretos/ en esta rama
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Instalar lector de PDF
+        run: pip install --quiet pypdf==5.1.0
       - name: Leer decretos
         run: python3 scripts/decretos.py "$LIMITE"
       - name: Guardar en la rama

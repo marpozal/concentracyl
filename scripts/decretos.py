@@ -15,6 +15,7 @@ Respeta el robots.txt de boe.es y bocyl.jcyl.es y hace 1 petición por segundo.
 import csv
 import glob
 import html
+import io
 import json
 import os
 import re
@@ -69,7 +70,18 @@ def texto(r):
         m = re.search(r'<div id="textoxslt">(.*?)</div>\s*<!--', h, re.S) or re.search(r'<div id="textoxslt">(.*)', h, re.S)
         h = m.group(1) if m else h
     h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
-    return url, re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
+    # El BOE antiguo no tiene versión HTML («Texto no disponible»): se lee el PDF.
+    if len(t) < 300 and r["pdf"]:
+        raw = leer(r["pdf"])
+        if raw:
+            try:
+                from pypdf import PdfReader
+                t = re.sub(r"\s+", " ", " ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(raw)).pages)).strip()
+                url = r["pdf"]
+            except Exception as e:  # PDF dañado
+                print(f"PDF ilegible {r['pdf']}: {e}", flush=True)
+    return url, t
 
 
 def lugares(frag, prov, indice, municipios):
