@@ -69,21 +69,29 @@ def leer(url):
     return False  # fallo del servidor
 
 
+SIGUIENTE = {}  # año → número que se espera para el próximo número del BOE
+
+
 def pdfs_del_dia(d):
-    """Primero el número del día del año (BOE-1955-159 = 8 de junio); si no existe, la página del día."""
-    u = PDF.format(d=d, n=d.timetuple().tm_yday)
-    raw = leer(u)
-    if raw:
-        return [(u, raw)]
-    pagina = leer(DIA.format(d=d))
-    out = []
-    if pagina:
-        for href in sorted(set(re.findall(r'href="([^"]+\.pdf)"', pagina.decode("utf-8", "replace")))):
-            u2 = href if href.startswith("http") else "https://www.boe.es" + href if href.startswith("/") else DIA.format(d=d) + href
-            r2 = leer(u2)
-            if r2:
-                out.append((u2, r2))
-    return out if out else (False if raw is False else [])
+    """El PDF del día se llama BOE-AAAA-N.pdf, con N el número del diario en el año.
+    Hasta 1957 salía todos los días (N = día del año); después, no los domingos.
+    Se prueban el número siguiente al último encontrado y esas dos reglas."""
+    doy = d.timetuple().tm_yday
+    domingos = sum(1 for k in range(doy) if (d - dt.timedelta(days=k)).weekday() == 6)
+    sig = SIGUIENTE.get(d.year, 1)
+    probados = set()
+    for n in (sig, doy - domingos, doy, sig + 1):
+        if n < 1 or n in probados:
+            continue
+        probados.add(n)
+        u = PDF.format(d=d, n=n)
+        raw = leer(u)
+        if raw is False:
+            return False
+        if raw:
+            SIGUIENTE[d.year] = n + 1
+            return [(u, raw)]
+    return []
 
 
 def paginas(raw):
