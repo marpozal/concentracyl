@@ -51,6 +51,8 @@ def emparejar():
                 idx.setdefault((z[c["prov"]], v), []).append((z[c["id"]], z[c["titulo"]]))
     out = []
     for f in sorted(glob.glob(os.path.join(RAIZ, "fuentes", "boletines", "*.csv"))):
+        if os.path.basename(f).startswith("gazeta"):
+            continue  # el BOE anterior a 1960 trae otro formato: se trata aparte
         for r in csv.DictReader(open(f, encoding="utf-8")):
             t = re.sub(r"\s+", " ", sin_tildes(r["titulo"]))
             if not re.search(r"utilidad publica", t):
