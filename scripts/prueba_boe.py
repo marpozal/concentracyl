@@ -1,44 +1,32 @@
 #!/usr/bin/env python3
-"""Prueba (issue #5): ¿la API de datos abiertos del BOE da los sumarios de
-1953-1983 y en ellos aparecen los decretos de concentración parcelaria?
-Solo lee y escribe avisos en el registro de GitHub Actions; no guarda nada."""
-import json
+"""Prueba (issue #5), segunda parte: ¿el texto de cada decreto (XML del BOE)
+trae el perímetro de la zona? ¿Desde qué año hay sumarios en la API?
+Solo lee y escribe en el registro de GitHub Actions; no guarda nada."""
+import re
 import time
-import unicodedata
 import urllib.request
 
-API = "https://www.boe.es/datosabiertos/api/boe/sumario/{}"
-FECHAS = ["19530605", "19581105", "19641124", "19641205", "19650101", "19661010",
-          "19691001", "19710104", "19750301", "19801015", "19830301"]
+UA = {"User-Agent": "concentracyl-prueba"}
+IDS = ["BOE-A-1964-23393", "BOE-A-1964-20835", "BOE-A-1964-20840", "BOE-A-1964-20836"]
+for i in IDS:
+    url = f"https://www.boe.es/diario_boe/xml.php?id={i}"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            x = r.read().decode("utf-8", "replace")
+        texto = re.sub(r"<[^>]+>", " ", x.split("<texto>", 1)[-1])
+        texto = re.sub(r"\s+", " ", texto)
+        m = re.search(r"[^.]*per[ií]metro[^.]*\.", texto)
+        print(f"PERIMETRO {i}: {m.group(0).strip() if m else 'NO ENCONTRADO'} || INICIO: {texto[:400]}")
+    except Exception as e:  # noqa: BLE001
+        print(f"ERROR {i}: {e}")
+    time.sleep(2)
 
-
-def sin_tildes(s):
-    return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
-
-
-def items(nodo):
-    if isinstance(nodo, dict):
-        if "titulo" in nodo and "identificador" in nodo:
-            yield nodo
-        for v in nodo.values():
-            yield from items(v)
-    elif isinstance(nodo, list):
-        for v in nodo:
-            yield from items(v)
-
-
-for f in FECHAS:
-    req = urllib.request.Request(API.format(f), headers={"Accept": "application/json",
-                                                          "User-Agent": "concentracyl-prueba"})
+for f in ["19591231", "19600102", "19600104", "19600105", "19600107"]:
+    req = urllib.request.Request(f"https://www.boe.es/datosabiertos/api/boe/sumario/{f}",
+                                 headers={"Accept": "application/json", **UA})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
-            datos = json.load(r)
-        todos = list(items(datos))
-        cp = [i for i in todos if "concentracion parcelaria" in sin_tildes(i["titulo"])]
-        print(f"::notice title=BOE {f}::{len(todos)} disposiciones, {len(cp)} de concentración parcelaria")
-        for i in cp[:6]:
-            urls = {k: v for k, v in i.items() if k.startswith("url")}
-            print(f"::notice title=BOE {f} {i['identificador']}::{i['titulo'][:300]} | {json.dumps(urls)[:300]}")
+            print(f"SUMARIO {f}: OK {len(r.read())} bytes")
     except Exception as e:  # noqa: BLE001
-        print(f"::warning title=BOE {f}::{type(e).__name__}: {e}")
+        print(f"SUMARIO {f}: {e}")
     time.sleep(2)
