@@ -1,0 +1,17 @@
+name: Prueba BOE (issue 5)
+
+# Solo se ejecuta al subir cambios a esta rama de prueba. No toca main ni la web.
+on:
+  push:
+    branches: [buscador/5-boe]
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Leer sumarios del BOE de prueba
+        run: python3 scripts/prueba_boe.py
