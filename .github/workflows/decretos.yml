@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 env:
-  LIMITE: "40"   # prueba: 40 disposiciones. Vacío = todas.
+  LIMITE: ""     # vacío = todas (la prueba fue con 40)
 
 jobs:
   decretos:
