@@ -1,0 +1,262 @@
+#!/usr/bin/env python3
+"""Vincula cada zona de concentración parcelaria con municipios y entidades
+de población, cruzando su nombre con el Nomenclátor Geográfico de Municipios
+y Entidades de Población (NGMEP) del IGN.
+
+Es el primer nivel de confianza del buscador («nombre»): una coincidencia de
+nombre dentro de la misma provincia. No prueba que la zona cubra ese territorio;
+los niveles «oficial» (BOE/BOCyL) y «plano» llegarán en otros issues y
+prevalecen sobre este.
+
+Uso:
+  python3 scripts/vincular.py --ngmep CARPETA   # extrae CyL del NGMEP y vincula
+  python3 scripts/vincular.py                   # vincula con fuentes/ngmep/entidades-cyl.csv
+
+Salidas:
+  data/vinculos.json            vínculos por zona (lo leerá la web)
+  fuentes/ngmep/informe.md      resumen y zonas sin vincular o ambiguas
+"""
+import argparse
+import csv
+import json
+import os
+import re
+import unicodedata
+
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ZONAS = os.path.join(RAIZ, "data", "zonas.json")
+ENTIDADES = os.path.join(RAIZ, "fuentes", "ngmep", "entidades-cyl.csv")
+SALIDA = os.path.join(RAIZ, "data", "vinculos.json")
+INFORME = os.path.join(RAIZ, "fuentes", "ngmep", "informe.md")
+
+CYL = {"05", "09", "24", "34", "37", "40", "42", "47", "49"}
+TIPOS = {"Municipio", "Entidad singular", "Otras entidades", "Entidad colectiva"}
+FUENTE = "NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nombre"
+
+# Palabras que describen el tipo de zona y no un lugar.
+RUIDO = [
+    r"\(?iniciativa privada\)?", r"\bzona regable (del?|de la|de los|de las)\b", r"^zona regable\b",
+    r"^zr\b", r"\b\d+\s*(a|ª|º)?\s*fase\b", r"\bfase\s*\d+\b", r"\bsector\s*[ivx\d]+\b",
+    r"\bdemarcacion\s*\d+\b", r"\b(secano|regadio|monte|montes|vinas|vina|vega|s \d+)$",
+    r"\b(i|ii|iii|iv|v|vi|vii|viii|ix|x)\b$", r"\b(primera|segunda|tercera) (fase|parte)\b",
+    r"\bampliacion\b", r"\b(1|2|3)\b$",
+]
+PARTICULAS = {"de", "del", "la", "las", "los", "el", "y", "e", "en", "canal", "zona", "rio"}
+
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower())
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    s = re.sub(r"[^a-z0-9ºª()]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def variantes(nombre):
+    """«Olmillo, El» → «el olmillo»; «Bierzo/Berciu» → ambas."""
+    out = set()
+    for v in nombre.split("/"):
+        v = v.strip()
+        m = re.match(r"(.*),\s*(El|La|Los|Las|Lo)$", v)
+        if m:
+            v = f"{m.group(2)} {m.group(1)}"
+        n = norm(v)
+        if n:
+            out.add(n)
+    return out
+
+
+def limpiar(t):
+    t = norm(t)
+    for r in RUIDO:
+        t = re.sub(r, " ", t)
+    return re.sub(r"\s+", " ", t).strip(" -")
+
+
+ABREV = [(r"\bsto\b", "santo"), (r"\bsta\b", "santa"), (r"\bstgo\b", "santiago"),
+         (r"\bntra\b", "nuestra"), (r"\bsec\b", "secano")]
+
+
+def con_articulo(t):
+    """«bohodon, el» o «ajo el» → «el bohodon», «el ajo»."""
+    m = re.match(r"(.*?)[ ,]+(el|la|los|las)$", t)
+    return f"{m.group(2)} {m.group(1)}" if m else t
+
+
+def trozos(titulo):
+    """Candidatos de nombre de lugar dentro del título de la zona, por orden:
+    el título entero, lo que va entre paréntesis y cada parte separada por
+    comas, guiones o «y». Cada uno, tal cual y sin las palabras de tipo de zona."""
+    t = titulo.lower()
+    for a, b in ABREV:
+        t = re.sub(a, b, t)
+    t = con_articulo(t.strip())
+    fuera = re.sub(r"\(.*?\)", " ", t)
+    crudos = [fuera] + re.findall(r"\((.*?)\)", t)
+    crudos += re.split(r"\s*(?:,|;|/| y | e |\s-\s|-)\s*", fuera)
+    vistos, out = set(), []
+    for c in crudos:
+        for v in (norm(con_articulo(c.strip())), limpiar(con_articulo(c.strip()))):
+            v = v.replace("(", "").replace(")", "").strip()
+            if v and v not in vistos and len(v) >= 3 and v not in PARTICULAS:
+                vistos.add(v)
+                out.append(v)
+    return out
+
+
+def extraer_ngmep(carpeta):
+    """Copia a fuentes/ las entidades de CyL del NGMEP (ENTIDADES.csv y EATIMS.csv)."""
+    filas = []
+    with open(os.path.join(carpeta, "ENTIDADES.csv"), encoding="latin-1", newline="") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            if r["COD_PROV"] in CYL and r["TIPO"] in TIPOS and r["SUPRIMIDA_INE"] != "VERDADERO":
+                filas.append({"codine": r["CODIGOINE"], "nombre": r["NOMBRE"], "tipo": r["TIPO"],
+                              "codmun": r["INEMUNI"], "prov": r["COD_PROV"],
+                              "lon": r["LONGITUD_ETRS89_REGCAN95"].replace(",", "."),
+                              "lat": r["LATITUD_ETRS89_REGCAN95"].replace(",", ".")})
+    with open(os.path.join(carpeta, "EATIMS.csv"), encoding="latin-1", newline="") as f:
+        for r in csv.DictReader(f, delimiter=";"):
+            if r["CODPROV"] in CYL:
+                filas.append({"codine": r["CODINE"], "nombre": r["DENOMINACION"],
+                              "tipo": "Entidad local menor", "codmun": r["INEMUNICIPIO"],
+                              "prov": r["CODPROV"],
+                              "lon": r["LONGITUD_ETRS89_REGCAN95"].replace(",", "."),
+                              "lat": r["LATITUD_ETRS89_REGCAN95"].replace(",", ".")})
+    os.makedirs(os.path.dirname(ENTIDADES), exist_ok=True)
+    with open(ENTIDADES, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(filas[0]))
+        w.writeheader()
+        w.writerows(sorted(filas, key=lambda x: (x["codine"], x["tipo"])))
+    return len(filas)
+
+
+def cargar_indice():
+    municipios, indice = {}, {}
+    with open(ENTIDADES, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["tipo"] == "Municipio":
+                municipios[r["codmun"]] = r["nombre"]
+            for v in variantes(r["nombre"]):
+                indice.setdefault((r["prov"], v), []).append(r)
+    return municipios, indice
+
+
+def resolver(prov, trozo, indice):
+    """Devuelve los municipios (y entidad) que llevan ese nombre en la provincia."""
+    filas = indice.get((prov, trozo), [])
+    if not filas:
+        return []
+    porm = {}
+    for r in filas:
+        actual = porm.get(r["codmun"])
+        # Si el nombre es el del municipio, el vínculo es al municipio entero.
+        if r["tipo"] == "Municipio" or actual is None:
+            porm[r["codmun"]] = r
+    return list(porm.values())
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ngmep", help="carpeta con el NGMEP descomprimido")
+    a = ap.parse_args()
+    if a.ngmep:
+        print(f"Entidades de CyL extraídas: {extraer_ngmep(a.ngmep)}")
+
+    datos = json.load(open(ZONAS, encoding="utf-8"))
+    c = {k: i for i, k in enumerate(datos["cols"])}
+    municipios, indice = cargar_indice()
+
+    vinculos, sin, ambiguas, parciales = {}, [], [], []
+    for z in datos["zonas"]:
+        zid, titulo, prov = z[c["id"]], z[c["titulo"]], z[c["prov"]]
+        encontrados, dudas = [], []
+        # Un paréntesis suele nombrar el municipio: «Guadapero (Serradilla del Arroyo)».
+        # Si nombra municipios, los demás trozos tienen que estar dentro de ellos.
+        marco = set()
+        for x in re.findall(r"\((.*?)\)", titulo):
+            for r in resolver(prov, limpiar(x), indice):
+                if r["tipo"] == "Municipio":
+                    marco.add(r["codmun"])
+        for t in trozos(titulo):
+            res = resolver(prov, t, indice)
+            if marco:
+                res = [r for r in res if r["codmun"] in marco]
+            if len(res) == 1:
+                encontrados.append((t, res[0]))
+            elif len(res) > 1:
+                dudas.append((t, res))
+            # Si el título entero ya coincide, no se trocea más.
+            if encontrados and t == trozos(titulo)[0]:
+                break
+        # Un nombre repetido se resuelve si una de sus opciones está en un
+        # municipio que ya sale en otra parte del título.
+        ya = {r["codmun"] for _, r in encontrados}
+        quedan = []
+        for t, rs in dudas:
+            dentro = [r for r in rs if r["codmun"] in ya]
+            if len(dentro) == 1:
+                encontrados.append((t, dentro[0]))
+            else:
+                quedan.append((t, rs))
+        dudas = quedan
+        lista, vistos = [], set()
+        for t, r in encontrados:
+            clave = (r["codmun"], r["codine"] if r["tipo"] != "Municipio" else "")
+            if clave in vistos:
+                continue
+            vistos.add(clave)
+            lista.append({
+                "codmun": r["codmun"], "municipio": municipios.get(r["codmun"], ""),
+                "entidad": "" if r["tipo"] == "Municipio" else r["codine"],
+                "entidad_nombre": "" if r["tipo"] == "Municipio" else r["nombre"],
+                "tipo": r["tipo"], "texto": t, "nivel": "nombre", "alcance": "",
+                "fuente": FUENTE, "revisado": "",
+            })
+        if lista:
+            vinculos[zid] = lista
+        if dudas and lista:
+            parciales.append((zid, titulo, prov, [(t, [f"{r['nombre']} ({municipios.get(r['codmun'], r['codmun'])})" for r in rs]) for t, rs in dudas]))
+        if dudas and not lista:
+            ambiguas.append((zid, titulo, prov, [(t, [f"{r['nombre']} ({municipios.get(r['codmun'], r['codmun'])})" for r in rs]) for t, rs in dudas]))
+        elif not lista:
+            sin.append((zid, titulo, prov))
+
+    salida = {
+        "nota": "Vínculos deducidos por nombre: sin confirmar. BOE y BOCyL prevalecen sobre los planos y los planos sobre el nombre.",
+        "fuente": FUENTE,
+        "niveles": ["oficial", "plano", "nombre"],
+        "zonas": vinculos,
+    }
+    with open(SALIDA, "w", encoding="utf-8") as f:
+        json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
+        f.write("\n")
+
+    total = len(datos["zonas"])
+    pn = {"05": "Ávila", "09": "Burgos", "24": "León", "34": "Palencia", "37": "Salamanca",
+          "40": "Segovia", "42": "Soria", "47": "Valladolid", "49": "Zamora"}
+    varios = sum(1 for v in vinculos.values() if len({x["codmun"] for x in v}) > 1)
+    with open(INFORME, "w", encoding="utf-8") as f:
+        f.write("# Informe del cruce por nombre\n\n")
+        f.write(f"Fuente: {FUENTE}. Zonas: {total}.\n\n")
+        f.write("| Resultado | Zonas | % |\n| --- | --- | --- |\n")
+        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, con más de un municipio", varios),
+                          ("  de ellas, con alguna parte ambigua", len(parciales)),
+                          ("Ambiguas (nombre repetido en la provincia)", len(ambiguas)),
+                          ("Sin vincular", len(sin))]:
+            f.write(f"| {nombre} | {n} | {100 * n / total:.1f} |\n")
+        f.write("\nTodo este archivo es nivel «nombre»: deducido, sin confirmar.\n")
+        f.write("\n## Ambiguas\n\n| Zona | Provincia | Candidatos |\n| --- | --- | --- |\n")
+        for zid, t, p, d in sorted(ambiguas, key=lambda x: (x[2], x[1])):
+            cands = "; ".join(f"«{tt}»: {', '.join(rs)}" for tt, rs in d)
+            f.write(f"| {t} | {pn[p]} | {cands} |\n")
+        f.write("\n## Vinculadas con alguna parte ambigua\n\n| Zona | Provincia | Parte sin resolver |\n| --- | --- | --- |\n")
+        for zid, t, p, d in sorted(parciales, key=lambda x: (x[2], x[1])):
+            cands = "; ".join(f"«{tt}»: {', '.join(rs)}" for tt, rs in d)
+            f.write(f"| {t} | {pn[p]} | {cands} |\n")
+        f.write("\n## Sin vincular\n\n| Zona | Provincia |\n| --- | --- |\n")
+        for zid, t, p in sorted(sin, key=lambda x: (x[2], x[1])):
+            f.write(f"| {t} | {pn[p]} |\n")
+    print(f"Vinculadas {len(vinculos)}/{total} · ambiguas {len(ambiguas)} · sin vincular {len(sin)}")
+
+
+if __name__ == "__main__":
+    main()
