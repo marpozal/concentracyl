@@ -93,7 +93,7 @@ def texto(r):
 
 ZONA_TXT = re.compile(r"concentraci\S{0,4}n\s+parcelari\S{0,3}\s+de\s+(?:la\s+)?zona\s+(?:de\s+|del\s+)?(.{2,90}?)\s*[\(\{\[]", re.I | re.S)
 LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
-CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn)inos?(?:\s+mun\S{2,9})?|municipios?|entidad(?:es)?\s+local(?:es)?\s+menor(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
+CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn|m)\S?n[oQ0]s?(?:\s+\S{0,2}(?:mun|unic|unie|cipa)\S{0,8})?|municipios?|entidad(?:es)?\s+local(?:es)?\s+menor(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
 ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|monte\b|margen|r\S{0,2}o\b|sector|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
 NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|dicho\s+nombre|misma\s+denominaci\S+n)")
 
@@ -139,6 +139,9 @@ def candidatos(per, nombre_zona):
     """Nombres citados tras «término municipal de», «entidad local menor de», «anejo de»…
     Devuelve (texto, es_pueblo). Se para en cuanto el texto deja de ser una lista de nombres."""
     out, fin_pueblo = [], -999
+    # «…el del término municipal del mismo nombre»: la zona se llama como su municipio.
+    if re.search(r"(?i)(?:mismo|dicho)\s+nombre|misma\s+denominaci", per[:300]):
+        out.append((nombre_zona, False))
     for m in CLAVE.finditer(per):
         pueblo = not re.match(r"(?i)t|parte|munic", m.group(1))
         # «…perteneciente al término municipal de X» o «anejo Y del término municipal de X»:
