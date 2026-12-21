@@ -1,0 +1,47 @@
+name: Inventario de documentos (issues 3 y 4)
+
+# Lee las fichas de Agricultura y anota los documentos de cada zona.
+# Solo se ejecuta en la rama buscador/4-pdf: no toca main ni la web.
+on:
+  push:
+    branches: [buscador/4-pdf]
+    paths: [scripts/documentos.py, .github/workflows/documentos.yml]
+
+permissions: {}
+
+env:
+  LIMITE: "15"   # prueba: 15 zonas por grupo. Vacío = todas.
+
+jobs:
+  inventario:
+    name: ${{ matrix.nombre }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write        # solo para guardar fuentes/documentos/ en esta rama
+    strategy:
+      fail-fast: false
+      max-parallel: 1        # una sola petición a la vez a cada servidor
+      matrix:
+        include:
+          - { nombre: "León y Zamora", grupo: "24,49" }
+          - { nombre: "Valladolid, Palencia y Salamanca", grupo: "47,34,37" }
+          - { nombre: "Burgos", grupo: "09" }
+          - { nombre: "Soria, Segovia y Ávila", grupo: "42,40,05" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Instalar lector de PDF
+        run: pip install --quiet pypdf==5.1.0
+      - name: Inventario
+        run: python3 scripts/documentos.py ${{ matrix.grupo }} $LIMITE
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuentes/documentos/
+          git commit -m "Inventario de documentos: ${{ matrix.nombre }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin buscador/4-pdf && git push origin HEAD:buscador/4-pdf && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
