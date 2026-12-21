@@ -4,12 +4,12 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2920 | 91.5 |
+| Vinculadas | 2932 | 91.9 |
 |   de ellas, revisadas a mano | 4 | 0.1 |
-|   de ellas, con más de un municipio | 45 | 1.4 |
+|   de ellas, con más de un municipio | 50 | 1.6 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 8 | 0.3 |
-| Sin vincular | 264 | 8.3 |
+| Sin vincular | 252 | 7.9 |
 
 Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.
 
@@ -30,6 +30,15 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 
 | Zona | Provincia | Parte sin resolver |
 | --- | --- | --- |
+
+## Descartados por distancia (más de 20 km del resto de la zona)
+
+| Zona | Provincia | Parte | Lugar descartado | km |
+| --- | --- | --- | --- | --- |
+| Bercianos del P. y Villar (Regadío) | León | «villar» | Villar (Villagatón) | 48 |
+| Culebros-Requejo-Corús | León | «requejo» | Requejo (Sobrado) | 59 |
+| SANTOVENIA DE LA VALDONCINA-VALVERDE | León | «valverde» | Valverde (Balboa) | 110 |
+| Aguilar de Tera-Monte y Viñas | Zamora | «vinas» | Viñas (Viñas) | 57 |
 
 ## Sin vincular
 
@@ -69,8 +78,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | ALDEA LA-VILL-QUINT.( Secano) | León |
 | ANTOÑANES Y GRISUELA | León |
 | BERCIANOS DEL P.Y VILLAR (Secano) | León |
-| CASTRILLO DE LA VALD. (Secano) | León |
-| CASTRILLO DE LA VALD.( Regadio) | León |
 | CASTROTIERRA | León |
 | CASTROTIERRA-VALLE DE LA VALD | León |
 | Canal Bajo del Bierzo | León |
@@ -85,11 +92,7 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | MALILLOS (Regadio) | León |
 | MALILLOS (Secano) | León |
 | Margen Izquierda del Porma (Sectores III y IV) | León |
-| POBLADURA DE PELAYO G.-ZUARES | León |
 | PRIARANZA-SANTALLA-VILLALIBRE | León |
-| Payuelos 01. Valdepolo-Mansilla | León |
-| Payuelos 02. Santas Martas | León |
-| Payuelos 03. El Burgo Ranero | León |
 | Payuelos 04. Sta Cristina-Villamoratiel | León |
 | Payuelos 06. Bercianos-Gordaliza | León |
 | Payuelos 11.2. Villapadierna | León |
@@ -97,8 +100,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | REPRESA-VILLAMAYOR (Secano) | León |
 | SAELICES DEL RIO | León |
 | SAN CIPRIANO-VILLAF-SECOS (Secano) | León |
-| SAN ESTEBAN DE NOG. (Secano) | León |
-| SAN ESTEBAN DE NOG.(Regadio) | León |
 | SAN MAMES-SANTIAGO DE LA VALD | León |
 | SAN MILLAN VILLADEMOR. (Regadio) | León |
 | SAN MILLAN VILLADEMOR. (Secano) | León |
@@ -193,7 +194,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | PINILLA DE AMBROZ | Segovia |
 | PUEBLA DE PEDRAZA,LA | Segovia |
 | SAN PEDRO GAILLOS | Segovia |
-| SANTIUSTE DE S. JUAN BAUTISTA | Segovia |
 | VALLES DE FUENTIDUEÑA | Segovia |
 | ABIONCILLO | Soria |
 | CANREDONDO | Soria |
@@ -225,7 +225,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | VENTOSA DE S.PEDRO - PALACIO DE S.PEDRO | Soria |
 | Valverde de Ágreda | Soria |
 | ZONA REGABLE CANAL DE ALMAZAN | Soria |
-| ALDEAMAYOR DE S. MARTIN | Valladolid |
 | BARRUELO | Valladolid |
 | BERRUECES DE CAMPOS | Valladolid |
 | CARPIO, EL | Valladolid |
@@ -238,7 +237,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | MAYORGA DE CAMPOS | Valladolid |
 | Mayorga de Campos Noroeste | Valladolid |
 | Monte de Íscar | Valladolid |
-| Payuelos 10. Mayorga-Melgar | Valladolid |
 | RENEDO | Valladolid |
 | ROALES | Valladolid |
 | SIETEIGLESIAS DE TRABANCOS | Valladolid |
@@ -285,7 +283,6 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 | SANTA CRISTINA DE LA POLVOR II | Zamora |
 | SANTA CRISTINA DE LA POLVOR III | Zamora |
 | SANTOVENIA DEL ESLA | Zamora |
-| SIERRA DE CARPURIAS-VILLAFERR. | Zamora |
 | SOCASTRO-MILLES D.L.POLVOROSA | Zamora |
 | Santa Eulalia de Río Negro | Zamora |
 | Sesnández | Zamora |
