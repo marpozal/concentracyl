@@ -425,6 +425,10 @@ button,input,select{font:inherit;color:inherit}
 .afl a:hover{border-color:var(--olive)}.afl a small{color:var(--mute)}
 .leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);margin:0}
 @media (max-width:520px){.sg .sgr{display:none}}
+.kind.bol{background:var(--ink);color:#fff}
+.bl{list-style:none;margin:8px 0 0;padding:0}.bl li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--soft);padding:10px 0}
+.bl li>a:first-of-type{flex:1;color:var(--ink);text-decoration:none;min-width:0}.bl li>a:first-of-type:hover span{text-decoration:underline}
+.bl small{display:block;color:var(--mute);font-size:13px;margin-top:2px}.bl .pdf{font-size:13px;white-space:nowrap;min-height:24px}
 .since{margin:8px 0 0;font-size:14px;font-weight:600;color:#8A4E0C}
 .t.fi{font-size:14px}.t.fi th{font-size:14px;color:var(--ink);border-bottom:1px solid var(--soft);font-weight:400;white-space:normal}.t.fi td{padding:8px 10px;font-size:13px;color:var(--mute)}.t.fi td.num{color:var(--ink);font-size:15px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;font-size:13px}.meta dt{color:var(--mute)}.meta dd{margin:0;font-weight:600}
@@ -794,6 +798,7 @@ function openZone(i, push) {
       <p style="margin:10px 0 0;font-size:15px;color:#4A463B">${FTXT[z.fase]}</p></div>
     ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>` : ''}
     <div id="zLug"></div>
+    <div id="zBol" class="noprint"></div>
     <a class="off big" href="${esc(z.link)}" target="_blank" rel="noopener"><span>Ver documentos y planos en la ficha oficial de la Junta ↗</span><small>Memorias, bases, proyecto, planos y anuncios publicados por la Junta</small></a>
     <div class="facts"><div><small>Superficie</small><b>${fmt(z.sup)} ha</b></div><div><small>Propietarios</small><b>${fmt(z.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(z.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(z.fincas)}</b></div></div>
     ${inds ? `<div><h3 style="font-size:18px;margin:0 0 6px">Indicadores <span style="font:13px 'Source Sans 3',sans-serif;color:var(--mute)">(calculados con los datos del portal)</span></h3><table class="t fi"><tbody>${inds}</tbody></table></div>` : ''}
@@ -803,6 +808,8 @@ function openZone(i, push) {
     <button class="btn noprint" type="button" id="dPrint" style="justify-content:center">Imprimir o guardar en PDF</button>
     <p class="cap noprint" style="margin:0">Fuente: Junta de Castilla y León · Datos abiertos (CC BY 4.0). Consulta: ${fdate(today())}.</p></div>`;
   $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); $('shade').classList.add('open'); $('drawer').scrollTop = 0;
+  cargarBoletines().then(() => { const el = $('zBol'); if (!el || !$('drawer').classList.contains('open')) return;
+    el.innerHTML = bolHtml((BOL[z.id] || []).slice().reverse(), 'En el BOE y el BOCyL', false); });
   cargarLugares().then(() => { const el = $('zLug'); if (!el || !$('drawer').classList.contains('open')) return; const ls = ZL[z.i] || [];
     el.innerHTML = `<h3 style="font-size:18px;margin:0">Municipios y pueblos afectados</h3>` + (ls.length
       ? `<ul class="afl">${ls.map((x) => `<li><a href="#lugar-${esc(x.k)}" data-lug="${esc(x.k)}"><span class="kind ${x.tipo === 'm' ? 'mun' : 'ent'}">${x.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><span>${esc(x.nombre)}${x.tipo === 'e' ? ' <small>(' + esc(x.municipio) + ')</small>' : ''}</span><span class="niv ${x.nivel}">${NIVC[x.nivel]}</span></a></li>`).join('')}</ul>${ls.some((x) => x.nivel === 'nombre') ? '<p class="cap" style="margin:6px 0 0">«Deducido»: sale del nombre de la zona y aún no está confirmado con el BOE, el BOCyL o los planos.</p>' : ''}`
@@ -830,7 +837,20 @@ function fromHash() {
 }
 
 /* Municipios y pueblos (data/vinculos.json): qué zonas afectan a cada uno */
-let LUG = null, LUGK = {}, ZL = {}, lugP = null;
+let LUG = null, LUGK = {}, ZL = {}, lugP = null, BOL = null, bolP = null;
+function cargarBoletines() {
+  if (!bolP) bolP = fetch('data/boletines.json').then((r) => r.json()).then((v) => { BOL = v.zonas; }).catch(() => { BOL = {}; });
+  return bolP;
+}
+const bolUrl = (x) => (x[0] === 'BOE' ? 'https://www.boe.es/diario_boe/txt.php?id=' + encodeURIComponent(x[2]) : 'https://bocyl.jcyl.es/html/' + x[1].slice(0, 4) + '/' + x[1].slice(5, 7) + '/' + x[1].slice(8, 10) + '/html/' + encodeURIComponent(x[2]) + '.do');
+function bolHtml(items, titulo, conZona) {
+  if (!items.length) return `<h3 style="font-size:18px;margin:0">${titulo}</h3><p class="cap" style="margin:4px 0 0">No hemos encontrado ninguna disposición con el nombre de ${conZona ? 'estas zonas' : 'esta zona'} en el BOE (1960-1983) ni en el BOCyL (1983-2026).</p>`;
+  const li = (x) => `<li><a href="${esc(bolUrl(x))}" target="_blank" rel="noopener"><span class="kind bol">${x[0]}</span> <span><strong>${fdate(x[1])}</strong> · ${esc(x[3])}</span>${conZona ? `<small>Zona: ${esc(x.z)}</small>` : ''}</a>${x[4] ? `<a class="pdf" href="${esc(x[4])}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</li>`;
+  const prim = items.slice(0, 12), resto = items.slice(12);
+  return `<h3 style="font-size:18px;margin:0">${titulo} <span style="font:13px 'Source Sans 3',sans-serif;color:var(--mute)">(${items.length})</span></h3>
+    <ul class="bl">${prim.map(li).join('')}</ul>${resto.length ? `<details><summary>Ver las ${resto.length} restantes</summary><ul class="bl">${resto.map(li).join('')}</ul></details>` : ''}
+    <p class="cap" style="margin:6px 0 0">Encontradas porque el título de la disposición nombra la zona: comprueba que se refiere a ${conZona ? 'la zona indicada' : 'esta zona'}. No se enlazan las notificaciones a particulares.</p>`;
+}
 const NIVC = { oficial: 'Oficial', plano: 'Plano', nombre: 'Deducido' };
 const NIVEL = { oficial: 'Confirmada en el BOE o el BOCyL', plano: 'Comprobada en los planos de la Junta', nombre: 'Deducida del nombre de la zona, sin confirmar' };
 function cargarLugares() {
@@ -875,10 +895,14 @@ function openLugar(k, push) {
     <div class="facts"><div><small>Zonas</small><b>${zs.length}</b></div><div><small>En curso</small><b>${cur}</b></div><div><small>Finalizadas</small><b>${zs.length - cur}</b></div><div><small>Superficie de esas zonas</small><b>${fmt(Math.round(ha))} ha</b></div></div>
     ${deducidas ? `<div class="warn">${deducidas === zs.length ? 'Todas estas relaciones se han deducido' : deducidas + ' de ' + zs.length + ' relaciones se han deducido'} del nombre de la zona y todavía no están confirmadas con el BOE, el BOCyL o los planos.</div>` : ''}
     <div>${cuerpo}</div>
+    <div id="lBol"></div>
     ${mun ? `<a class="off" href="#lugar-${esc(mun.k)}" data-lug="${esc(mun.k)}"><span>Ver todas las zonas del municipio de ${esc(mun.nombre)}</span></a>` : ''}
     <p class="leg"><span><span class="niv oficial">Oficial</span> BOE o BOCyL</span><span><span class="niv plano">Plano</span> planos de la Junta</span><span><span class="niv nombre">Deducido</span> por el nombre, sin confirmar</span></p>
     <p class="cap" style="margin:0">Superficie: la que publica la Junta para cada zona entera, aunque solo una parte esté en este ${l.tipo === 'm' ? 'municipio' : 'pueblo'}. Municipios y pueblos: Nomenclátor Geográfico de Municipios y Entidades de Población (IGN). Zonas: Junta de Castilla y León, datos abiertos (CC BY 4.0).</p></div>`;
   $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); $('shade').classList.add('open'); $('drawer').scrollTop = 0;
+  cargarBoletines().then(() => { const el = $('lBol'); if (!el) return;
+    const items = []; zs.forEach((x) => (BOL[x.z.id] || []).forEach((b) => items.push(Object.assign(b.slice(), { z: x.z.titulo }))));
+    items.sort((a, b) => (a[1] > b[1] ? -1 : 1)); el.innerHTML = bolHtml(items, 'Sus zonas en el BOE y el BOCyL', true); });
   $('dClose').addEventListener('click', closeZone); $('dClose').focus();
 }
 
