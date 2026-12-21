@@ -4,11 +4,11 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2921 | 91.5 |
-|   de ellas, revisadas a mano | 2 | 0.1 |
+| Vinculadas | 2923 | 91.6 |
+|   de ellas, revisadas a mano | 4 | 0.1 |
 |   de ellas, con más de un municipio | 45 | 1.4 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
-| Ambiguas (nombre repetido en la provincia) | 10 | 0.3 |
+| Ambiguas (nombre repetido en la provincia) | 8 | 0.3 |
 | Sin vincular | 261 | 8.2 |
 
 Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.
@@ -17,10 +17,8 @@ Salvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: d
 
 | Zona | Provincia | Candidatos |
 | --- | --- | --- |
-| Escalonilla | Ávila | «escalonilla»: Escalonilla (Riofrío), Escalonilla (Tolbaños) |
 | Pascualcobo | Ávila | «pascualcobo»: Pascualcobo (Pascualcobo), Pascualcobo (Riocabado) |
 | CERECEDA | Burgos | «cereceda»: Cereceda (Oña), Cereceda (Valle de Mena) |
-| QUINTANILLAS, LAS | Burgos | «las quintanillas»: Las Quintanillas (Merindad de Cuesta-Urria), Las Quintanillas (Las Quintanillas) |
 | MATANZA | León | «matanza»: Matanza (Matanza), Matanza (Valderrey) |
 | Barrio de San Pedro | Palencia | «barrio de san pedro»: Barrio de San Pedro (Aguilar de Campoo), Barrio de San Pedro (Alar del Rey) |
 | El Tejado | Salamanca | «el tejado»: El Tejado (Calzada de Don Diego), El Tejado (El Tejado) |
