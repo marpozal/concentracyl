@@ -1,0 +1,19 @@
+name: Prueba BOE antes de 1960 (issue 5)
+
+# Una sola ejecución corta: no descarga nada en masa ni guarda archivos.
+on:
+  push:
+    branches: [buscador/5-boe]
+    paths: [scripts/gazeta_prueba.py, .github/workflows/gazeta-prueba.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - run: pip install --quiet pypdf==5.1.0
+      - run: python3 scripts/gazeta_prueba.py
