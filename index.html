@@ -410,6 +410,21 @@ button,input,select{font:inherit;color:inherit}
 .zl a.zrow:hover{background:#F3ECDA}.zl a.zrow strong{font-family:Fraunces,Georgia,serif;font-weight:600}
 .sugg a.sg{display:flex;width:100%;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #E6DEC9;color:var(--ink);text-decoration:none;min-height:44px;align-items:center}
 .sugg a.sg:hover,.sugg a.sg:focus-visible{background:#EBE4D2}
+.sugg .sgh{margin:0;padding:10px 16px 6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:#F6F1E4;border-bottom:1px solid #E6DEC9;display:flex;justify-content:space-between;gap:12px}
+.kind{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:4px;white-space:nowrap;flex:none;line-height:1.3}
+.kind.mun{background:var(--olive);color:#fff}.kind.ent{background:#fff;color:var(--olive);box-shadow:inset 0 0 0 1.5px var(--olive)}.kind.zcp{background:#F2D4A8;color:#6B3D06}
+.sg .sgm{display:flex;gap:10px;align-items:center;min-width:0}.sg .sgm>span:last-child{min-width:0}.sg .sgm small{display:block;color:var(--mute);font-size:13px}
+.sg .sgr{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}.sg .sgr strong{color:var(--ink);font-size:15px}
+.sugg a.sg.best{background:#EEF1DF}
+.niv{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.niv.oficial{background:var(--olive);color:#fff}.niv.plano{background:#DDE3C3;color:#3C4718}.niv.nombre{color:#6A6453;outline:1px dashed #A99F85;outline-offset:-1px}
+.lgrp h4{font:600 16px 'Source Sans 3',sans-serif;margin:16px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lgrp h4 small{font-weight:400;color:var(--mute)}
+.zl .zmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:3px}
+.afl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.afl a{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--soft);background:#fff;border-radius:6px;padding:6px 10px;text-decoration:none;color:var(--ink);min-height:40px}
+.afl a:hover{border-color:var(--olive)}.afl a small{color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--mute);margin:0}
+@media (max-width:520px){.sg .sgr{display:none}}
 .since{margin:8px 0 0;font-size:14px;font-weight:600;color:#8A4E0C}
 .t.fi{font-size:14px}.t.fi th{font-size:14px;color:var(--ink);border-bottom:1px solid var(--soft);font-weight:400;white-space:normal}.t.fi td{padding:8px 10px;font-size:13px;color:var(--mute)}.t.fi td.num{color:var(--ink);font-size:15px}
 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;font-size:13px}.meta dt{color:var(--mute)}.meta dd{margin:0;font-weight:600}
@@ -659,10 +674,17 @@ function renderRanges() {
 function renderSugg() {
   const q = norm(S.q.trim()), box = $('sugg');
   if (q.length < 2) { box.hidden = true; return; }
-  const list = S.zs.filter((z) => z.nq.includes(q)).sort((a, b) => (b.nq.startsWith(q) - a.nq.startsWith(q)) || ((a.fase === 9) - (b.fase === 9))).slice(0, 6);
-  const lugs = LUG ? LUG.filter((l) => l.n.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || ((a.tipo === 'e') - (b.tipo === 'e')) || a.n.localeCompare(b.n)).slice(0, 4) : [];
-  const lugHtml = lugs.map((l) => `<a class="sg" href="#lugar-${esc(l.k)}" data-lug="${esc(l.k)}"><span><strong>${esc(l.nombre)}</strong> · ${l.tipo === 'm' ? 'municipio' : 'pueblo de ' + esc(l.municipio)} (${esc(S.pn[l.prov])})</span><small>${l.zs.length} ${l.zs.length === 1 ? 'zona' : 'zonas'}</small></a>`).join('');
-  box.innerHTML = list.length || lugs.length ? lugHtml + list.map((z) => zA(z, `<span><strong>${esc(z.titulo)}</strong> · ${esc(S.pn[z.prov])}</span><small>${FC[z.fase]}</small>`, 'sg')).join('') : '<p style="margin:0;padding:12px 16px;color:var(--mute)">Ninguna zona, municipio ni pueblo con ese nombre.</p>';
+  const zall = S.zs.filter((z) => z.nq.includes(q));
+  const list = zall.sort((a, b) => (b.nq.startsWith(q) - a.nq.startsWith(q)) || ((a.fase === 9) - (b.fase === 9))).slice(0, 5);
+  const lall = LUG ? LUG.filter((l) => l.n.includes(q)) : [];
+  const lugs = lall.sort((a, b) => ((b.n === q) - (a.n === q)) || (b.n.startsWith(q) - a.n.startsWith(q)) || ((a.tipo === 'e') - (b.tipo === 'e')) || (b.zs.length - a.zs.length) || a.n.localeCompare(b.n)).slice(0, 5);
+  const cur = (l) => l.zs.filter((x) => S.zs[x.i].fase < 9).length;
+  const h = (t, n, k) => `<p class="sgh"><span>${t}</span><span>${n > k ? k + ' de ' + fmt(n) : fmt(n)}</span></p>`;
+  const lugHtml = lugs.map((l, j) => `<a class="sg${j === 0 && l.n === q ? ' best' : ''}" href="#lugar-${esc(l.k)}" data-lug="${esc(l.k)}"><span class="sgm"><span class="kind ${l.tipo === 'm' ? 'mun' : 'ent'}">${l.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><span><strong>${esc(l.nombre)}</strong><small>${l.tipo === 'm' ? esc(S.pn[l.prov]) : 'Municipio de ' + esc(l.municipio) + ' · ' + esc(S.pn[l.prov])}</small></span></span><span class="sgr">Le ${l.zs.length === 1 ? 'afecta' : 'afectan'} <strong>${l.zs.length}</strong> ${l.zs.length === 1 ? 'zona' : 'zonas'}${cur(l) ? '<br>' + cur(l) + ' en curso' : ''}</span></a>`).join('');
+  const zHtml = list.map((z) => zA(z, `<span class="sgm"><span class="kind zcp">Zona</span><span><strong>${esc(z.titulo)}</strong><small>Zona de concentración · ${esc(S.pn[z.prov])}</small></span></span><span class="tag ${tagCls(z)}">${FC[z.fase]}</span>`, 'sg')).join('');
+  box.innerHTML = lugs.length || list.length
+    ? (lugs.length ? h('Municipios y pueblos', lall.length, lugs.length) + lugHtml : LUG ? '' : '<p class="sgh"><span>Cargando municipios y pueblos…</span></p>') + (list.length ? h('Zonas de concentración parcelaria', zall.length, list.length) + zHtml : '')
+    : '<p style="margin:0;padding:12px 16px;color:var(--mute)">Ninguna zona, municipio ni pueblo con ese nombre.</p>';
   box.hidden = false;
 }
 function renderTable() {
@@ -765,12 +787,13 @@ function openZone(i, push) {
   const rel = S.zs.filter((x) => x.prov === z.prov && x.fase === z.fase && x.i !== z.i);
   const relShow = rel.sort((a, b) => (a.fecha > b.fecha ? -1 : 1)).slice(0, 6);
   $('drawer').innerHTML = `<div class="dz">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:13px;color:var(--mute)">${esc(S.pn[z.prov])} · ${privada(z) ? 'Iniciativa privada' : 'Iniciativa pública'}</div><h2 style="font-size:30px;margin:4px 0 0;line-height:1.1">${esc(z.titulo)}</h2></div><button class="x noprint" type="button" id="dClose" aria-label="Cerrar ficha">×</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="kind zcp">Zona de concentración parcelaria</span>${esc(S.pn[z.prov])} · ${privada(z) ? 'Iniciativa privada' : 'Iniciativa pública'}</div><h2 style="font-size:30px;margin:4px 0 0;line-height:1.1">${esc(z.titulo)}</h2></div><button class="x noprint" type="button" id="dClose" aria-label="Cerrar ficha">×</button></div>
     <div><div class="steps" aria-hidden="true">${FC.map((l, k) => `<span class="st${k < z.fase ? ' done' : k === z.fase ? ' now' : ''}" title="${l}"></span>`).join('')}</div>
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px"><strong>Fase ${z.fase + 1} de 10 · ${FC[z.fase]}</strong><span style="color:var(--mute)">${fdate(z.fecha)}</span></div>
       ${z.fase < 9 && z.y >= 1950 ? `<p class="since">En esta fase desde ${since(z.fecha)}, según la fecha del portal.</p>` : ''}
       <p style="margin:10px 0 0;font-size:15px;color:#4A463B">${FTXT[z.fase]}</p></div>
     ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>` : ''}
+    <div id="zLug"></div>
     <a class="off big" href="${esc(z.link)}" target="_blank" rel="noopener"><span>Ver documentos y planos en la ficha oficial de la Junta ↗</span><small>Memorias, bases, proyecto, planos y anuncios publicados por la Junta</small></a>
     <div class="facts"><div><small>Superficie</small><b>${fmt(z.sup)} ha</b></div><div><small>Propietarios</small><b>${fmt(z.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(z.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(z.fincas)}</b></div></div>
     ${inds ? `<div><h3 style="font-size:18px;margin:0 0 6px">Indicadores <span style="font:13px 'Source Sans 3',sans-serif;color:var(--mute)">(calculados con los datos del portal)</span></h3><table class="t fi"><tbody>${inds}</tbody></table></div>` : ''}
@@ -780,6 +803,10 @@ function openZone(i, push) {
     <button class="btn noprint" type="button" id="dPrint" style="justify-content:center">Imprimir o guardar en PDF</button>
     <p class="cap noprint" style="margin:0">Fuente: Junta de Castilla y León · Datos abiertos (CC BY 4.0). Consulta: ${fdate(today())}.</p></div>`;
   $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); $('shade').classList.add('open'); $('drawer').scrollTop = 0;
+  cargarLugares().then(() => { const el = $('zLug'); if (!el || !$('drawer').classList.contains('open')) return; const ls = ZL[z.i] || [];
+    el.innerHTML = `<h3 style="font-size:18px;margin:0">Municipios y pueblos afectados</h3>` + (ls.length
+      ? `<ul class="afl">${ls.map((x) => `<li><a href="#lugar-${esc(x.k)}" data-lug="${esc(x.k)}"><span class="kind ${x.tipo === 'm' ? 'mun' : 'ent'}">${x.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><span>${esc(x.nombre)}${x.tipo === 'e' ? ' <small>(' + esc(x.municipio) + ')</small>' : ''}</span><span class="niv ${x.nivel}">${NIVC[x.nivel]}</span></a></li>`).join('')}</ul>${ls.some((x) => x.nivel === 'nombre') ? '<p class="cap" style="margin:6px 0 0">«Deducido»: sale del nombre de la zona y aún no está confirmado con el BOE, el BOCyL o los planos.</p>' : ''}`
+      : '<p class="cap" style="margin:4px 0 0">Todavía no sabemos a qué municipios afecta: el nombre de la zona no coincide con ningún municipio ni pueblo y no hay documento oficial revisado.</p>'); });
   $('dClose').addEventListener('click', closeZone); $('dPrint').addEventListener('click', () => { try { window.print(); } catch (e) {} }); $('dClose').focus();
 }
 function portalHtml(z) {
@@ -803,7 +830,8 @@ function fromHash() {
 }
 
 /* Municipios y pueblos (data/vinculos.json): qué zonas afectan a cada uno */
-let LUG = null, LUGK = {}, lugP = null;
+let LUG = null, LUGK = {}, ZL = {}, lugP = null;
+const NIVC = { oficial: 'Oficial', plano: 'Plano', nombre: 'Deducido' };
 const NIVEL = { oficial: 'Confirmada en el BOE o el BOCyL', plano: 'Comprobada en los planos de la Junta', nombre: 'Deducida del nombre de la zona, sin confirmar' };
 function cargarLugares() {
   if (lugP) return lugP;
@@ -818,6 +846,7 @@ function cargarLugares() {
         const mun = { nombre: x.municipio, tipo: 'm', codmun: x.codmun, municipio: x.municipio, prov: x.codmun.slice(0, 2) };
         const ent = x.entidad && x.entidad_nombre && norm(x.entidad_nombre) !== norm(x.municipio);
         add('m' + x.codmun, mun, zi, x.nivel, ent ? x.entidad_nombre : '');
+        (ZL[zi] = ZL[zi] || []).push(ent ? { k: 'e' + x.entidad, nombre: x.entidad_nombre, tipo: 'e', municipio: x.municipio, nivel: x.nivel } : { k: 'm' + x.codmun, nombre: x.municipio, tipo: 'm', municipio: x.municipio, nivel: x.nivel });
         if (ent) add('e' + x.entidad, { nombre: x.entidad_nombre, tipo: 'e', codmun: x.codmun, municipio: x.municipio, prov: x.codmun.slice(0, 2) }, zi, x.nivel, '');
       });
     });
@@ -830,15 +859,25 @@ function openLugar(k, push) {
   if (!$('drawer').classList.contains('open')) lastFocus = document.activeElement;
   if (push) { try { history.replaceState(null, '', '#lugar-' + k); } catch (e) {} }
   const zs = l.zs.map((x) => ({ ...x, z: S.zs[x.i] })).sort((a, b) => (a.z.fase === 9) - (b.z.fase === 9) || (a.z.fecha > b.z.fecha ? -1 : 1));
+  const cur = zs.filter((x) => x.z.fase < 9).length, ha = zs.reduce((a, x) => a + (dubS(x.z) ? 0 : x.z.sup || 0), 0);
   const deducidas = zs.filter((x) => x.nivel === 'nombre').length;
   const mun = l.tipo === 'e' ? LUGK['m' + l.codmun] : null;
+  const fila = (x) => `<li>${zA(x.z, `<span><strong>${esc(x.z.titulo)}</strong><span class="zmeta"><span class="niv ${x.nivel}" title="${esc(NIVEL[x.nivel] || '')}">${NIVC[x.nivel] || esc(x.nivel)}</span><small style="color:var(--mute)">${fmt(x.z.sup)} ha · ${fdate(x.z.fecha)}</small></span></span><span class="tag ${tagCls(x.z)}">${FC[x.z.fase]}</span>`, 'zrow')}</li>`;
+  let cuerpo;
+  if (l.tipo === 'm') {
+    const g = {}; zs.forEach((x) => (g[x.via] = g[x.via] || []).push(x));
+    const claves = Object.keys(g).sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)));
+    cuerpo = claves.map((v) => `<div class="lgrp"><h4>${v === '' ? `<span class="kind mun">Municipio</span>${esc(l.nombre)} <small>· zonas con el nombre del municipio</small>` : `<span class="kind ent">Pueblo</span>${esc(v)}`} <small>· ${g[v].length} ${g[v].length === 1 ? 'zona' : 'zonas'}</small></h4><ul class="zl">${g[v].map(fila).join('')}</ul></div>`).join('');
+  } else cuerpo = `<ul class="zl">${zs.map(fila).join('')}</ul>`;
   $('drawer').innerHTML = `<div class="dz">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:13px;color:var(--mute)">${esc(S.pn[l.prov])} · ${l.tipo === 'm' ? 'Municipio' : 'Pueblo del municipio de ' + esc(l.municipio)}</div><h2 style="font-size:30px;margin:4px 0 0;line-height:1.1">${esc(l.nombre)}</h2></div><button class="x noprint" type="button" id="dClose" aria-label="Cerrar ficha">×</button></div>
-    <p style="margin:0;font-size:17px">${zs.length === 1 ? 'Le afecta <strong>1 zona</strong>' : 'Le afectan <strong>' + zs.length + ' zonas</strong>'} de concentración parcelaria.</p>
-    ${deducidas ? `<div class="warn">${deducidas === zs.length ? 'Esta relación se ha deducido' : deducidas + ' de estas relaciones se han deducido'} del nombre de la zona y todavía no está confirmada con documentos oficiales.</div>` : ''}
-    <ul class="zl">${zs.map((x) => `<li>${zA(x.z, `<span><strong>${esc(x.z.titulo)}</strong><br><small style="color:var(--mute)">${x.via ? 'Por ' + esc(x.via) + ' · ' : ''}${NIVEL[x.nivel] || esc(x.nivel)}</small></span><span class="tag ${tagCls(x.z)}">${FC[x.z.fase]}</span>`, 'zrow')}</li>`).join('')}</ul>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="kind ${l.tipo === 'm' ? 'mun' : 'ent'}">${l.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span>${l.tipo === 'm' ? esc(S.pn[l.prov]) : 'Municipio de ' + esc(l.municipio) + ' · ' + esc(S.pn[l.prov])}</div><h2 style="font-size:30px;margin:4px 0 0;line-height:1.1">${esc(l.nombre)}</h2></div><button class="x noprint" type="button" id="dClose" aria-label="Cerrar ficha">×</button></div>
+    <p style="margin:0;font-size:17px">${zs.length === 1 ? 'Le afecta <strong>1 zona</strong>' : 'Le afectan <strong>' + zs.length + ' zonas</strong>'} de concentración parcelaria${l.tipo === 'm' && Object.keys(l.zs.reduce((a, x) => (x.via && (a[x.via] = 1), a), {})).length ? ', en el propio municipio y en sus pueblos' : ''}.</p>
+    <div class="facts"><div><small>Zonas</small><b>${zs.length}</b></div><div><small>En curso</small><b>${cur}</b></div><div><small>Finalizadas</small><b>${zs.length - cur}</b></div><div><small>Superficie de esas zonas</small><b>${fmt(Math.round(ha))} ha</b></div></div>
+    ${deducidas ? `<div class="warn">${deducidas === zs.length ? 'Todas estas relaciones se han deducido' : deducidas + ' de ' + zs.length + ' relaciones se han deducido'} del nombre de la zona y todavía no están confirmadas con el BOE, el BOCyL o los planos.</div>` : ''}
+    <div>${cuerpo}</div>
     ${mun ? `<a class="off" href="#lugar-${esc(mun.k)}" data-lug="${esc(mun.k)}"><span>Ver todas las zonas del municipio de ${esc(mun.nombre)}</span></a>` : ''}
-    <p class="cap" style="margin:0">Municipios y pueblos: Nomenclátor Geográfico de Municipios y Entidades de Población (IGN). Zonas: Junta de Castilla y León, datos abiertos (CC BY 4.0).</p></div>`;
+    <p class="leg"><span><span class="niv oficial">Oficial</span> BOE o BOCyL</span><span><span class="niv plano">Plano</span> planos de la Junta</span><span><span class="niv nombre">Deducido</span> por el nombre, sin confirmar</span></p>
+    <p class="cap" style="margin:0">Superficie: la que publica la Junta para cada zona entera, aunque solo una parte esté en este ${l.tipo === 'm' ? 'municipio' : 'pueblo'}. Municipios y pueblos: Nomenclátor Geográfico de Municipios y Entidades de Población (IGN). Zonas: Junta de Castilla y León, datos abiertos (CC BY 4.0).</p></div>`;
   $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); $('shade').classList.add('open'); $('drawer').scrollTop = 0;
   $('dClose').addEventListener('click', closeZone); $('dClose').focus();
 }
