@@ -1,0 +1,36 @@
+name: Texto de los decretos (issue 5)
+
+# Lee el texto de los decretos de utilidad pública ya emparejados con zonas
+# y anota los municipios que nombran. Solo en la rama buscador/5-boe.
+on:
+  push:
+    branches: [buscador/5-boe]
+    paths: [scripts/decretos.py, .github/workflows/decretos.yml]
+
+permissions: {}
+
+env:
+  LIMITE: "40"   # prueba: 40 disposiciones. Vacío = todas.
+
+jobs:
+  decretos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write        # solo para guardar fuentes/decretos/ en esta rama
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Leer decretos
+        run: python3 scripts/decretos.py "$LIMITE"
+      - name: Guardar en la rama
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuentes/decretos/
+          git commit -m "Decretos: texto y municipios" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin buscador/5-boe && git push origin HEAD:buscador/5-boe && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
