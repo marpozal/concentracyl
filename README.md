@@ -8,6 +8,7 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 - `data/zonas.json`: las zonas, generado por `scripts/actualizar.py`. No lo edites a mano.
 - `data/provincias-dibujo.json`: el mapa de provincias, hecho con los límites municipales de la Junta de Castilla y León (CC BY 4.0).
 - `data/vinculos.json`: qué municipios y entidades afectan a cada zona, generado por `scripts/vincular.py`. Por ahora solo con el nivel «nombre» (deducido del nombre de la zona, sin confirmar).
+- `data/boletines.json`: disposiciones del BOE (1960-1983) y del BOCyL (1983-2026) de cada zona, emparejadas por el nombre de la zona en su título (sin comprobar). Se genera con `scripts/enlazar_boletines.py` a partir de `fuentes/boletines/*.csv`, que descarga `scripts/boletines.py` (rama buscador/5-boe). No incluye las notificaciones a particulares.
 - `fuentes/revisiones.csv`: vínculos revisados a mano (nivel «plano» u «oficial», con su fuente y quién los revisó). Prevalecen sobre el cruce por nombre.
 - `fuentes/ngmep/`: entidades de población de Castilla y León sacadas del Nomenclátor Geográfico de Municipios y Entidades de Población (NGMEP) del IGN, más el informe del último cruce. No se publica en la web.
 - `fonts/`: las tipografías, alojadas aquí para no depender de servidores de terceros.
