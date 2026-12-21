@@ -21,11 +21,8 @@ jobs:
       max-parallel: 4        # dos del BOE y dos del BOCyL: como mucho dos a la vez por servidor
       matrix:
         include:
-          - { nombre: "BOE 1960-1971", args: "boe 1960 1971" }
-          - { nombre: "BOE 1972-1983", args: "boe 1972 1983" }
-          - { nombre: "BOCyL 1983-2001", args: "bocyl 1983 2001" }
-          - { nombre: "BOCyL 2002-2019", args: "bocyl 2002 2019" }
-          - { nombre: "BOCyL datos abiertos", args: "csv" }
+          # BOE 1960-1983, BOCyL 1983-2011 y BOCyL 2020-2026 ya están en fuentes/boletines/.
+          - { nombre: "BOCyL 2012-2019", args: "bocyl 2012 2019" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Recoger disposiciones

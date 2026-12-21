@@ -44,7 +44,14 @@ def permitido(url):
     base = f"{p.scheme}://{p.netloc}"
     if base not in _robots:
         rp = urllib.robotparser.RobotFileParser(base + "/robots.txt")
-        rp.read()
+        for n in range(5):  # el servidor a veces no responde al primer intento
+            try:
+                rp.read()
+                break
+            except OSError:
+                if n == 4:
+                    raise
+                time.sleep(30 * (n + 1))
         _robots[base] = rp
     return _robots[base].can_fetch(UA, url)
 
@@ -189,8 +196,8 @@ def bocyl(desde, hasta):
             continue
         org = ""
         for m in PARRAFO.finditer(h.split('<div id="resultados">', 1)[-1]):
-            if m.group("org"):
-                org = texto_html(m.group("org"))
+            if m.group("tit") is None:  # cabecera de organismo (puede venir vacía)
+                org = texto_html(m.group("org") or "") or org
                 continue
             tit = texto_html(m.group("tit"))
             if not es_cp(tit):
