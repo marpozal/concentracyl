@@ -80,7 +80,8 @@ def pdfs_del_dia(d):
     domingos = sum(1 for k in range(doy) if (d - dt.timedelta(days=k)).weekday() == 6)
     sig = SIGUIENTE.get(d.year, 1)
     probados = set()
-    for n in (sig, doy - domingos, doy, sig + 1):
+    # Algún día sale más de un número (extraordinarios): se prueba hasta sig + 3.
+    for n in (sig, doy - domingos, sig + 1, sig + 2, sig + 3, doy):
         if n < 1 or n in probados:
             continue
         probados.add(n)

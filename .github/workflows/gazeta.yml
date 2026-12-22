@@ -23,7 +23,7 @@ jobs:
         include:
           # 1952-1956 ya está en fuentes/boletines/. Se repite 1957-1960, que falló al
           # cambiar la numeración de los diarios (sin domingos desde 1957).
-          - { nombre: "BOE 1957-1960", desde: "1957-01-01", hasta: "1960-09-11" }
+          - { nombre: "BOE 1960", desde: "1960-01-01", hasta: "1960-09-11" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Instalar pdftotext
