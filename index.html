@@ -853,6 +853,10 @@ function bolHtml(items, titulo, conZona) {
 }
 const NIVC = { oficial: 'Oficial', plano: 'Plano', nombre: 'Deducido' };
 const NIVEL = { oficial: 'Confirmada en el BOE o el BOCyL', plano: 'Comprobada en los planos de la Junta', nombre: 'Deducida del nombre de la zona, sin confirmar' };
+let ANT = {};
+/* Pueblo que un decreto cita como «término municipal de X»: fue municipio propio. */
+const antiguo = (codmun, nombre) => Object.entries(ANT).find(([, a]) => a.codmun === codmun && norm(a.nombre) === norm(nombre));
+const antTxt = (a, mun) => `fue municipio propio: el ${esc(a.boletin)} del ${fdate(a.fecha)} lo nombra como «${esc(a.texto)}». Hoy es un pueblo del municipio de ${esc(mun)}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver el ${esc(a.boletin)} ↗</a>`;
 function cargarLugares() {
   if (lugP) return lugP;
   lugP = fetch('data/vinculos.json').then((r) => r.json()).then((v) => {
@@ -870,6 +874,7 @@ function cargarLugares() {
         if (ent) add('e' + x.entidad, { nombre: x.entidad_nombre, tipo: 'e', codmun: x.codmun, municipio: x.municipio, prov: x.codmun.slice(0, 2) }, zi, x.nivel, '');
       });
     });
+    ANT = v.antiguos || {};
     LUG = Object.values(LUGK);
   }).catch(() => { LUG = []; });
   return lugP;
@@ -887,13 +892,15 @@ function openLugar(k, push) {
   if (l.tipo === 'm') {
     const g = {}; zs.forEach((x) => (g[x.via] = g[x.via] || []).push(x));
     const claves = Object.keys(g).sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)));
-    cuerpo = claves.map((v) => `<div class="lgrp"><h4>${v === '' ? `<span class="kind mun">Municipio</span>${esc(l.nombre)} <small>· zonas con el nombre del municipio</small>` : `<span class="kind ent">Pueblo</span>${esc(v)}`} <small>· ${g[v].length} ${g[v].length === 1 ? 'zona' : 'zonas'}</small></h4><ul class="zl">${g[v].map(fila).join('')}</ul></div>`).join('');
+    cuerpo = claves.map((v) => `<div class="lgrp"><h4>${v === '' ? `<span class="kind mun">Municipio</span>${esc(l.nombre)} <small>· zonas con el nombre del municipio</small>` : `<span class="kind ent">Pueblo</span>${esc(v)}${antiguo(l.codmun, v) ? ' <small class="antm" title="Fue municipio propio">· antiguo municipio</small>' : ''}`} <small>· ${g[v].length} ${g[v].length === 1 ? 'zona' : 'zonas'}</small></h4><ul class="zl">${g[v].map(fila).join('')}</ul></div>`).join('');
   } else cuerpo = `<ul class="zl">${zs.map(fila).join('')}</ul>`;
   $('drawer').innerHTML = `<div class="dz">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="kind ${l.tipo === 'm' ? 'mun' : 'ent'}">${l.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span>${l.tipo === 'm' ? esc(S.pn[l.prov]) : 'Municipio de ' + esc(l.municipio) + ' · ' + esc(S.pn[l.prov])}</div><h2 style="font-size:30px;margin:4px 0 0;line-height:1.1">${esc(l.nombre)}</h2></div><button class="x noprint" type="button" id="dClose" aria-label="Cerrar ficha">×</button></div>
     <p style="margin:0;font-size:17px">${zs.length === 1 ? 'Le afecta <strong>1 zona</strong>' : 'Le afectan <strong>' + zs.length + ' zonas</strong>'} de concentración parcelaria${l.tipo === 'm' && Object.keys(l.zs.reduce((a, x) => (x.via && (a[x.via] = 1), a), {})).length ? ', en el propio municipio y en sus pueblos' : ''}.</p>
     <div class="facts"><div><small>Zonas</small><b>${zs.length}</b></div><div><small>En curso</small><b>${cur}</b></div><div><small>Finalizadas</small><b>${zs.length - cur}</b></div><div><small>Superficie de esas zonas</small><b>${fmt(Math.round(ha))} ha</b></div></div>
     ${deducidas ? `<div class="warn">${deducidas === zs.length ? 'Todas estas relaciones se han deducido' : deducidas + ' de ' + zs.length + ' relaciones se han deducido'} del nombre de la zona y todavía no están confirmadas con el BOE, el BOCyL o los planos.</div>` : ''}
+    ${(() => { if (l.tipo === 'e') { const a = antiguo(l.codmun, l.nombre); return a ? `<p class="cap" style="margin:0">Este pueblo ${antTxt(a[1], l.municipio)}</p>` : ''; }
+      const as = Object.values(ANT).filter((a) => a.codmun === l.codmun); return as.length ? as.map((a) => `<p class="cap" style="margin:0"><strong>${esc(a.nombre)}</strong> ${antTxt(a, l.nombre)}</p>`).join('') : ''; })()}
     <div>${cuerpo}</div>
     <div id="lBol"></div>
     ${mun ? `<a class="off" href="#lugar-${esc(mun.k)}" data-lug="${esc(mun.k)}"><span>Ver todas las zonas del municipio de ${esc(mun.nombre)}</span></a>` : ''}
