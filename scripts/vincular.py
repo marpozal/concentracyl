@@ -183,6 +183,7 @@ def resolver(prov, trozo, indice):
 
 
 LEJOS_KM = 20
+LEJOS_MEMORIA_KM = 60
 
 
 def km(a, b):
@@ -470,7 +471,8 @@ def main():
             for x in d["lugares"]:
                 if primero and x is not primero and x["codmun"] and x["codmun"] != primero["codmun"] and x["texto"] not in fuera:
                     a, b = COORD.get(x["entidad"] or x["codmun"]), COORD.get(primero["entidad"] or primero["codmun"])
-                    if a and b and km(a, b) > LEJOS_KM:
+                    # Las memorias de las zonas regables (Canal de San José: Zamora…Toro) abarcan más.
+                    if a and b and km(a, b) > (LEJOS_MEMORIA_KM if d.get("clase") == "memoria" else LEJOS_KM):
                         fuera[x["texto"]] = f"a {round(km(a, b))} km de {primero['nombre']}"
             for x in d["lugares"]:
                 if x["texto"] in fuera:

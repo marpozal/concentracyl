@@ -29,7 +29,10 @@ FASE_DOC = re.compile(r"_([A-Z]{3})_")
 SITUA = re.compile(r"(?i)(?:comprend|abarc|afect|inclu|integr|situad|ubicad|localizad|enclavad|se\s+encuentra|est[aá]\s+formad|constitu|form(?:a|ada|ado)\s+por|ocupa|se\s+extiende)")
 VECINOS = re.compile(r"(?:Norte|Sur|Este|Oeste|Saliente|Poniente|NORTE|SUR|ESTE|OESTE)\s*[:.,;–-]|(?i:\blinda|\blimit|colind|l[ií]mitrofe|vecin|rodead|confront)")
 # Lo que se dice del término de un municipio y no de la zona.
-NO_ZONA = re.compile(r"(?i)\b(?:capital|partido\s+judicial|diputaci|comarca\s+de|mancomunidad|pertenece\s+a\s+la\s+provincia|habitantes|poblaci[oó]n|censo|distancia|kil[oó]metros?\s+de)\b")
+NO_ZONA = re.compile(r"(?i)\b(?:observad|homogeneidad|depositad|consulta|documentaci|edificaci|caseta|cuenca|escorrent|tributari|comarca|propietarios|concentraciones\s+parcelarias\s+de|anterior|ya\s+concentrad)|\b(?:capital|partido\s+judicial|diputaci|comarca\s+de|mancomunidad|pertenece\s+a\s+la\s+provincia|habitantes|poblaci[oó]n|censo|distancia|kil[oó]metros?\s+de)\b")
+SUJETO = re.compile(r"(?i)(?:\bzona\b|per[ií]metro|concentraci\S{1,3}n(?:\s+parcelaria)?|utilidad\s+p\S{1,2}blica)[^.;]{0,90}?" + SITUA.pattern[4:] + r"|(?:se\s+debe\s+referir|coincide\s+con|se\s+refiere\s+a|se\s+corresponde\s+con)")
+# Caminos, vías pecuarias, canales…: su recorrido no es el perímetro.
+OBRAS = re.compile(r"(?i)\b(?:recorrido|colada|ca\S{1,2}ada|vereda|cordel|canal\s+(?!de\s+concentr)|acequia|camino|carretera|arroyo|r[ií]o\s|cauce|tuber|red\s+de|polígonos?\s+\d|anchura|edificaci)")
 PROVINCIAS = {"avila", "burgos", "leon", "palencia", "salamanca", "segovia", "soria", "valladolid", "zamora"}
 
 
@@ -72,21 +75,26 @@ def extraer(t, titulo, prov, indice, municipios, nombres):
             continue
         ini = max(t.rfind(".", 0, m.start()), t.rfind(";", 0, m.start()), m.start() - 250) + 1
         antes = t[ini:m.start()]
-        if not SITUA.search(antes) or VECINOS.search(antes) or NO_ZONA.search(antes):
+        # «Canal Bajo del Bierzo»: lo que es parte del nombre de la zona no cuenta.
+        sin_nombre = re.sub(r"(?i)\b(?:" + "|".join(re.escape(w) for w in re.findall(r"\w{4,}", nombre)) + r")\b", " ", antes) if re.findall(r"\w{4,}", nombre) else antes
+        if VECINOS.search(antes) or NO_ZONA.search(sin_nombre) or OBRAS.search(sin_nombre):
             continue
-        # De quién se habla: la zona (o su nombre), no otra cosa.
-        if not re.search(r"(?i)\bzona\b|per[ií]metro|superficie|concentraci", antes) and D.nombre_en(antes, nombre) is None:
+        # De quién se habla: la zona, su perímetro o la concentración, y el verbo que la sitúa cerca.
+        suj = SUJETO.search(antes)
+        if not suj:
             continue
-        trozo = t[m.end():m.end() + 220]
+        trozo = t[m.end():m.end() + 400]
         fin = re.search(r"\.\s+[A-ZÁÉÍÓÚ]|;|\(\s*(?:Burgos|Le[oó]n|Soria|Zamora|Palencia|Valladolid|Salamanca|Segovia|[AÁ]vila)\s*\)", trozo)
         trozo = trozo[:fin.start()] if fin else trozo
         lim = D.LIMITES.search(trozo) or VECINOS.search(trozo)
         trozo = trozo[:lim.start()] if lim else trozo
-        lug = D.lugares(m.group(0) + trozo, nombre, prov, indice, municipios, nombres[prov])
+        # Toda la frase desde la zona: puede citar varios términos y pueblos.
+        lug = D.lugares(antes[suj.start():] + " " + m.group(0) + trozo, nombre, prov, indice, municipios, nombres[prov])
         lug = [x for x in lug if x.get("codmun") and x["codmun"][:2] == prov
-               and not (D.norm(x["nombre"]) in PROVINCIAS and D.norm(x["nombre"]) not in D.norm(nombre))]
+               and not (D.norm(x["nombre"]) in PROVINCIAS and D.norm(x["nombre"]) not in D.norm(nombre)
+                        and not re.search(re.escape(x["texto"]) + r"\s*,\s*[A-ZÁÉÍÓÚ]", trozo))]
         if lug:
-            return antes.strip() + " " + m.group(0) + trozo.strip(), lug
+            return (antes[suj.start():].strip() + " " + m.group(0) + trozo.strip()).strip(), lug
     return "", []
 
 

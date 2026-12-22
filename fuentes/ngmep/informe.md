@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2972 | 93.1 |
-|   de ellas, por decreto (oficial) | 1710 | 53.6 |
-|     de ellas, a revisar | 101 | 3.2 |
+| Vinculadas | 2980 | 93.4 |
+|   de ellas, por decreto (oficial) | 1739 | 54.5 |
+|     de ellas, a revisar | 109 | 3.4 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 128 | 4.0 |
+|   de ellas, con más de un municipio | 135 | 4.2 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 5 | 0.2 |
-| Sin vincular | 215 | 6.7 |
+| Sin vincular | 207 | 6.5 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -82,6 +82,7 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
 | CANREDONDO | Soria | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1973/05/30/pdfs/A10959-10960.pdf |
 | LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
+| Las Fraguas II (Soria) - Iniciativa Privada | Soria | solo nombres leídos con OCR aproximado | https://transparencia.jcyl.es/concentracionparcelaria/soria/las_fraguas_2_privada/etp/Fragua2_ETP_MEM_1_Memoria.pdf |
 | VALDEARCOS | Valladolid | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1964/07/11/pdfs/A08944-08944.pdf |
 | CARBAJALINOS DE LA REQUEJADA | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1981/10/26/pdfs/A25104-25105.pdf |
 | CARRACEDO DE VIDRIALES | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1976/04/30/pdfs/A08476-08477.pdf |
@@ -143,6 +144,9 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona Regable Páramo Bajo Demarcación 5 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | Zona Regable Páramo Bajo Demarcación 7 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | Zona Regable Páramo Bajo Demarcación 8 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
+| Zona Regable Ribera Alta del Porma | León | nombre leído con OCR: Devesa de Curueño), de Vegas del Condado, Secos del Condado ), de Valdefresno, Santa Olaja del Porma, Santib á-ñez de Porma, Paradilla de la Sob arriba, Villacete) | https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20ribera%20alta%20del%20porma/Rialpor_BDF_MEM_000.pdf |
+| Zona Regable del Canal Alto de Villares-Presa de la Tierra | León | nombre leído con OCR: San Cri stóbal de la Polantera | https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20del%20canal%20alto%20de%20villares-presa%20de%20la%20tierra/Caltvil_ETP_MEM_001.pdf |
+| Zona regable de la margen izquierda del Porma-Sectores II y III | León | nombre leído con OCR: Luengos de los Oteros), Villacelama) | https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20de%20la%20margen%20izquierda%20del%20porma-sectores%202%20y%203/Zrmipor_ETP_MEM_002.pdf |
 | BASCONES DE OJEDA | Palencia | nombre leído con OCR: Olmos de Ojeda por | https://www.boe.es/boe/dias/1977/01/21/pdfs/A01505-01505.pdf |
 | BAÑOS DE CERRATO | Palencia | nombre leído con OCR: Bafios de Cerrato | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17613 |
 | CASTRILLO DE DON JUAN | Palencia | nombre leído con OCR: de’Castrillo de Don Juan | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-1700 |
@@ -153,6 +157,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | SOTOBAÑADO Y PRIORATO | Palencia | nombre leído con OCR: Sotillo de Boedol | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8581 |
 | VALDEGAMA | Palencia | nombre leído con OCR: Sanw Maria de Nave, Puente toma | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47068 |
 | VILLERIAS DE CAMPOS | Palencia | nombre leído con OCR: dé Torremormojón | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23399 |
+| Zona Regable del Bajo Carrión | Palencia | nombre leído con OCR: Revenga de Cam pos | https://transparencia.jcyl.es/concentracionparcelaria/palencia/zona%20regable%20del%20bajo%20carrion/Bajocar_ETP_MEM_001.pdf |
 | ALAMEDA DE GARDON | Salamanca | nombre leído con OCR: alameda de gardon | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8568 |
 | ALDEA DEL OBISPO | Salamanca | nombre leído con OCR: Aldea del Oblspo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9348 |
 | Cabeza de Béjar | Salamanca | nombre leído con OCR: Cabeza de Béjar | https://bocyl.jcyl.es/html/2008/06/18/html/BOCYL-D-18062008-28.do |
@@ -165,6 +170,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | RAPARIEGOS | Segovia | nombre leído con OCR: Raparlegos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-21459 |
 | TURRUBUELO | Segovia | nombre leído con OCR: Turrubu'elo | https://www.boe.es/boe/dias/1980/07/15/pdfs/A16153-16154.pdf |
 | ALPARRACHE | Soria | nombre leído con OCR: Sauquillo de Bofiices | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-12586 |
+| Alcoba de la Torre II (Iniciativa privada) | Soria | nombre leído con OCR: Alcoba de la Torre a | https://transparencia.jcyl.es/concentracionparcelaria/soria/alcoba%20de%20la%20torre%20II_privada/Alcoba2_ETP_MEM_001%2C0.pdf |
 | BORDECOREX | Soria | nombre leído con OCR: Cartojar | https://www.boe.es/boe/dias/1978/03/14/pdfs/A06089-06089.pdf |
 | CALTOJAR | Soria | nombre leído con OCR: Bodecorex | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-48145 |
 | CUBO DE LA SOLANA | Soria | nombre leído con OCR: Cubo de la SoJana | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8244 |
@@ -173,12 +179,14 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | PAONES | Soria | nombre leído con OCR: BerIanga de Duero | https://www.boe.es/boe/dias/1974/11/26/pdfs/A24008-24009.pdf |
 | POZALMURO | Soria | nombre leído con OCR: Pozalmulo | https://www.boe.es/gazeta/dias/1959/09/17/pdfs/BOE-1959-223.pdf#page=52 |
 | SAN PEDRO MANRIQUE | Soria | nombre leído con OCR: Las Fuentes de San Pedro) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-30183 |
+| Torralba del Burgo II (Iniciativa privada) | Soria | nombre leído con OCR: Torralba del Burgo a | https://transparencia.jcyl.es/concentracionparcelaria/soria/Torralba%20del%20Burgo%20II/Torralb_ETP_MEM_001.pdf |
 | VALDESPINA II | Soria | nombre leído con OCR: Borlabad, Vaidespina | https://www.boe.es/boe/dias/1982/09/22/pdfs/A25870-25870.pdf |
 | AGUASAL | Valladolid | nombre leído con OCR: A g uasal | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6268 |
 | BOBADILLA DEL CAMPO | Valladolid | nombre leído con OCR: ae Bobadilla del Campo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-18212 |
 | FUENSALDAÑA | Valladolid | nombre leído con OCR: Fuensaldaı1a | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-26001 |
 | MEDINA DEL CAMPO | Valladolid | nombre leído con OCR: Medina del Cam po | https://www.boe.es/gazeta/dias/1956/05/09/pdfs/BOE-1956-130.pdf#page=6 |
 | MELGAR DE ABAJO | Valladolid | nombre leído con OCR: Melgal' de Abajo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-15304 |
+| Medina de Rioseco, Villanueva de S.M. y Tamariz de C.-Regadío | Valladolid | el decreto no incluye Tamariz de Campos | https://transparencia.jcyl.es/concentracionparcelaria/valladolid/medina%20de%20rioseco_villanueva%20de%20san%20mancio_tamariz%20de%20campos/Mevitar_ETP_MEM_001%2C0.pdf |
 | NUEVA VILLA DE LAS TORRES | Valladolid | nombre leído con OCR: Nueva Villa de las To | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8252 |
 | Santervás de Campos | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | VILLABARUZ DE CAMPOS | Valladolid | nombre leído con OCR: Vülabaruz de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-1730 |
@@ -199,6 +207,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | VEGA DE VILLALOBOS | Zamora | nombre leído con OCR: Vega de Vıllalobos I | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-20304 |
 | VILLALBA DE LA LAMPREANA | Zamora | nombre leído con OCR: Manganeses de l a Lampreana | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-1326 |
 | Villamayor de Campos | Zamora | nombre leído con OCR: ViIlamayor de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-6866 |
+| Zona Regable Canal San José | Zamora | nombre leído con OCR: Pele agonzalo | https://transparencia.jcyl.es/concentracionparcelaria/zamora/canal%20de%20san%20jose/Casjose_ETP_MEM_001.pdf |
 
 ## Ambiguas
 
@@ -257,7 +266,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | BERCIANOS DEL P.Y VILLAR (Secano) | León |
 | CASTROTIERRA | León |
 | CASTROTIERRA-VALLE DE LA VALD | León |
-| Canal Bajo del Bierzo | León |
 | Canal de Castañón - Presa Cerrajera - Presa de Regueras | León |
 | Canal de Villadangos - Canal de Velilla de la Reina | León |
 | Canal del Esla | León |
@@ -286,13 +294,9 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona Regable Páramo Alto Demarcación 1 | León |
 | Zona Regable Páramo Alto Demarcación 2 | León |
 | Zona Regable Páramo Alto Demarcación 3 | León |
-| Zona Regable Ribera Alta del Porma | León |
-| Zona Regable del Canal Alto de Villares-Presa de la Tierra | León |
-| Zona regable de la margen izquierda del Porma-Sectores II y III | León |
 | ABARCA | Palencia |
 | AYUELA DE VALDAVIA | Palencia |
 | BECERRIL DE CARPIO | Palencia |
-| Báscones-Revilla-Collazos-Olea | Palencia |
 | Montemayor de Palenzuela | Palencia |
 | PALACIOS DE ALCOR | Palencia |
 | PAREDES DEL MONTE | Palencia |
@@ -306,7 +310,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Vegas del río Valdavia Demarcación 1 (Castrillo de Villavega-Abia de las Torres-Osorno) | Palencia |
 | Vegas del río Valdavia Demarcación 2 (Villaeles-Villasila-Villanuño-Bárcena) | Palencia |
 | Villaviudas de Cerrato II | Palencia |
-| Zona Regable del Bajo Carrión | Palencia |
 | Zona regable del Canal del Pisuerga en Amusco | Palencia |
 | Zona regable del río Valdavia | Palencia |
 | ALBERGUERIA DE ARGAÑAN | Salamanca |
@@ -413,7 +416,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | CONGOSTA DE VIDRIALES | Zamora |
 | Cabañas - San Juanico | Zamora |
 | Canal de San José Demarcación 1 | Zamora |
-| Canal de San José Demarcación 3 | Zamora |
 | Canal de San José demarcación 2 | Zamora |
 | Carbajosa de Alba (Zamora) - Iniciativa privada | Zamora |
 | DEHESA DE CEJINAS | Zamora |
@@ -441,5 +443,4 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | VILLAGERIZ DE VIDRIALES | Zamora |
 | VILLARRIN D.C-OTERO D.SARIEGOS | Zamora |
 | Viñas de Aliste | Zamora |
-| Zona Regable Canal San José | Zamora |
 | Zona Regable Páramo Bajo Demarcación 6 | Zamora |
