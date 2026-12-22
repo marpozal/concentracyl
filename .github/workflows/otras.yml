@@ -1,0 +1,31 @@
+name: Otras disposiciones (issue 5)
+
+# Lee los anuncios y órdenes del BOE y del BOCyL de las zonas que aún no tienen
+# el municipio contrastado con un decreto. Solo en la rama de trabajo.
+on:
+  push:
+    branches: [buscador/13-otras]
+    paths: [scripts/otras.py, .github/workflows/otras.yml]
+
+permissions: {}
+
+jobs:
+  otras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write        # solo para guardar fuentes/decretos/otras* en esta rama
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Instalar lector de PDF
+        run: pip install --quiet pypdf==5.1.0
+      - name: Leer las disposiciones
+        run: python3 scripts/otras.py
+      - name: Guardar en la rama
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuentes/decretos/otras*
+          git commit -m "Otras disposiciones: municipios" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"
