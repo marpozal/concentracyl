@@ -1,19 +1,28 @@
-name: Sonda BOP León (issue 5)
+name: BOP de León (issue 5)
 
+# Resultados del buscador del BOP de León. Solo en la rama de trabajo. Los
+# extractos (pueden nombrar personas) van a un artefacto de un día, no al repositorio.
 on:
   push:
     branches: [buscador/17-bop-leon]
-    paths: [scripts/bop_leon*.py, .github/workflows/bop-leon.yml]
+    paths: [scripts/bop_leon.py, .github/workflows/bop-leon.yml]
 
 permissions: {}
 
 jobs:
-  sonda:
+  buscar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
-      - name: Sonda
-        run: python3 scripts/bop_leon_sonda.py
+      - name: Buscar
+        env:
+          SALIDA_TMP: ${{ runner.temp }}/bop-leon/resultados.jsonl
+        run: python3 scripts/bop_leon.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: bop-leon-resultados
+          path: ${{ runner.temp }}/bop-leon/
+          retention-days: 1
