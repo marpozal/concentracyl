@@ -4,7 +4,7 @@ name: Texto de los decretos (issue 5)
 # y anota los municipios que nombran. Solo en ramas de trabajo (buscador/5-boe, buscador/9-decretos-pdf).
 on:
   push:
-    branches: [buscador/5-boe, buscador/9-decretos-pdf]
+    branches: [buscador/5-boe, buscador/9-decretos-pdf, buscador/14-emparejar]
     paths: [scripts/decretos.py, .github/workflows/decretos.yml]
 
 permissions: {}

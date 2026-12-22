@@ -495,6 +495,12 @@ def main():
                 no_oficial.append((d["titulo_zona"], propio[0][:2], "el decreto no nombra el municipio que da nombre a la zona: " +
                                    ", ".join(x["entidad_nombre"] or x["municipio"] for x in lista), url))
                 continue
+            # Emparejado por el comienzo del nombre («Barrientos» / «Barrientos de la Vega»):
+            # solo vale si coincide con lo que ya se sabía o nombra la zona.
+            if d.get("emparejado") == "prefijo" and not (a & b) and not any(
+                    difflib.SequenceMatcher(None, sin_art(x["nombre"]), sin_art(d["titulo_zona"])).ratio() >= 0.85 for x in usados):
+                no_oficial.append((d["titulo_zona"], lista[0]["codmun"][:2], "nombre del decreto distinto al del portal y lugares que no encajan", url))
+                continue
             motivo = ""
             if b and not a & b:
                 motivo = "el decreto contradice " + ("al plano" if zid in revisadas else "al nombre")

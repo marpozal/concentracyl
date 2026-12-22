@@ -58,9 +58,32 @@ def emparejar():
             if not re.search(r"utilidad publica", t):
                 continue
             for nombre, p in ZONA.findall(t):
-                for zid, tit in idx.get((PROV[p], limpiar(nombre)), []) or idx.get((PROV[p], norm(nombre)), []):
-                    out.append({**r, "zona": zid, "titulo_zona": tit, "prov": PROV[p]})
+                zs = idx.get((PROV[p], limpiar(nombre)), []) or idx.get((PROV[p], norm(nombre)), [])
+                modo = ""
+                if not zs:
+                    # El decreto y el portal llaman distinto a la zona: «Barrientos de la Vega»
+                    # / «Barrientos», «Zuñeda de Bureba» / «Zuñeda». Vale si el nombre del
+                    # portal es el comienzo del del decreto, o al revés, y solo encaja una zona.
+                    zs, modo = prefijo(PROV[p], limpiar(nombre), idx), "prefijo"
+                for zid, tit in zs:
+                    out.append({**r, "zona": zid, "titulo_zona": tit, "prov": PROV[p], "emparejado": modo})
     return out
+
+
+def prefijo(prov, n, idx):
+    if len(n) < 5:
+        return []
+    cand = {}
+    for (p, k), zs in idx.items():
+        if p != prov or len(k) < 5 or k == n:
+            continue
+        if n.startswith(k + " de") or k.startswith(n + " de"):
+            for z in zs:
+                cand[z[0]] = z
+    # Varias zonas posibles («Fuentes de…» y «Fuentes de… II»): solo si comparten nombre base.
+    if len({limpiar(t) for _, t in cand.values()}) != 1:
+        return []
+    return list(cand.values())
 
 
 def texto(r):
@@ -430,7 +453,7 @@ def main():
                 # Con la página de al lado, el perímetro puede ser del decreto vecino:
                 # solo vale si nombra la propia zona.
                 seg, estado, per, lug = "", "otra zona", "", []
-            f.write(json.dumps({"zona": r["zona"], "titulo_zona": r["titulo_zona"], "boletin": r["boletin"],
+            f.write(json.dumps({"zona": r["zona"], "titulo_zona": r["titulo_zona"], "boletin": r["boletin"], "emparejado": r.get("emparejado", ""),
                                 "id": r["id"], "fecha": r["fecha"], "titulo": r["titulo"], "url": url,
                                 "caracteres": len(t), "estado": estado, "perimetro": per, "lugares": lug},
                                ensure_ascii=False) + "\n")
