@@ -8,12 +8,59 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 |   de ellas, por decreto (oficial) | 1329 | 41.6 |
 |     de ellas, a revisar | 82 | 2.6 |
 |   de ellas, revisadas a mano | 2 | 0.1 |
-|   de ellas, con más de un municipio | 133 | 4.2 |
+|   de ellas, con más de un municipio | 120 | 3.8 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 6 | 0.2 |
 | Sin vincular | 224 | 7.0 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
+
+## Linderos y exclusiones descartados
+
+Lugares que el decreto nombra como vecinos («al Sur, término de X») o como partes excluidas: no son de la zona.
+
+| Zona | Provincia | Lugar | Frase |
+| --- | --- | --- | --- |
+| NAVA DE AREVALO | Ávila | Noharre | «nicipal del mismo nombre, con excepción de sus anejos 'de Magazos, Noharre, Palacios» |
+| NAVA DE AREVALO | Ávila | Palacios Rubios | «nicipal del mismo nombre, con excepción de sus anejos 'de Magazos, Noharre, Palacios Rubios y Vinader» |
+| NAVA DE AREVALO | Ávila | Vinaderos | «nicipal del mismo nombre, con excepción de sus anejos 'de Magazos, Noharre, Palacios Rubios y Vinaderos. Dicho pe» |
+| CARCEDO DE BURGOS | Burgos | Modúbar de la Cuesta | «o municipal del mismo nombre, excepto la superficie correspondiente a la Entidad local menor de Modúbar de la Cuesta. Dicho pe» |
+| Encío | Burgos | Moriana | «l término municipal de Encio, excepto su anejo de Moriana y unas ve» |
+| JUNTA DE TRASLALOMA | Burgos | Castrobarto | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villave» |
+| JUNTA DE TRASLALOMA | Burgos | Villaventín | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villaventín. Dicho pe» |
+| MELGAR DE FERNAMENTAL | Burgos | Valtierra de Río Pisuerga | «o municipal del mismo nombre, exceptuando la jurisdicéión de la Entidad Local Menor de Valtierra de Riopisuerga. Dicho pe» |
+| Magaz de Cepeda | León | Porqueros | «al de Magaz de Cepeda (León ) excepto la Entidad Local Menor de Porqueros. Dicho pe» |
+| HUSILLOS | Palencia | Fuentes de Valdepero | «municipal del mismo nombre, a excepción de la superficie comprendida entre el término de Puentes de Valdepero y la Aceq» |
+| MAZARIEGOS (Secano) | Palencia | Becerril de Campos | «de Mazariegos (Falencia), con excepción del polígono catastral número veintiséis y la superficie comprendida entre la raya del término de Becerril de Campos y la líne» |
+| Mazariegos (Regadío) | Palencia | Becerril de Campos | «de Mazariegos (Falencia), con excepción del polígono catastral número veintiséis y la superficie comprendida entre la raya del término de Becerril de Campos y la líne» |
+| SOTOBAÑADO Y PRIORATO | Palencia | Sotillo de Boedo | «unicipal del mismo nombre con excepción del anejo de Sotillo de Boedol. Dicho pe» |
+| Guadapero (Serradilla del Arroyo) | Salamanca | Morasverdes | «unicipal de Tenebrón, enclave entre los términos municipales de Morasverdes y Serradi» |
+| Viñas de Santiago de la Puebla | Salamanca | Malpartida | «anterior Decreto de 4-6-1964, al Sur por el término municipal de Malpartida (Salamanc» |
+| Cabañas de Polendos | Segovia | Mata de Quintanar | «icipal del mismo nombre , con excepción de su anejo de Mata de Quintanar. Dicho pe» |
+| Hinojosas del Cerro | Segovia | Aldehuela | «a 42 km de Hinojosas del Cerro» |
+| FUENTEPINILLA | Soria | Osona | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
+| FUENTEPINILLA | Soria | Valderrueda | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
+| GORMAZ | Soria | Recuerda | «término municipal de Gormaz, exceptuando del mismo la parte comprendida entre la margen izquiellda del río Duero y la línea divisoria de los términos municipales de Recuerda y Gormaz» |
+| NIEVA DE CALDERUELA | Soria | Ágreda | «de Nieva. Dicho perímetro quedará, en definitiva, modificado de acuerd […]» |
+| NIEVA DE CALDERUELA | Soria | Suellacabras | «de Nieva. Dicho perímetro quedará, en definitiva, modificado de acuerd […]» |
+| SAN PEDRO MANRIQUE | Soria | Las Fuentes de San Pedro | «rique, Matasejun, Taniñe (con excepción de su anejo de Las Fuentes de San Pedro) y Sarnago» |
+| RUEDA | Valladolid | Foncastín | «l ténnino municipal ne Rueda, excepto su anejo de Foncastin. Dicbo p1» |
+| VELASCALVARO | Valladolid | El Molar | «o nombre. Dicho perímetro quedará en definitiva modificado en los caso […]» |
+| Villamarciel | Valladolid | Simancas | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Mig» |
+| Villamarciel | Valladolid | San Miguel del Pino | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Miguel del Pino y el río» |
+| Fresno de Sayago | Zamora | Mogátar | «unicipal de Fresno de Sayago (excepto el anejo de Mogátar), con los» |
+| Fuente Encalada | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
+| Fuente Encalada | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
+| Fuente Encalada | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
+| Fuente Encalada | Zamora | Rosinos de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos de Vidriales de la provincia» |
+| Fuente Encalada II | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
+| Fuente Encalada II | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
+| Fuente Encalada II | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
+| Fuente Encalada II | Zamora | Rosinos de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos de Vidriales de la provincia» |
+| PRADO-QUINTANILLA DEL OLMO | Zamora | Quintanilla | «a 75 km de Prado» |
+| TAPIOLES | Zamora | Revellinos | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafá» |
+| TAPIOLES | Zamora | Villafáfila | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafáfila, en 700 m» |
+| TAPIOLES | Zamora | Villárdiga | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafáfila, en 700 metros de su longitud; línea paralela a la de división de Revellinos y Villafáfila, hasta su encuentro con el término de Villárdiga, y de aqu» |
 
 ## Decretos a revisar
 

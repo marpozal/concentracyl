@@ -197,6 +197,48 @@ def abreviados(titulo):
     return out
 
 
+# Lo que nombra un decreto tras «delimitada al Norte por…», «linda con…» o
+# «excepto…» son vecinos o partes excluidas, no la zona. Vuelve a contar como
+# zona tras «más…», «agregando…» o «perteneciente a…».
+CORTE = re.compile(r"(?<!parte )\b(?:Norte|Sur|Este|Oeste|Naciente|Poniente|Mediod[ií]a)\b|(?i:\bal (?:norte|sur|este|oeste)\b"
+                   r"|\blind(?:a|an|ando|ero)|\blimit(?:a|an|ando|ado|ada|es)\b|\bdelimitad[oa]s?\s+(?:al|por|de\s+la\s+siguiente)"
+                   r"|\bexcep|\bexclu|\bentre\s+los\s+t[eé]rminos)")
+# Tras «Dicho perímetro…» o «Artículo…» el decreto ya habla de otra cosa.
+FIN = re.compile(r"(?i)dicho\s+per[ií]metr|\bart[ií]culo\s|\b(?:segundo|tercero)\s*[.\-—–]")
+VUELVE = re.compile(r"(?i)\bm[aá]s\b|\bagregando|\bañadiendo|\bpertenec|\bsubzona|\)|,\s*y\s+(?:el|la)\s+(?:paraje|parte)")
+_SIN_TILDE = str.maketrans("áéíóúüàèìòùÁÉÍÓÚÜ", "aeiouuaeiouAEIOUU")
+
+
+def linderos_y_exclusiones(per, textos):
+    """Textos de lugares que el perímetro nombra como vecinos o exclusiones:
+    {texto: frase}. El primer lugar nombrado es siempre de la zona."""
+    bajo = per.lower().translate(_SIN_TILDE)
+    pos = sorted((bajo.find(t.lower().translate(_SIN_TILDE)), t) for t in textos if bajo.find(t.lower().translate(_SIN_TILDE)) >= 0)
+    if not pos:
+        return {}
+    # «…el del término municipal del mismo nombre»: la zona empieza ahí.
+    m = re.search(r"(?:mismo|este|dicho)\s+nombre|misma\s+denominaci", bajo)
+    inicio = min(pos[0][0], m.start()) if m else pos[0][0]
+    if m and m.start() < pos[0][0]:
+        pos.insert(0, (m.start(), None))
+    marcas = [(m.start(), "corte") for m in CORTE.finditer(per) if m.start() > inicio]
+    fin = FIN.search(per, inicio + 1)
+    marcas += [(m.start(), "vuelve") for m in VUELVE.finditer(per)]
+    marcas.sort()
+    fuera = {}
+    for i, t in pos[1:]:
+        # En minúsculas: sale del nombre de la zona («del mismo nombre»), es suya.
+        if t is None or t == t.lower() or t.lower().translate(_SIN_TILDE) == bajo[inicio:inicio + len(t)]:
+            continue
+        if fin and i > fin.start():
+            fuera[t] = re.sub(r"\s+", " ", per[max(0, fin.start() - 10):fin.start() + 60]).strip() + " […]"
+            continue
+        antes = [m for m in marcas if m[0] < i]
+        if antes and antes[-1][1] == "corte":
+            fuera[t] = re.sub(r"\s+", " ", per[max(0, antes[-1][0] - 30):i + len(t) + 10]).strip()
+    return fuera
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ngmep", help="carpeta con el NGMEP descomprimido")
@@ -315,7 +357,13 @@ def main():
     # reciente de cada zona. Sustituye al nombre y al plano; si los contradice,
     # se publica el decreto y la zona queda en «revisar». Solo una revisión a
     # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
-    oficiales, revisar = {}, []
+    oficiales, revisar, linderos = {}, [], []
+    COORD = {}
+    with open(ENTIDADES, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            COORD[r["codine"]] = r
+            if r["tipo"] == "Municipio":
+                COORD[r["codmun"]] = r
     if os.path.exists(DECRETOS):
         ultimos = {}
         with open(DECRETOS, encoding="utf-8") as f:
@@ -332,7 +380,30 @@ def main():
                                f"https://bocyl.jcyl.es/html/{d['fecha'][:4]}/{d['fecha'][5:7]}/{d['fecha'][8:]}/html/{d['id']}.do")
             fecha = "-".join(reversed(d["fecha"].split("-")))
             lista, vistos = [], set()
+            fuera = linderos_y_exclusiones(d["perimetro"], [x["texto"] for x in d["lugares"] if x["codmun"]])
+            # «Quintana y Congosto» es un municipio, no dos lugares.
             for x in d["lugares"]:
+                m = re.search(r"(\w[\w ]{0,30}?)\s+y\s+" + re.escape(x["texto"]), d["perimetro"], re.I)
+                if m and x["codmun"]:
+                    for k in range(len(m.group(1).split())):
+                        compuesto = norm(" ".join(m.group(1).split()[k:]) + " y " + x["texto"])
+                        cm = [c for c, n in municipios.items() if norm(n) == compuesto and c[:2] == x["codmun"][:2]]
+                        if cm:
+                            x = x.update(codmun=cm[0], entidad="", nombre=municipios[cm[0]], tipo="Municipio") or x
+                            break
+            # Un lugar a más de LEJOS_KM del primero (el de la propia zona) es un
+            # homónimo o un error de lectura («Quintanilla. del Olmo» → Justel).
+            candidatos = [x for x in d["lugares"] if x["codmun"] and x["texto"] not in fuera]
+            primero = next((x for x in candidatos if x["texto"] == x["texto"].lower()), candidatos[0] if candidatos else None)
+            for x in d["lugares"]:
+                if primero and x is not primero and x["codmun"] and x["codmun"] != primero["codmun"] and x["texto"] not in fuera:
+                    a, b = COORD.get(x["entidad"] or x["codmun"]), COORD.get(primero["entidad"] or primero["codmun"])
+                    if a and b and km(a, b) > LEJOS_KM:
+                        fuera[x["texto"]] = f"a {round(km(a, b))} km de {primero['nombre']}"
+            for x in d["lugares"]:
+                if x["texto"] in fuera:
+                    linderos.append((d["titulo_zona"], x["codmun"][:2], x["nombre"], fuera[x["texto"]]))
+                    continue
                 if not x["codmun"] or (x["codmun"], x["entidad"]) in vistos:
                     continue
                 vistos.add((x["codmun"], x["entidad"]))
@@ -342,6 +413,8 @@ def main():
                     "tipo": x["tipo"], "texto": x["texto"], "nivel": "oficial", "alcance": "",
                     "fuente": url, "revisado": "", "nota": f"perímetro de la zona en el decreto ({d['boletin']} {fecha})",
                 })
+            if not lista:  # solo nombraba vecinos: no sirve
+                continue
             previo = revisadas.get(zid) or vinculos.get(zid) or []
             a, b = {x["codmun"] for x in lista}, {x["codmun"] for x in previo}
             motivo = ""
@@ -394,6 +467,9 @@ def main():
                           ("Sin vincular", len(sin))]:
             f.write(f"| {nombre} | {n} | {100 * n / total:.1f} |\n")
         f.write("\nNivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.\n")
+        f.write("\n## Linderos y exclusiones descartados\n\nLugares que el decreto nombra como vecinos («al Sur, término de X») o como partes excluidas: no son de la zona.\n\n| Zona | Provincia | Lugar | Frase |\n| --- | --- | --- | --- |\n")
+        for t, p, nombre, frase in sorted(linderos, key=lambda x: (x[1], x[0])):
+            f.write(f"| {t} | {pn.get(p, p)} | {nombre} | «{frase}» |\n")
         f.write("\n## Decretos a revisar\n\nSe publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se leyó con OCR.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
         for zid, t, p, m, u in sorted(revisar, key=lambda x: (x[2], x[1])):
             f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")
