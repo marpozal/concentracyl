@@ -5,8 +5,8 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 2967 | 93.0 |
-|   de ellas, por decreto (oficial) | 1619 | 50.7 |
-|     de ellas, a revisar | 95 | 3.0 |
+|   de ellas, por decreto (oficial) | 1660 | 52.0 |
+|     de ellas, a revisar | 100 | 3.1 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
 |   de ellas, con más de un municipio | 123 | 3.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
@@ -84,8 +84,10 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 
 | Zona | Provincia | Motivo | Decreto |
 | --- | --- | --- | --- |
+| MADRIGAL DE LAS ALTAS TORRES | Ávila | nombre leído con OCR: V illar de Matacabras | https://www.boe.es/gazeta/dias/1955/05/27/pdfs/BOE-1955-147.pdf#page=6 |
 | BARBADILLO DEL MERCADO | Burgos | nombre leído con OCR: Barbadlllo del Mercado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13738 |
 | CUBILLOS DEL ROJO | Burgos | nombre leído con OCR: ' Sancillo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8247 |
+| HONTANAS | Burgos | nombre leído con OCR: Pontanas | https://www.boe.es/gazeta/dias/1959/04/20/pdfs/BOE-1959-94.pdf#page=26 |
 | HURONES | Burgos | nombre leído con OCR: Valle de Navas | https://bocyl.jcyl.es/html/1986/09/29/html/BOCYL-D-29091986-34.do |
 | La Piedra | Burgos | nombre leído con OCR: Fuenteurbel | https://bocyl.jcyl.es/html/1987/06/26/html/BOCYL-D-26061987-16.do |
 | MELGAR DE FERNAMENTAL | Burgos | nombre leído con OCR: Valtierra de Riopisuerga | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1972-39887 |
@@ -140,6 +142,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | ALAMEDA DE GARDON | Salamanca | nombre leído con OCR: alameda de gardon | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8568 |
 | ALDEA DEL OBISPO | Salamanca | nombre leído con OCR: Aldea del Oblspo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9348 |
 | Campo de Peñaranda | Salamanca | nombre leído con OCR: Campo de Peñaranda | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8188 |
+| Fuente de San Esteban, La | Salamanca | nombre leído con OCR: Fuéhte de San Esteban | https://www.boe.es/gazeta/dias/1958/04/22/pdfs/BOE-1958-96.pdf#page=12 |
 | SAN PELAYO DE GUAREÑA | Salamanca | nombre leído con OCR: San Pelayo de Guareiia | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13735 |
 | Villamayor | Salamanca | nombre leído con OCR: Vll1amaYOr | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1961-939 |
 | Carbonero de Ahusín y Roda de Eresma | Segovia | el decreto no incluye Roda de Eresma | https://bocyl.jcyl.es/html/2025/03/10/html/BOCYL-D-10032025-24.do |
@@ -153,11 +156,13 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | FUENTES DE SAN PEDRO | Soria | nombre leído con OCR: Fuentes de San Pedro | https://www.boe.es/boe/dias/1975/09/29/pdfs/A20585-20585.pdf |
 | LA QUIÑONERIA | Soria | nombre leído con OCR: la quinoneria | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-42346 |
 | PAONES | Soria | nombre leído con OCR: BerIanga de Duero | https://www.boe.es/boe/dias/1974/11/26/pdfs/A24008-24009.pdf |
+| POZALMURO | Soria | nombre leído con OCR: Pozalmulo | https://www.boe.es/gazeta/dias/1959/09/17/pdfs/BOE-1959-223.pdf#page=52 |
 | SAN PEDRO MANRIQUE | Soria | nombre leído con OCR: Las Fuentes de San Pedro) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-30183 |
 | VALDESPINA II | Soria | nombre leído con OCR: Borlabad, Vaidespina | https://www.boe.es/boe/dias/1982/09/22/pdfs/A25870-25870.pdf |
 | AGUASAL | Valladolid | nombre leído con OCR: A g uasal | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6268 |
 | BOBADILLA DEL CAMPO | Valladolid | nombre leído con OCR: ae Bobadilla del Campo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-18212 |
 | FUENSALDAÑA | Valladolid | nombre leído con OCR: Fuensaldaı1a | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-26001 |
+| MEDINA DEL CAMPO | Valladolid | nombre leído con OCR: Medina del Cam po | https://www.boe.es/gazeta/dias/1956/05/09/pdfs/BOE-1956-130.pdf#page=6 |
 | MELGAR DE ABAJO | Valladolid | nombre leído con OCR: Melgal' de Abajo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-15304 |
 | NUEVA VILLA DE LAS TORRES | Valladolid | nombre leído con OCR: Nueva Villa de las To | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8252 |
 | Santervás de Campos | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
