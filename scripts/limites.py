@@ -38,6 +38,24 @@ def pagina(inicio, n=200):
     sys.exit(f"ERROR: el WFS del IGN no responde (página {inicio})")
 
 
+def texto(v):
+    """El nombre viene anidado (GeographicalName → spelling → text) según la versión."""
+    if isinstance(v, str):
+        return v
+    if isinstance(v, dict):
+        for k in ("text", "spelling", "GeographicalName", "SpellingOfName"):
+            if k in v and texto(v[k]):
+                return texto(v[k])
+        for x in v.values():
+            if texto(x):
+                return texto(x)
+    if isinstance(v, list):
+        for x in v:
+            if texto(x):
+                return texto(x)
+    return ""
+
+
 def lonlat(g):
     """El GeoJSON del WFS 2.0 puede venir en orden lat, lon: en CyL la latitud es > 0 y la longitud < 0."""
     x, y = g.representative_point().coords[0]
@@ -49,12 +67,15 @@ def main():
     while True:
         fc = pagina(inicio)
         fs = fc.get("features", [])
+        if inicio == 0 and fs:
+            print("Ejemplo:", json.dumps({**fs[0], "geometry": None}, ensure_ascii=False)[:1500], flush=True)
         for f in fs:
-            p = f["properties"]
-            cod = p.get("nationalCode", "")
-            if p.get("nationalLevelName") != "Municipio" or cod[2:4] != "07" or cod[4:6] not in CYL:
+            p = f.get("properties") or {}
+            cod = str(p.get("nationalCode") or str(f.get("id", "")).rsplit("_", 1)[-1])
+            # 34 07 PP MMMMM: España, Castilla y León, provincia, código INE del municipio
+            if len(cod) != 11 or cod[2:4] != "07" or cod[4:6] not in CYL:
                 continue
-            nombre = p["name"]["text"] if isinstance(p.get("name"), dict) else str(p.get("name"))
+            nombre = texto(p.get("name")) or cod[6:]
             municipios[cod[6:]] = (nombre, lonlat(shape(f["geometry"])))
         print(f"{inicio + len(fs)} unidades leídas, {len(municipios)} municipios de CyL", flush=True)
         if len(fs) < 200:
