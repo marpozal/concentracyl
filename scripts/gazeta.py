@@ -21,6 +21,7 @@ import tempfile
 import time
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 import urllib.robotparser
 
@@ -30,6 +31,9 @@ UA = "concentracyl (https://github.com/marpozal/concentracyl)"
 PAUSA = 2.0
 PDF = "https://www.boe.es/gazeta/dias/{d:%Y}/{d:%m}/{d:%d}/pdfs/BOE-{d:%Y}-{n}.pdf"
 DIA = "https://www.boe.es/gazeta/dias/{d:%Y}/{d:%m}/{d:%d}/"
+# Desde 1960 el BOE ya no está en /gazeta/: cada día tiene su índice en /boe/dias/
+# con un PDF por disposición (la API de sumarios solo empieza en septiembre).
+DIA_BOE = "https://www.boe.es/boe/dias/{d:%Y}/{d:%m}/{d:%d}/"
 PROV = "avila|burgos|leon|palencia|salamanca|segovia|soria|valladolid|zamora"
 CP = re.compile(r"oncentraci\S{0,3}n\s+parcelari", re.I)
 ZONA = re.compile(r"zona\s+(?:de\s+|del\s+)?([^()\[\]{}]{2,80}?)\s*[\(\[{]\s*(" + PROV + r")\S{0,2}\s*[\)\]}]", re.I)
@@ -63,7 +67,7 @@ def leer(url):
             _ultimo[0] = time.time()
             if e.code in (403, 404, 410):
                 return None
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except OSError:  # URLError, timeout, conexión, SSL
             _ultimo[0] = time.time()
         time.sleep(15 * (n + 1))
     return False  # fallo del servidor
@@ -72,7 +76,27 @@ def leer(url):
 SIGUIENTE = {}  # año → número que se espera para el próximo número del BOE
 
 
+def pdfs_del_indice(d):
+    """Índice del día en /boe/dias/: PDF de las disposiciones de concentración parcelaria."""
+    raw = leer(DIA_BOE.format(d=d))
+    if not raw:
+        return raw
+    html = raw.decode("utf-8", "replace")
+    out = []
+    for trozo in re.split(r"<li\b", html)[1:]:
+        if not CP.search(sin_tildes(re.sub(r"<[^>]+>", " ", trozo))):
+            continue
+        for href in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"', trozo)):
+            u = urllib.parse.urljoin("https://www.boe.es/", href)
+            pdf = leer(u)
+            if pdf:
+                out.append((u, pdf))
+    return out
+
+
 def pdfs_del_dia(d):
+    if d.year >= 1960:
+        return pdfs_del_indice(d)
     """El PDF del día se llama BOE-AAAA-N.pdf, con N el número del diario en el año.
     Hasta 1957 salía todos los días (N = día del año); después, no los domingos.
     Se prueban el número siguiente al último encontrado y esas dos reglas."""
