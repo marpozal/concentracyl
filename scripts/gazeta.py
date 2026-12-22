@@ -31,9 +31,10 @@ UA = "concentracyl (https://github.com/marpozal/concentracyl)"
 PAUSA = 2.0
 PDF = "https://www.boe.es/gazeta/dias/{d:%Y}/{d:%m}/{d:%d}/pdfs/BOE-{d:%Y}-{n}.pdf"
 DIA = "https://www.boe.es/gazeta/dias/{d:%Y}/{d:%m}/{d:%d}/"
-# Desde 1960 el BOE ya no está en /gazeta/: cada día tiene su índice en /boe/dias/
-# con un PDF por disposición (la API de sumarios solo empieza en septiembre).
-DIA_BOE = "https://www.boe.es/boe/dias/{d:%Y}/{d:%m}/{d:%d}/"
+# En 1960 el BOE ya no está en /gazeta/ sino en /boe/dias/, sin índice HTML hasta
+# septiembre: sumario en PDF y un PDF por disposición (páginas inicio-fin).
+SUMARIO = "https://www.boe.es/boe/dias/{d:%Y}/{d:%m}/{d:%d}/pdfs/BOE-S-{d:%Y}-{n}.pdf"
+DISPO = "https://www.boe.es/boe/dias/{d:%Y}/{d:%m}/{d:%d}/pdfs/A{a:05d}-{b:05d}.pdf"
 PROV = "avila|burgos|leon|palencia|salamanca|segovia|soria|valladolid|zamora"
 CP = re.compile(r"oncentraci\S{0,3}n\s+parcelari", re.I)
 ZONA = re.compile(r"zona\s+(?:de\s+|del\s+)?([^()\[\]{}]{2,80}?)\s*[\(\[{]\s*(" + PROV + r")\S{0,2}\s*[\)\]}]", re.I)
@@ -76,27 +77,53 @@ def leer(url):
 SIGUIENTE = {}  # año → número que se espera para el próximo número del BOE
 
 
-def pdfs_del_indice(d):
-    """Índice del día en /boe/dias/: PDF de las disposiciones de concentración parcelaria."""
-    raw = leer(DIA_BOE.format(d=d))
-    if not raw:
-        return raw
-    html = raw.decode("utf-8", "replace")
-    out = []
-    for trozo in re.split(r"<li\b", html)[1:]:
-        if not CP.search(sin_tildes(re.sub(r"<[^>]+>", " ", trozo))):
+def pdfs_del_sumario(d):
+    """1960 (hasta septiembre): no hay PDF diario ni índice HTML, pero sí el sumario
+    en PDF (BOE-S-AAAA-N.pdf) y un PDF por disposición (Ainicio-fin.pdf). Del
+    sumario se sacan las zonas de CyL y su página; luego se baja esa disposición."""
+    doy = d.timetuple().tm_yday
+    domingos = sum(1 for k in range(doy) if (d - dt.timedelta(days=k)).weekday() == 6)
+    sig = SIGUIENTE.get(d.year, 1)
+    raw, probados = None, set()
+    for n in (sig, doy - domingos, sig + 1, sig + 2, sig + 3):
+        if n < 1 or n in probados:
             continue
-        for href in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"', trozo)):
-            u = urllib.parse.urljoin("https://www.boe.es/", href)
+        probados.add(n)
+        u = SUMARIO.format(d=d, n=n)
+        raw = leer(u)
+        if raw is False:
+            return False
+        if raw:
+            SIGUIENTE[d.year] = n + 1
+            break
+    if not raw:
+        return []
+    t = re.sub(r"\s+", " ", sin_tildes(" ".join(paginas(raw))))
+    out, vistas = [], set()
+    for m in ZONA.finditer(t):
+        if "parcel" not in t[max(0, m.start() - 200):m.start()]:
+            continue
+        pag = re.search(r"\b(\d{3,5})\b", t[m.end():m.end() + 120])
+        if not pag or int(pag.group(1)) in vistas:
+            continue
+        p = int(pag.group(1))
+        vistas.add(p)
+        for fin in range(p, p + 4):
+            u = DISPO.format(d=d, a=p, b=fin)
             pdf = leer(u)
+            if pdf is False:
+                return False
             if pdf:
                 out.append((u, pdf))
+                break
+        else:
+            out.append((SUMARIO.format(d=d, n=SIGUIENTE[d.year] - 1), raw))
     return out
 
 
 def pdfs_del_dia(d):
     if d.year >= 1960:
-        return pdfs_del_indice(d)
+        return pdfs_del_sumario(d)
     """El PDF del día se llama BOE-AAAA-N.pdf, con N el número del diario en el año.
     Hasta 1957 salía todos los días (N = día del año); después, no los domingos.
     Se prueban el número siguiente al último encontrado y esas dos reglas."""
