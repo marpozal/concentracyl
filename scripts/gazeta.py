@@ -82,11 +82,10 @@ def pdfs_del_sumario(d):
     """1960 (hasta septiembre): no hay PDF diario ni índice HTML, pero sí el sumario
     en PDF (BOE-S-AAAA-N.pdf) y un PDF por disposición (Ainicio-fin.pdf). Del
     sumario se sacan las zonas de CyL y su página; luego se baja esa disposición."""
-    # El servidor sirve el sumario por su nombre aunque la carpeta sea de otro día,
-    # así que se comprueba que la cabecera del sumario trae esta fecha.
+    # El sumario solo existe en la carpeta de su día (comprobado: 404 en las demás);
+    # la cabecera no sirve para comprobar la fecha porque el OCR la estropea.
     doy = d.timetuple().tm_yday
     domingos = sum(1 for k in range(doy) if (d - dt.timedelta(days=k)).weekday() == 6)
-    fecha = f"{d.day}de{MESES[d.month - 1]}de{d.year}"
     raw = None
     for n in sorted(range(doy - domingos - 6, doy - domingos + 2), key=lambda n: abs(n - (doy - domingos))):
         if n < 1:
@@ -95,7 +94,7 @@ def pdfs_del_sumario(d):
         r = leer(u)
         if r is False:
             return False
-        if r and fecha in re.sub(r"[^a-z0-9]", "", sin_tildes(paginas(r)[0][:1500])):
+        if r:
             raw = r
             SIGUIENTE[d.year] = n + 1
             break
