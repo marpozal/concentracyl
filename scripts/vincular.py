@@ -227,6 +227,33 @@ VUELVE = re.compile(r"(?i)\bm[aá]s\b|\bagregando|\bañadiendo|\bpertenec|\bsubz
 _SIN_TILDE = str.maketrans("áéíóúüàèìòùÁÉÍÓÚÜ", "aeiouuaeiouAEIOUU")
 
 
+MISMO = re.compile(r"(?i)(?:mismo|dicho)\s+nombre|misma\s+denominaci")
+
+
+def propio_del_nombre(d, enlaces):
+    """«…el perímetro será el del término municipal del mismo nombre» (o «de Muro de
+    Agreda» mal partido por el OCR) sin un lugar del Nomenclátor: el decreto fija la
+    zona en el lugar que se llama como ella. Ese lugar es el que da el cruce por
+    nombre, si se llama igual que la zona."""
+    per = d.get("perimetro", "")
+    if not (any(x.get("metodo") == "mismo nombre" for x in d["lugares"]) or MISMO.search(per[:300])
+            or sin_art(limpiar(d["titulo_zona"])) in sin_art(per[:300])):
+        return
+    zona = sin_art(limpiar(d["titulo_zona"]))
+    if not zona:
+        return
+    iguales = [l for l in enlaces if l["nivel"] == "nombre"
+               and difflib.SequenceMatcher(None, sin_art(l["entidad_nombre"] or l["municipio"]), zona).ratio() >= 0.85]
+    if len({l["codmun"] for l in iguales}) != 1:
+        return
+    # «anejo del mismo nombre» → el pueblo; «término municipal del mismo nombre» → el municipio.
+    pueblo = re.search(r"(?i)(?:anejo|entidad|pueblo|localidad|n\S{0,2}cleo)\S*\s+(?:\S+\s+){0,3}?(?:del?\s+)?(?:mismo|dicho)\s+nombre", per[:300])
+    l = next((l for l in iguales if bool(l["entidad"]) == bool(pueblo)), iguales[0])
+    d["lugares"] = [{"nombre": l["entidad_nombre"] or l["municipio"], "tipo": l["tipo"], "codmun": l["codmun"],
+                     "municipio": l["municipio"], "entidad": l["entidad"], "texto": (l["entidad_nombre"] or l["municipio"]).lower(),
+                     "metodo": "mismo nombre"}]
+
+
 def sin_art(s):
     """Nombre para comparar: sin tildes, sin artículos ni «(…)»."""
     s = norm(re.sub(r"\(.*?\)", " ", s))
@@ -430,6 +457,8 @@ def main():
     if todos_decretos:
         ultimos = {}
         for d in todos_decretos:
+            if d["estado"] == "ok" and not d.get("clase") and not any(x["codmun"] for x in d["lugares"]):
+                propio_del_nombre(d, vinculos.get(d["zona"], []))
             if d["estado"] != "ok" or not any(x["codmun"] for x in d["lugares"]):
                 continue
             # Una zona en solicitud, estudio o impacto aún no tiene declaración de
