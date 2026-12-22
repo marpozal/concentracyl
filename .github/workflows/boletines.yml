@@ -1,0 +1,41 @@
+name: Boletines oficiales (issue 5)
+
+# Recoge del BOE y del BOCyL las disposiciones de concentración parcelaria.
+# Solo se ejecuta en la rama buscador/5-boe: no toca main ni la web.
+on:
+  push:
+    branches: [buscador/5-boe]
+    paths: [scripts/boletines.py, .github/workflows/boletines.yml]
+
+permissions: {}
+
+jobs:
+  recoger:
+    name: ${{ matrix.nombre }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write        # solo para guardar fuentes/boletines/*.csv en esta rama
+    strategy:
+      fail-fast: false
+      max-parallel: 4        # dos del BOE y dos del BOCyL: como mucho dos a la vez por servidor
+      matrix:
+        include:
+          # BOE 1960-1983, BOCyL 1983-2011 y BOCyL 2020-2026 ya están en fuentes/boletines/.
+          - { nombre: "BOCyL 2012-2019", args: "bocyl 2012 2019" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Recoger disposiciones
+        run: python3 scripts/boletines.py ${{ matrix.args }}
+      - name: Guardar en la rama
+        if: always()          # guarda lo hecho aunque el paso anterior falle
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuentes/boletines/
+          git commit -m "Boletines: ${{ matrix.nombre }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin buscador/5-boe && git push origin HEAD:buscador/5-boe && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
