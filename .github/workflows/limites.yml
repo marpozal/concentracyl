@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
       - name: Instalar librerías de geometría
-        run: pip install --quiet shapely==2.0.6 pyproj==3.7.0
+        run: pip install --quiet --only-binary=:all: shapely pyproj
       - name: Descargar y simplificar
         run: python3 scripts/limites.py
       - name: Guardar en la rama
