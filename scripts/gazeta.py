@@ -74,6 +74,7 @@ def leer(url):
     return False  # fallo del servidor
 
 
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 SIGUIENTE = {}  # año → número que se espera para el próximo número del BOE
 
 
@@ -81,19 +82,21 @@ def pdfs_del_sumario(d):
     """1960 (hasta septiembre): no hay PDF diario ni índice HTML, pero sí el sumario
     en PDF (BOE-S-AAAA-N.pdf) y un PDF por disposición (Ainicio-fin.pdf). Del
     sumario se sacan las zonas de CyL y su página; luego se baja esa disposición."""
+    # El servidor sirve el sumario por su nombre aunque la carpeta sea de otro día,
+    # así que se comprueba que la cabecera del sumario trae esta fecha.
     doy = d.timetuple().tm_yday
     domingos = sum(1 for k in range(doy) if (d - dt.timedelta(days=k)).weekday() == 6)
-    sig = SIGUIENTE.get(d.year, 1)
-    raw, probados = None, set()
-    for n in (sig, doy - domingos, sig + 1, sig + 2, sig + 3):
-        if n < 1 or n in probados:
+    fecha = f"{d.day}de{MESES[d.month - 1]}de{d.year}"
+    raw = None
+    for n in sorted(range(doy - domingos - 6, doy - domingos + 2), key=lambda n: abs(n - (doy - domingos))):
+        if n < 1:
             continue
-        probados.add(n)
         u = SUMARIO.format(d=d, n=n)
-        raw = leer(u)
-        if raw is False:
+        r = leer(u)
+        if r is False:
             return False
-        if raw:
+        if r and fecha in re.sub(r"[^a-z0-9]", "", sin_tildes(paginas(r)[0][:1500])):
+            raw = r
             SIGUIENTE[d.year] = n + 1
             break
     if not raw:
