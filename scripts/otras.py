@@ -23,6 +23,9 @@ CACHE_DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos-textos.json
 JUNTO = re.compile(r"(?i)^[^.;]{0,90}?\b(?:t\S{0,3}(?:rm|nn|rn)inos?\s+munic\S{2,8}|ayuntamientos?|municipios?|entidad(?:es)?\s+locale?s?\s+menor(?:es)?|anejos?)\s+(?:de[il1]?\s+)?")
 
 
+PROVINCIAS = {"avila", "burgos", "leon", "palencia", "salamanca", "segovia", "soria", "valladolid", "zamora"}
+
+
 def zonas_objetivo():
     d = json.load(open(os.path.join(RAIZ, "data", "zonas.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(d["cols"])}
@@ -93,10 +96,11 @@ def main():
                     if re.search(r"(?:Norte|Sur|Este|Oeste|Saliente|Poniente)\s*[:.,;-]|(?i:\blinda|l\S{0,2}mites|colindan)", tras[:j.end()]):
                         continue
                     trozo = tras[:j.end() + 160]
-                    lim = D.LIMITES.search(trozo)
+                    lim = D.LIMITES.search(trozo) or re.search(r"(?i)\bdelimitad|\bsi\S?\s*guiente\s+forma|(?-i:\bNorte\b)", trozo)
                     trozo = trozo[:lim.start()] if lim else trozo
                     lug = D.lugares(trozo[j.start():], nombre, prov, indice, municipios, nombres[prov])
-                    lug = [x for x in lug if x.get("codmun")]
+                    # «…de Riofrío de Alsite, Zamora»: el nombre de la provincia no es un municipio de la zona.
+                    lug = [x for x in lug if x.get("codmun") and not (D.norm(x["nombre"]) in PROVINCIAS and D.norm(x["nombre"]) not in D.norm(nombre))]
                     if lug:
                         break
                 if not lug:
