@@ -33,6 +33,17 @@ INFORME = os.path.join(RAIZ, "fuentes", "ngmep", "informe.md")
 # Vínculos revisados a mano: prevalecen sobre el cruce por nombre.
 REVISIONES = os.path.join(RAIZ, "fuentes", "revisiones.csv")
 DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
+# BOE anterior a 1960 (scripts/decretos_gazeta.py): mismo formato.
+GAZETA = os.path.join(RAIZ, "fuentes", "decretos", "gazeta-decretos.jsonl")
+
+
+def leer_decretos():
+    out = []
+    for ruta in (GAZETA, DECRETOS):
+        if os.path.exists(ruta):
+            with open(ruta, encoding="utf-8") as f:
+                out += [json.loads(l) for l in f]
+    return out
 
 CYL = {"05", "09", "24", "34", "37", "40", "42", "47", "49"}
 TIPOS = {"Municipio", "Entidad singular", "Otras entidades", "Entidad colectiva"}
@@ -399,7 +410,7 @@ def main():
     # se publica el decreto y la zona queda en «revisar». Solo una revisión a
     # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
     oficiales, revisar, linderos, no_oficial = {}, [], [], []
-    todos_decretos = [json.loads(l) for l in open(DECRETOS, encoding="utf-8")] if os.path.exists(DECRETOS) else []
+    todos_decretos = leer_decretos()
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
                                        list(csv.DictReader(f)), municipios)
@@ -410,20 +421,18 @@ def main():
             COORD[r["codine"]] = r
             if r["tipo"] == "Municipio":
                 COORD[r["codmun"]] = r
-    if os.path.exists(DECRETOS):
+    if todos_decretos:
         ultimos = {}
-        with open(DECRETOS, encoding="utf-8") as f:
-            for linea in f:
-                d = json.loads(linea)
-                if d["estado"] != "ok" or not any(x["codmun"] for x in d["lugares"]):
-                    continue
-                # Una zona en solicitud, estudio o impacto aún no tiene declaración de
-                # utilidad pública: el decreto que encaja es el de una concentración
-                # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
-                if FASE.get(d["zona"], 9) < 3:
-                    continue
-                if d["zona"] not in ultimos or d["fecha"] > ultimos[d["zona"]]["fecha"]:
-                    ultimos[d["zona"]] = d
+        for d in todos_decretos:
+            if d["estado"] != "ok" or not any(x["codmun"] for x in d["lugares"]):
+                continue
+            # Una zona en solicitud, estudio o impacto aún no tiene declaración de
+            # utilidad pública: el decreto que encaja es el de una concentración
+            # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
+            if FASE.get(d["zona"], 9) < 3:
+                continue
+            if d["zona"] not in ultimos or d["fecha"] > ultimos[d["zona"]]["fecha"]:
+                ultimos[d["zona"]] = d
         for zid, d in ultimos.items():
             if any(r["nivel"] == "oficial" for r in revisadas.get(zid, [])):
                 continue
