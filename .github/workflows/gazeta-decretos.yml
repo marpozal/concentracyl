@@ -1,0 +1,31 @@
+name: Decretos del BOE anterior a 1960 (issue 5)
+
+# Lee la página de cada decreto de utilidad pública citado en los PDF diarios
+# del BOE de 1953-1959 (el robots.txt lo permite). Solo en la rama de trabajo.
+on:
+  push:
+    branches: [buscador/12-gazeta-decretos]
+    paths: [scripts/decretos_gazeta.py, .github/workflows/gazeta-decretos.yml]
+
+permissions: {}
+
+jobs:
+  decretos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write        # solo para guardar fuentes/decretos/gazeta-* en esta rama
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Instalar pdftotext
+        run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Leer los decretos
+        run: python3 scripts/decretos_gazeta.py
+      - name: Guardar en la rama
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fuentes/decretos/gazeta-*
+          git commit -m "Decretos del BOE anterior a 1960" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"
