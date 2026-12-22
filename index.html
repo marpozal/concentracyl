@@ -812,7 +812,7 @@ function openZone(i, push) {
     el.innerHTML = bolHtml((BOL[z.id] || []).slice().reverse(), 'En el BOE y el BOCyL', false); });
   cargarLugares().then(() => { const el = $('zLug'); if (!el || !$('drawer').classList.contains('open')) return; const ls = ZL[z.i] || [];
     el.innerHTML = `<h3 style="font-size:18px;margin:0">Municipios y pueblos afectados</h3>` + (ls.length
-      ? `<ul class="afl">${ls.map((x) => `<li><a href="#lugar-${esc(x.k)}" data-lug="${esc(x.k)}"><span class="kind ${x.tipo === 'm' ? 'mun' : 'ent'}">${x.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><span>${esc(x.nombre)}${x.tipo === 'e' ? ' <small>(' + esc(x.municipio) + ')</small>' : ''}</span><span class="niv ${x.nivel}">${NIVC[x.nivel]}</span></a></li>`).join('')}</ul>${ls.some((x) => x.nivel === 'nombre') ? '<p class="cap" style="margin:6px 0 0">«Deducido»: sale del nombre de la zona y aún no está confirmado con el BOE, el BOCyL o los planos.</p>' : ''}`
+      ? `<ul class="afl">${ls.map((x) => `<li><a href="#lugar-${esc(x.k)}" data-lug="${esc(x.k)}"><span class="kind ${x.tipo === 'm' ? 'mun' : 'ent'}">${x.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><span>${esc(x.nombre)}${x.tipo === 'e' ? ' <small>(' + esc(x.municipio) + ')</small>' : ''}</span><span class="niv ${x.nivel}">${NIVC[x.nivel]}</span></a></li>`).join('')}</ul>${(() => { const o = ls.find((x) => x.nivel === 'oficial'); return o ? `<p class="cap" style="margin:6px 0 0">«Oficial»: ${esc(o.nota || 'perímetro de la zona en el decreto')}. <a href="${esc(o.f)}" target="_blank" rel="noopener">Ver el decreto ↗</a>${o.rev ? ` <br>Pendiente de comprobar: ${esc(o.rev)}.` : ''}</p>` : ''; })()}${ls.some((x) => x.nivel === 'nombre') ? '<p class="cap" style="margin:6px 0 0">«Deducido»: sale del nombre de la zona y aún no está confirmado con el BOE, el BOCyL o los planos.</p>' : ''}`
       : '<p class="cap" style="margin:4px 0 0">Todavía no sabemos a qué municipios afecta: el nombre de la zona no coincide con ningún municipio ni pueblo y no hay documento oficial revisado.</p>'); });
   $('dClose').addEventListener('click', closeZone); $('dPrint').addEventListener('click', () => { try { window.print(); } catch (e) {} }); $('dClose').focus();
 }
@@ -866,7 +866,7 @@ function cargarLugares() {
         const mun = { nombre: x.municipio, tipo: 'm', codmun: x.codmun, municipio: x.municipio, prov: x.codmun.slice(0, 2) };
         const ent = x.entidad && x.entidad_nombre && norm(x.entidad_nombre) !== norm(x.municipio);
         add('m' + x.codmun, mun, zi, x.nivel, ent ? x.entidad_nombre : '');
-        (ZL[zi] = ZL[zi] || []).push(ent ? { k: 'e' + x.entidad, nombre: x.entidad_nombre, tipo: 'e', municipio: x.municipio, nivel: x.nivel } : { k: 'm' + x.codmun, nombre: x.municipio, tipo: 'm', municipio: x.municipio, nivel: x.nivel });
+        (ZL[zi] = ZL[zi] || []).push(ent ? { k: 'e' + x.entidad, nombre: x.entidad_nombre, tipo: 'e', municipio: x.municipio, nivel: x.nivel, f: x.fuente, nota: x.nota, rev: x.revisar } : { k: 'm' + x.codmun, nombre: x.municipio, tipo: 'm', municipio: x.municipio, nivel: x.nivel, f: x.fuente, nota: x.nota, rev: x.revisar });
         if (ent) add('e' + x.entidad, { nombre: x.entidad_nombre, tipo: 'e', codmun: x.codmun, municipio: x.municipio, prov: x.codmun.slice(0, 2) }, zi, x.nivel, '');
       });
     });

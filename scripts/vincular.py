@@ -31,6 +31,7 @@ SALIDA = os.path.join(RAIZ, "data", "vinculos.json")
 INFORME = os.path.join(RAIZ, "fuentes", "ngmep", "informe.md")
 # Vínculos revisados a mano: prevalecen sobre el cruce por nombre.
 REVISIONES = os.path.join(RAIZ, "fuentes", "revisiones.csv")
+DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
 
 CYL = {"05", "09", "24", "34", "37", "40", "42", "47", "49"}
 TIPOS = {"Municipio", "Entidad singular", "Otras entidades", "Entidad colectiva"}
@@ -310,13 +311,66 @@ def main():
                     "nivel": r["nivel"], "alcance": r["alcance"], "fuente": r["fuente"],
                     "revisado": r["revisado"], "nota": r["nota"],
                 })
+    # Decretos (BOE/BOCyL, scripts/decretos.py): nivel «oficial». Manda el más
+    # reciente de cada zona. Sustituye al nombre y al plano; si los contradice,
+    # se publica el decreto y la zona queda en «revisar». Solo una revisión a
+    # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
+    oficiales, revisar = {}, []
+    if os.path.exists(DECRETOS):
+        ultimos = {}
+        with open(DECRETOS, encoding="utf-8") as f:
+            for linea in f:
+                d = json.loads(linea)
+                if d["estado"] != "ok" or not any(x["codmun"] for x in d["lugares"]):
+                    continue
+                if d["zona"] not in ultimos or d["fecha"] > ultimos[d["zona"]]["fecha"]:
+                    ultimos[d["zona"]] = d
+        for zid, d in ultimos.items():
+            if any(r["nivel"] == "oficial" for r in revisadas.get(zid, [])):
+                continue
+            url = d["url"] or (f"https://www.boe.es/diario_boe/txt.php?id={d['id']}" if d["boletin"] == "BOE" else
+                               f"https://bocyl.jcyl.es/html/{d['fecha'][:4]}/{d['fecha'][5:7]}/{d['fecha'][8:]}/html/{d['id']}.do")
+            fecha = "-".join(reversed(d["fecha"].split("-")))
+            lista, vistos = [], set()
+            for x in d["lugares"]:
+                if not x["codmun"] or (x["codmun"], x["entidad"]) in vistos:
+                    continue
+                vistos.add((x["codmun"], x["entidad"]))
+                lista.append({
+                    "codmun": x["codmun"], "municipio": municipios.get(x["codmun"], x["municipio"]),
+                    "entidad": x["entidad"], "entidad_nombre": x["nombre"] if x["entidad"] else "",
+                    "tipo": x["tipo"], "texto": x["texto"], "nivel": "oficial", "alcance": "",
+                    "fuente": url, "revisado": "", "nota": f"perímetro de la zona en el decreto ({d['boletin']} {fecha})",
+                })
+            previo = revisadas.get(zid) or vinculos.get(zid) or []
+            a, b = {x["codmun"] for x in lista}, {x["codmun"] for x in previo}
+            motivo = ""
+            if b and not a & b:
+                motivo = "el decreto contradice " + ("al plano" if zid in revisadas else "al nombre")
+            elif b and not b <= a:
+                # Puede ser un fallo del OCR («Bofiar» por Boñar): lo del nombre se
+                # mantiene, con su nivel, hasta que se revise.
+                motivo = "el decreto no incluye " + ", ".join(sorted(municipios.get(c, c) for c in b - a))
+                lista += [dict(x) for x in previo if x["codmun"] in b - a]
+            elif zid in revisadas and a != b:
+                motivo = "el decreto difiere del plano"
+            if any(x["metodo"] == "aproximado" for x in d["lugares"] if x["codmun"]):
+                motivo = "; ".join(filter(None, [motivo, "nombre leído con OCR: " + ", ".join(
+                    x["texto"] for x in d["lugares"] if x["codmun"] and x["metodo"] == "aproximado")]))
+            if motivo:
+                for x in lista:
+                    x["revisar"] = motivo
+                revisar.append((zid, d["titulo_zona"], lista[0]["codmun"][:2],
+                                motivo, url))
+            oficiales[zid] = lista
     vinculos.update(revisadas)
-    sin = [x for x in sin if x[0] not in revisadas]
-    ambiguas = [x for x in ambiguas if x[0] not in revisadas]
-    parciales = [x for x in parciales if x[0] not in revisadas]
+    vinculos.update(oficiales)
+    sin = [x for x in sin if x[0] not in revisadas and x[0] not in oficiales]
+    ambiguas = [x for x in ambiguas if x[0] not in revisadas and x[0] not in oficiales]
+    parciales = [x for x in parciales if x[0] not in revisadas and x[0] not in oficiales]
 
     salida = {
-        "nota": "Vínculos deducidos por nombre: sin confirmar. BOE y BOCyL prevalecen sobre los planos y los planos sobre el nombre.",
+        "nota": "Nivel «oficial»: perímetro del decreto en el BOE o el BOCyL (manda el más reciente). «plano»: planos de la Junta revisados a mano. «nombre»: deducido del nombre, sin confirmar. Lo marcado «revisar» está pendiente de comprobar.",
         "fuente": FUENTE,
         "niveles": ["oficial", "plano", "nombre"],
         "zonas": vinculos,
@@ -333,12 +387,16 @@ def main():
         f.write("# Informe del cruce por nombre\n\n")
         f.write(f"Fuente: {FUENTE}. Zonas: {total}.\n\n")
         f.write("| Resultado | Zonas | % |\n| --- | --- | --- |\n")
-        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, revisadas a mano", len(revisadas)), ("  de ellas, con más de un municipio", varios),
+        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, por decreto (oficial)", len(oficiales)),
+                          ("    de ellas, a revisar", len(revisar)), ("  de ellas, revisadas a mano", len(set(revisadas) - set(oficiales))), ("  de ellas, con más de un municipio", varios),
                           ("  de ellas, con alguna parte ambigua", len(parciales)),
                           ("Ambiguas (nombre repetido en la provincia)", len(ambiguas)),
                           ("Sin vincular", len(sin))]:
             f.write(f"| {nombre} | {n} | {100 * n / total:.1f} |\n")
-        f.write("\nSalvo las revisadas a mano (fuentes/revisiones.csv), todo es nivel «nombre»: deducido, sin confirmar.\n")
+        f.write("\nNivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.\n")
+        f.write("\n## Decretos a revisar\n\nSe publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se leyó con OCR.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
+        for zid, t, p, m, u in sorted(revisar, key=lambda x: (x[2], x[1])):
+            f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")
         f.write("\n## Ambiguas\n\n| Zona | Provincia | Candidatos |\n| --- | --- | --- |\n")
         for zid, t, p, d in sorted(ambiguas, key=lambda x: (x[2], x[1])):
             cands = "; ".join(f"«{tt}»: {', '.join(rs)}" for tt, rs in d)
