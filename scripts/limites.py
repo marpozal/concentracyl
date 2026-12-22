@@ -24,9 +24,9 @@ ANCHO, LAT0 = 640, 41.7
 TOLERANCIA = 0.3  # en píxeles del dibujo
 
 
-def pagina(inicio, n=200):
+def pagina(inicio, bbox=BBOX, n=200):
     q = {"service": "WFS", "version": "2.0.0", "request": "GetFeature", "typenames": "au:AdministrativeUnit",
-         "outputFormat": "application/geo+json", "bbox": BBOX, "count": n, "startIndex": inicio}
+         "outputFormat": "application/geo+json", "bbox": bbox, "count": n, "startIndex": inicio}
     req = urllib.request.Request(WFS + "?" + urllib.parse.urlencode(q), headers={"User-Agent": "concentracyl (datos abiertos)"})
     for i in range(5):
         try:
@@ -63,25 +63,30 @@ def lonlat(g):
 
 
 def main():
-    municipios, inicio = {}, 0
-    while True:
-        fc = pagina(inicio)
-        fs = fc.get("features", [])
-        if inicio == 0 and fs:
-            print("Ejemplo:", json.dumps({**fs[0], "geometry": None}, ensure_ascii=False)[:1500], flush=True)
-        for f in fs:
-            p = f.get("properties") or {}
-            cod = str(p.get("nationalCode") or str(f.get("id", "")).rsplit("_", 1)[-1])
-            # 34 07 PP MMMMM: España, Castilla y León, provincia, código INE del municipio
-            if len(cod) != 11 or cod[2:4] != "07" or cod[4:6] not in CYL:
-                continue
-            nombre = texto(p.get("name")) or cod[6:]
-            municipios[cod[6:]] = (nombre, lonlat(shape(f["geometry"])))
-        print(f"{inicio + len(fs)} unidades leídas, {len(municipios)} municipios de CyL", flush=True)
-        if len(fs) < 200:
-            break
-        inicio += 200
-        time.sleep(1)
+    # El paginado del servicio no es estable con muchas unidades: se pide por
+    # cuadros de medio grado y se junta por código.
+    municipios = {}
+    lat = 39.8
+    while lat < 43.3:
+        lon = -7.2
+        while lon < -1.5:
+            bbox = f"{lat:.2f},{lon:.2f},{lat + 0.5:.2f},{lon + 0.6:.2f},urn:ogc:def:crs:EPSG::4258"
+            inicio = 0
+            while True:
+                fs = pagina(inicio, bbox).get("features", [])
+                for f in fs:
+                    p = f.get("properties") or {}
+                    cod = str(p.get("nationalCode") or str(f.get("id", "")).rsplit("_", 1)[-1])
+                    # 34 07 PP MMMMM: España, Castilla y León, provincia, código INE del municipio
+                    if len(cod) != 11 or cod[2:4] != "07" or cod[4:6] not in CYL or cod[6:] in municipios:
+                        continue
+                    municipios[cod[6:]] = (texto(p.get("name")) or cod[6:], lonlat(shape(f["geometry"])))
+                if len(fs) < 200:
+                    break
+                inicio += 200
+            lon += 0.6
+        print(f"latitud {lat:.1f}: {len(municipios)} municipios de CyL", flush=True)
+        lat += 0.5
     if len(municipios) < 2200:
         sys.exit(f"ERROR: solo {len(municipios)} municipios; Castilla y León tiene 2.248")
 
