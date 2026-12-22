@@ -249,7 +249,7 @@ def perimetro(seg):
 
 
 # «del mismo nombre» con el OCR estropeado: «miS1n J nombre», «m~monómbte», «_o nombre», «mlSII10 nombre».
-MISMO_OCR = re.compile(r"(?i)\bde\S?\s+(?:m\S{1,7}|_\S{0,2})\s?(?:\S{1,2}\s)?n[o0](?:m|rn|w)\S{0,4}\b")
+MISMO_OCR = re.compile(r"(?i)\bde\S?\s+(?:[ml]\S{1,7}|rn\S{1,6}|_\S{0,2})\s?(?:\S{1,2}\s)?n[o0](?:m|rn|w)\S{0,4}\b")
 
 
 def nombre_en(texto, nombre):

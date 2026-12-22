@@ -35,11 +35,13 @@ REVISIONES = os.path.join(RAIZ, "fuentes", "revisiones.csv")
 DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
 # BOE anterior a 1960 (scripts/decretos_gazeta.py): mismo formato.
 GAZETA = os.path.join(RAIZ, "fuentes", "decretos", "gazeta-decretos.jsonl")
+# Otras disposiciones (scripts/otras.py): solo cuando no hay decreto que sirva.
+OTRAS = os.path.join(RAIZ, "fuentes", "decretos", "otras.jsonl")
 
 
 def leer_decretos():
     out = []
-    for ruta in (GAZETA, DECRETOS):
+    for ruta in (GAZETA, DECRETOS, OTRAS):
         if os.path.exists(ruta):
             with open(ruta, encoding="utf-8") as f:
                 out += [json.loads(l) for l in f]
@@ -431,7 +433,10 @@ def main():
             # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
             if FASE.get(d["zona"], 9) < 3:
                 continue
-            if d["zona"] not in ultimos or d["fecha"] > ultimos[d["zona"]]["fecha"]:
+            # Un decreto con el perímetro manda sobre otros anuncios (clase «otra»);
+            # entre los de la misma clase, el más reciente.
+            prio = (d.get("clase") != "otra", d["fecha"])
+            if d["zona"] not in ultimos or prio > (ultimos[d["zona"]].get("clase") != "otra", ultimos[d["zona"]]["fecha"]):
                 ultimos[d["zona"]] = d
         for zid, d in ultimos.items():
             if any(r["nivel"] == "oficial" for r in revisadas.get(zid, [])):
@@ -471,7 +476,7 @@ def main():
                     "codmun": x["codmun"], "municipio": municipios.get(x["codmun"], x["municipio"]),
                     "entidad": x["entidad"], "entidad_nombre": x["nombre"] if x["entidad"] else "",
                     "tipo": x["tipo"], "texto": x["texto"], "nivel": "oficial", "alcance": "",
-                    "fuente": url, "revisado": "", "nota": f"perímetro de la zona en el decreto ({d['boletin']} {fecha})",
+                    "fuente": url, "revisado": "", "nota": (f"perímetro de la zona en el decreto ({d['boletin']} {fecha})" if d.get("clase") != "otra" else f"municipio que la disposición cita junto a la zona ({d['boletin']} {fecha})"),
                 })
             if not lista:  # solo nombraba vecinos: no sirve
                 continue

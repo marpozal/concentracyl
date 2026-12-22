@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2967 | 93.0 |
-|   de ellas, por decreto (oficial) | 1660 | 52.0 |
-|     de ellas, a revisar | 100 | 3.1 |
+| Vinculadas | 2971 | 93.1 |
+|   de ellas, por decreto (oficial) | 1698 | 53.2 |
+|     de ellas, a revisar | 101 | 3.2 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 123 | 3.9 |
+|   de ellas, con más de un municipio | 125 | 3.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
-| Ambiguas (nombre repetido en la provincia) | 6 | 0.2 |
-| Sin vincular | 219 | 6.9 |
+| Ambiguas (nombre repetido en la provincia) | 5 | 0.2 |
+| Sin vincular | 216 | 6.8 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -67,9 +67,11 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | --- | --- | --- | --- |
 | TIÑOSILLOS | Ávila | el decreto no nombra el municipio que da nombre a la zona: El Bohodón, Pedro-Rodríguez, San Vicente de Arévalo, Nava de Arévalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-38268 |
 | CUBILLEJO | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
+| CEREZALES DEL CONDADO | León | solo nombres leídos con OCR aproximado | https://bocyl.jcyl.es/html/2006/11/16/html/BOCYL-D-16112006-62.do |
 | SAN MILLAN VILLADEMOR. (Regadio) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
 | SAN MILLAN VILLADEMOR. (Secano) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
 | CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
+| Peralejos de Abajo II | Salamanca | el decreto no nombra el municipio que da nombre a la zona: Vitigudino | https://bocyl.jcyl.es/html/2002/09/19/html/BOCYL-D-19092002-12.do |
 | BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
 | AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
 | LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
@@ -141,6 +143,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | VILLERIAS DE CAMPOS | Palencia | nombre leído con OCR: dé Torremormojón | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23399 |
 | ALAMEDA DE GARDON | Salamanca | nombre leído con OCR: alameda de gardon | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8568 |
 | ALDEA DEL OBISPO | Salamanca | nombre leído con OCR: Aldea del Oblspo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9348 |
+| Cabeza de Béjar | Salamanca | nombre leído con OCR: Cabeza de Béjar | https://bocyl.jcyl.es/html/2008/06/18/html/BOCYL-D-18062008-28.do |
 | Campo de Peñaranda | Salamanca | nombre leído con OCR: Campo de Peñaranda | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8188 |
 | Fuente de San Esteban, La | Salamanca | nombre leído con OCR: Fuéhte de San Esteban | https://www.boe.es/gazeta/dias/1958/04/22/pdfs/BOE-1958-96.pdf#page=12 |
 | SAN PELAYO DE GUAREÑA | Salamanca | nombre leído con OCR: San Pelayo de Guareiia | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13735 |
@@ -193,7 +196,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | CERECEDA | Burgos | «cereceda»: Cereceda (Oña), Cereceda (Valle de Mena) |
 | MATANZA | León | «matanza»: Matanza (Matanza), Matanza (Valderrey) |
 | Barrio de San Pedro | Palencia | «barrio de san pedro»: Barrio de San Pedro (Aguilar de Campoo), Barrio de San Pedro (Alar del Rey) |
-| El Tejado | Salamanca | «el tejado»: El Tejado (Calzada de Don Diego), El Tejado (El Tejado) |
 | SAN LLORENTE | Valladolid | «san llorente»: San Llorente (Mayorga), San Llorente (San Llorente) |
 
 ## Vinculadas con alguna parte ambigua
@@ -303,7 +305,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | CARBAJOSA DE LA ARMUÑA | Salamanca |
 | CASTRAZ DE YELTES | Salamanca |
 | CUARTO DE ARRIBA DE VILLALBA DE LOS LLANOS | Salamanca |
-| Cabeza de Béjar | Salamanca |
 | Canal de Villagonzalo | Salamanca |
 | Cubo de Don Sancho | Salamanca |
 | DIOSLEGUARDE | Salamanca |
@@ -331,7 +332,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | El Temeroso de Otero | Segovia |
 | FUENTE SANTA CRUZ | Segovia |
 | GALLEGOS DE LA SIERRA | Segovia |
-| La Cubeta de Santiuste de San Juan Bautista | Segovia |
 | La Irbienza | Segovia |
 | MELQUE | Segovia |
 | Montejo de la Vega ( Regadio) | Segovia |
@@ -415,7 +415,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Nuez de Aliste (iniciativa privada) | Zamora |
 | PIZUELO,EL-CASTRO-LA ZAMORANA | Zamora |
 | ROALES DEL PAN | Zamora |
-| ROBLEDO DE SANABRIA | Zamora |
 | ROSINOS D.L.REQUEJADA Y ANEJOS | Zamora |
 | SANTA CRISTINA DE LA POLVOR II | Zamora |
 | SANTA CRISTINA DE LA POLVOR III | Zamora |
