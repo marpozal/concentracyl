@@ -10,23 +10,23 @@ import urllib.robotparser
 UA = "concentracyl (https://github.com/marpozal/concentracyl)"
 rp = urllib.robotparser.RobotFileParser("https://www.boe.es/robots.txt")
 rp.read()
-for u in ["https://www.boe.es/boe/dias/1960/05/30/", "https://www.boe.es/boe/dias/1960/05/30/index.php?s=c",
-          "https://www.boe.es/boe/dias/1960/10/12/"]:
+import subprocess, tempfile
+for u in ["https://www.boe.es/boe/dias/1960/05/30/pdfs/BOE-S-1960-129.pdf",
+          "https://www.boe.es/gazeta/dias/1960/05/30/pdfs/BOE-1960-129.pdf",
+          "https://www.boe.es/boe/dias/1960/05/30/pdfs/A07289-07290.pdf",
+          "https://www.boe.es/gazeta/dias/1960/01/30/pdfs/BOE-1960-26.pdf"]:
     print("=" * 20, u, "permitido:", rp.can_fetch(UA, u))
-    if not rp.can_fetch(UA, u):
-        continue
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as r:
-            print("estado", r.status, r.geturl())
-            h = r.read().decode("utf-8", "replace")
+            raw = r.read()
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+            f.write(raw); f.flush()
+            t = subprocess.run(["pdftotext", "-q", f.name, "-"], capture_output=True, text=True).stdout
+        print("bytes", len(raw), "páginas", t.count("\f"), "| concentraci:", len(re.findall(r"(?i)concentraci", t)))
+        print(re.sub(r"\s+", " ", t[:700]))
+        for m in list(re.finditer(r"(?i)parcelaria", t))[:2]:
+            print("--- contexto:", re.sub(r"\s+", " ", t[max(0, m.start() - 300):m.end() + 200]))
     except Exception as e:
         print("error", e)
-        continue
-    print("tamaño", len(h), "| pdf:", len(re.findall(r"\.pdf", h)), "| <li:", h.count("<li"),
-          "| concentraci:", len(re.findall(r"(?i)concentraci", h)))
-    for m in list(re.finditer(r"(?i)concentraci", h))[:2]:
-        print("--- contexto:", re.sub(r"\s+", " ", h[max(0, m.start() - 600):m.end() + 600]))
-    i = h.find(".pdf")
-    print("--- primer pdf:", re.sub(r"\s+", " ", h[max(0, i - 800):i + 100]))
     time.sleep(3)
 sys.exit(0)
