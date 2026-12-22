@@ -239,6 +239,40 @@ def linderos_y_exclusiones(per, textos):
     return fuera
 
 
+def antiguos_municipios(decretos, prov_zona, entidades, municipios):
+    """Pueblos que un decreto nombra como «término municipal de X» y que hoy no
+    son municipio (Riego del Camino, hoy en Manganeses de la Lampreana): se
+    guarda el decreto más antiguo que lo prueba. Solo dentro del perímetro de
+    una zona de CyL, antes de «Dicho perímetro…», y en la provincia de la zona."""
+    nm = {c: norm(n) for c, n in municipios.items()}
+    todos = set(nm.values())
+    por_nombre = {}
+    for r in entidades:
+        if r["tipo"] in ("Entidad singular", "Entidad local menor"):
+            por_nombre.setdefault(norm(r["nombre"]), []).append(r)
+    pat = re.compile(r"t[ée]rmino\s+municipal\s+(?:de\s+|del\s+)?([A-ZÁÉÍÓÚÑ][\w ]{2,40}?)\s*"
+                     r"(?:\(|[,.;:]|\s+y\s|\s+en\s|\s+de\s+la\s+provincia|\s+pertenec|\s+cuy|$)")
+    out = {}
+    for d in sorted(decretos, key=lambda d: d["fecha"]):
+        if d["estado"] != "ok":
+            continue
+        per = re.sub(r"\s+", " ", d["perimetro"])
+        f = FIN.search(per, 20)
+        per = per[:f.start()] if f else per
+        for m in pat.finditer(per):
+            n = norm(m.group(1))
+            if n in todos:
+                continue
+            c = [e for e in por_nombre.get(n, []) if e["prov"] == prov_zona.get(d["zona"])
+                 and n not in nm[e["codmun"]] and nm[e["codmun"]] not in n]
+            if len({e["codmun"] for e in c}) == 1 and c[0]["codine"] not in out:
+                url = d["url"] or (f"https://www.boe.es/diario_boe/txt.php?id={d['id']}" if d["boletin"] == "BOE" else
+                                   f"https://bocyl.jcyl.es/html/{d['fecha'][:4]}/{d['fecha'][5:7]}/{d['fecha'][8:]}/html/{d['id']}.do")
+                out[c[0]["codine"]] = {"nombre": c[0]["nombre"], "codmun": c[0]["codmun"], "boletin": d["boletin"],
+                                       "fecha": d["fecha"], "url": url, "texto": m.group(0).rstrip(" ,.;:(")}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ngmep", help="carpeta con el NGMEP descomprimido")
@@ -358,6 +392,10 @@ def main():
     # se publica el decreto y la zona queda en «revisar». Solo una revisión a
     # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
     oficiales, revisar, linderos = {}, [], []
+    todos_decretos = [json.loads(l) for l in open(DECRETOS, encoding="utf-8")] if os.path.exists(DECRETOS) else []
+    with open(ENTIDADES, encoding="utf-8", newline="") as f:
+        antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
+                                       list(csv.DictReader(f)), municipios)
     COORD = {}
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
@@ -447,6 +485,7 @@ def main():
         "fuente": FUENTE,
         "niveles": ["oficial", "plano", "nombre"],
         "zonas": vinculos,
+        "antiguos": antiguos,
     }
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
