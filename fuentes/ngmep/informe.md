@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2962 | 92.8 |
-|   de ellas, por decreto (oficial) | 1329 | 41.6 |
-|     de ellas, a revisar | 82 | 2.6 |
-|   de ellas, revisadas a mano | 2 | 0.1 |
-|   de ellas, con más de un municipio | 120 | 3.8 |
+| Vinculadas | 2965 | 92.9 |
+|   de ellas, por decreto (oficial) | 1523 | 47.7 |
+|     de ellas, a revisar | 93 | 2.9 |
+|   de ellas, revisadas a mano | 3 | 0.1 |
+|   de ellas, con más de un municipio | 123 | 3.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 6 | 0.2 |
-| Sin vincular | 224 | 7.0 |
+| Sin vincular | 221 | 6.9 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -26,6 +26,7 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | NAVA DE AREVALO | Ávila | Vinaderos | «nicipal del mismo nombre, con excepción de sus anejos 'de Magazos, Noharre, Palacios Rubios y Vinaderos. Dicho pe» |
 | CARCEDO DE BURGOS | Burgos | Modúbar de la Cuesta | «o municipal del mismo nombre, excepto la superficie correspondiente a la Entidad local menor de Modúbar de la Cuesta. Dicho pe» |
 | Encío | Burgos | Moriana | «l término municipal de Encio, excepto su anejo de Moriana y unas ve» |
+| FUENTEBUREBA | Burgos | Calzada de Bureba | «municipal del mismo nombre, a excepción de la Entidad Menor de Calzada de Bureba. Dicho pe» |
 | JUNTA DE TRASLALOMA | Burgos | Castrobarto | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villave» |
 | JUNTA DE TRASLALOMA | Burgos | Villaventín | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villaventín. Dicho pe» |
 | MELGAR DE FERNAMENTAL | Burgos | Valtierra de Río Pisuerga | «o municipal del mismo nombre, exceptuando la jurisdicéión de la Entidad Local Menor de Valtierra de Riopisuerga. Dicho pe» |
@@ -37,7 +38,10 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | Guadapero (Serradilla del Arroyo) | Salamanca | Morasverdes | «unicipal de Tenebrón, enclave entre los términos municipales de Morasverdes y Serradi» |
 | Viñas de Santiago de la Puebla | Salamanca | Malpartida | «anterior Decreto de 4-6-1964, al Sur por el término municipal de Malpartida (Salamanc» |
 | Cabañas de Polendos | Segovia | Mata de Quintanar | «icipal del mismo nombre , con excepción de su anejo de Mata de Quintanar. Dicho pe» |
+| ESPIRDO | Segovia | Tizneros | «nicipal del mismo nombre, con exclusión de su anejo de Tizneros. Dicho pe» |
 | Hinojosas del Cerro | Segovia | Aldehuela | «a 42 km de Hinojosas del Cerro» |
+| CALTOJAR | Soria | Casillas de Berlanga | «no municipal de Caltojar, con excepción de las entidades menores de Casillas de Berlanga y Bodecor» |
+| CALTOJAR | Soria | Bordecorex | «no municipal de Caltojar, con excepción de las entidades menores de Casillas de Berlanga y Bodecorex. Dicho pe» |
 | FUENTEPINILLA | Soria | Osona | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
 | FUENTEPINILLA | Soria | Valderrueda | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
 | GORMAZ | Soria | Recuerda | «término municipal de Gormaz, exceptuando del mismo la parte comprendida entre la margen izquiellda del río Duero y la línea divisoria de los términos municipales de Recuerda y Gormaz» |
@@ -52,15 +56,32 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | Fuente Encalada | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
 | Fuente Encalada | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
 | Fuente Encalada | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
-| Fuente Encalada | Zamora | Rosinos de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos de Vidriales de la provincia» |
 | Fuente Encalada II | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
 | Fuente Encalada II | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
 | Fuente Encalada II | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
-| Fuente Encalada II | Zamora | Rosinos de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos de Vidriales de la provincia» |
 | PRADO-QUINTANILLA DEL OLMO | Zamora | Quintanilla | «a 75 km de Prado» |
 | TAPIOLES | Zamora | Revellinos | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafá» |
 | TAPIOLES | Zamora | Villafáfila | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafáfila, en 700 m» |
 | TAPIOLES | Zamora | Villárdiga | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafáfila, en 700 metros de su longitud; línea paralela a la de división de Revellinos y Villafáfila, hasta su encuentro con el término de Villárdiga, y de aqu» |
+| VALLESA DE LA GUAREÑA | Zamora | Olmo de la Guareña | «.l de Vallesa de la Guareña., excepto su anejo de Olmo de la Guarefia. Dicho pe» |
+
+## Decretos no usados
+
+Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
+
+| Zona | Provincia | Motivo | Decreto |
+| --- | --- | --- | --- |
+| TIÑOSILLOS | Ávila | el decreto no nombra el municipio que da nombre a la zona: El Bohodón, Pedro-Rodríguez, San Vicente de Arévalo, Nava de Arévalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-38268 |
+| CUBILLEJO | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
+| SAN MILLAN VILLADEMOR. (Regadio) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
+| SAN MILLAN VILLADEMOR. (Secano) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
+| CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
+| FRECHILLA | Palencia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5182 |
+| BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
+| CORESES | Zamora | el decreto no nombra el municipio que da nombre a la zona: Zamora | https://www.boe.es/boe/dias/1975/05/31/pdfs/A11596-11596.pdf |
+| Peleagonzalo | Zamora | el decreto no nombra el municipio que da nombre a la zona: Toro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-53868 |
+| SAN ESTEBAN DEL MOLAR | Zamora | el decreto no nombra el municipio que da nombre a la zona: Castrogonzalo, Fuentes de Ropel, Villalobos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47086 |
+| SANTIBAÑEZ DE TERA-MONTE | Zamora | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
 
 ## Decretos a revisar
 
@@ -68,41 +89,41 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 
 | Zona | Provincia | Motivo | Decreto |
 | --- | --- | --- | --- |
-| CUBILLEJO | Burgos | nombre leído con OCR: Mambri llas de Lora | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
-| HURONES | Burgos | nombre leído con OCR: Valle de Navas, Celada de la Torre y | https://bocyl.jcyl.es/html/1986/09/29/html/BOCYL-D-29091986-34.do |
-| Juarros | Burgos | nombre leído con OCR: Espinosa de Juarros y | https://bocyl.jcyl.es/html/1989/12/19/html/BOCYL-D-19121989-11.do |
+| CILLERUELO DE ARRIBA | Burgos | nombre leído con OCR: CillerueIo de Arriba | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-6701 |
+| CUBILLOS DEL ROJO | Burgos | nombre leído con OCR: ' Sancillo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8247 |
+| HURONES | Burgos | nombre leído con OCR: Valle de Navas | https://bocyl.jcyl.es/html/1986/09/29/html/BOCYL-D-29091986-34.do |
 | La Piedra | Burgos | nombre leído con OCR: Fuenteurbel | https://bocyl.jcyl.es/html/1987/06/26/html/BOCYL-D-26061987-16.do |
 | MELGAR DE FERNAMENTAL | Burgos | nombre leído con OCR: Valtierra de Riopisuerga | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1972-39887 |
 | MIRAVECHE | Burgos | nombre leído con OCR: Mlraveche | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-48135 |
 | MORADILLO DE ROA | Burgos | nombre leído con OCR: Fu entenebro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-12450 |
+| MOVILLA | Burgos | nombre leído con OCR: movilla | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-10444 |
 | Ocilla-Ladrera | Burgos | nombre leído con OCR: ocilla ladrera | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17469 |
 | REVILLA VALLEGERA | Burgos | nombre leído con OCR: revilla vallegera | https://www.boe.es/boe/dias/1980/08/27/pdfs/A19327-19327.pdf |
 | SANTA MARÍA DE MERCADILLO | Burgos | nombre leído con OCR: santa maria de mercadillo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-33435 |
 | SANTIBÁÑEZ DEL VAL | Burgos | nombre leído con OCR: Santtbáñez del Val | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-12869 |
 | Sordillos | Burgos | nombre leído con OCR: Máhailos | https://www.boe.es/boe/dias/1983/08/05/pdfs/A21717-21718.pdf |
-| VALLE DE TOBALINA I | Burgos | nombre leído con OCR: Imaña Montejo de San Miguel, Mijaraluenga | https://www.boe.es/boe/dias/1978/10/31/pdfs/A25071-25071.pdf |
 | VALLEGERA | Burgos | nombre leído con OCR: vallegera | https://www.boe.es/boe/dias/1982/09/07/pdfs/A24146-24146.pdf |
-| Valle de Tobalina II | Burgos | nombre leído con OCR: Imaña Montejo de San Miguel, Mijaraluenga | https://www.boe.es/boe/dias/1978/10/31/pdfs/A25071-25071.pdf |
+| ALCOBA DE LA RIBERA | León | nombre leído con OCR: Milla del Río | https://bocyl.jcyl.es/html/1999/04/13/html/BOCYL-D-13041999-13.do |
+| Alcoba de la Ribera II | León | nombre leído con OCR: Milla del Río | https://bocyl.jcyl.es/html/1999/04/13/html/BOCYL-D-13041999-13.do |
 | Boñar-Vegaquemada S-1 | León | el decreto no incluye Boñar | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-48195 |
 | Boñar-Vegaquemada S-2 | León | el decreto no incluye Boñar | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-48195 |
 | Boñar-Vegaquemada S-3 | León | el decreto no incluye Boñar | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-48195 |
 | Castrillo - San Vicente - San Cipriano | León | el decreto contradice al nombre | https://www.boe.es/boe/dias/1981/06/17/pdfs/A13913-13913.pdf |
 | GRAJAL DE CAMPOS | León | nombre leído con OCR: Grajal de Campos II | https://bocyl.jcyl.es/html/1990/11/27/html/BOCYL-D-27111990-13.do |
 | Grajal de Campos II | León | nombre leído con OCR: Grajal de Campos II | https://bocyl.jcyl.es/html/1990/11/27/html/BOCYL-D-27111990-13.do |
-| La Ercina-San Bartolomé | León | nombre leído con OCR: La Ercina y | https://www.boe.es/boe/dias/1983/09/10/pdfs/A24981-24981.pdf |
 | MATALOBOS DEL PARAMO | León | nombre leído con OCR: Bustillo de Páramo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-12731 |
-| PARADILLA-VILLACETE | León | nombre leído con OCR: Paradilla de la Sobarriba y | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-10519 |
-| QUINTANA DE RUEDA | León | nombre leído con OCR: Quintana de Rueda y | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-14751 |
+| PAJARES DE LOS OTEROS | León | nombre leído con OCR: Pajares de ios Oteros | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-8347 |
+| Pajares de los Oteros II | León | nombre leído con OCR: Pajares de ios Oteros | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-8347 |
 | QUINTANA DEL CASTILLO | León | nombre leído con OCR: Villameriel, La Veguellina de Cepeda | https://bocyl.jcyl.es/html/1991/05/16/html/BOCYL-D-16051991-8.do |
 | SANTA COLOMBA DE CURUEÑO | León | nombre leído con OCR: Santa Calomba de Curueño | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8248 |
+| SANTA MARIA DEL MONTE DE CEA | León | nombre leído con OCR: Benecidas | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-18461 |
 | SOTO DE LA VEGA (Regadio Antiguo) | León | nombre leído con OCR: Oeruelo de la Vega | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-14343 |
 | SOTO DE LA VEGA (Regadio Nuevo) | León | nombre leído con OCR: Oeruelo de la Vega | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-14343 |
 | San Feliz-Gualtares de Órbigo | León | el decreto contradice al nombre | https://bocyl.jcyl.es/html/1990/08/10/html/BOCYL-D-10081990-7.do |
 | Santa Olaja de Eslonza | León | nombre leído con OCR: Grádeles | https://www.boe.es/boe/dias/1981/10/26/pdfs/A25106-25106.pdf |
-| TARANILLA | León | nombre leído con OCR: Taranilla y | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1979-12747 |
+| VALDUVIECO | León | nombre leído con OCR: Graderes | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-37154 |
 | VEGAS DEL CONDADO | León | nombre leído con OCR: Vegas ciel Condado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-18211 |
 | VILLAZALA | León | nombre leído con OCR: BustiUo del Páramo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-14253 |
-| Valdevimbre-Ardón | León | el decreto no incluye Ardón | https://bocyl.jcyl.es/html/1989/10/10/html/BOCYL-D-10101989-2.do |
 | Zona Regable Páramo Bajo Demarcación 1 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | Zona Regable Páramo Bajo Demarcación 2 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | Zona Regable Páramo Bajo Demarcación 3 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
@@ -111,6 +132,8 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona Regable Páramo Bajo Demarcación 7 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | Zona Regable Páramo Bajo Demarcación 8 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | BASCONES DE OJEDA | Palencia | nombre leído con OCR: Olmos de Ojeda por | https://www.boe.es/boe/dias/1977/01/21/pdfs/A01505-01505.pdf |
+| BAÑOS DE CERRATO | Palencia | nombre leído con OCR: Bafios de Cerrato | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17613 |
+| BAÑOS DE CERRATO II | Palencia | nombre leído con OCR: Bafios de Cerrato | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17613 |
 | CASTRILLO DE DON JUAN | Palencia | nombre leído con OCR: de’Castrillo de Don Juan | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-1700 |
 | FROMISTA | Palencia | nombre leído con OCR: Prómista | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-3518 |
 | HUSILLOS | Palencia | nombre leído con OCR: Puentes de Valdepero | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17454 |
@@ -119,37 +142,46 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | VALDEGAMA | Palencia | nombre leído con OCR: Sanw Maria de Nave, Puente toma | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47068 |
 | VILLERIAS DE CAMPOS | Palencia | nombre leído con OCR: dé Torremormojón | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23399 |
 | ALAMEDA DE GARDON | Salamanca | nombre leído con OCR: alameda de gardon | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8568 |
+| ALDEA DEL OBISPO | Salamanca | nombre leído con OCR: Aldea del Oblspo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9348 |
 | Campo de Peñaranda | Salamanca | nombre leído con OCR: Campo de Peñaranda | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8188 |
-| Castromirón. Matilla de los Caños del Río | Salamanca | nombre leído con OCR: Matilla de los Caños del | https://bocyl.jcyl.es/html/1998/05/26/html/BOCYL-D-26051998-3.do |
-| BOCEGUILLAS-ALDEANUEVA | Segovia | nombre leído con OCR: Boceguillafi | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
+| SAN PELAYO DE GUAREÑA | Salamanca | nombre leído con OCR: San Pelayo de Guareiia | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13735 |
+| Villamayor | Salamanca | nombre leído con OCR: Vll1amaYOr | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1961-939 |
 | Carbonero de Ahusín y Roda de Eresma | Segovia | el decreto no incluye Roda de Eresma | https://bocyl.jcyl.es/html/2025/03/10/html/BOCYL-D-10032025-24.do |
+| LAGUNA DE CONTRERAS | Segovia | nombre leído con OCR: El Vivar de Fuentidueña | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-36014 |
 | RAPARIEGOS | Segovia | nombre leído con OCR: Raparlegos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-21459 |
 | TURRUBUELO | Segovia | nombre leído con OCR: Turrubu'elo | https://www.boe.es/boe/dias/1980/07/15/pdfs/A16153-16154.pdf |
 | ALPARRACHE | Soria | nombre leído con OCR: Sauquillo de Bofiices | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-12586 |
 | BORDECOREX | Soria | nombre leído con OCR: Cartojar | https://www.boe.es/boe/dias/1978/03/14/pdfs/A06089-06089.pdf |
-| CUBO DE LA SOLANA | Soria | nombre leído con OCR: Cubo de la SoJana, Cubo de la Solana y | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8244 |
+| CALTOJAR | Soria | nombre leído con OCR: Bodecorex | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-48145 |
+| CUBO DE LA SOLANA | Soria | nombre leído con OCR: Cubo de la SoJana | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8244 |
+| FUENTES DE SAN PEDRO | Soria | nombre leído con OCR: Fuentes de San Pedro | https://www.boe.es/boe/dias/1975/09/29/pdfs/A20585-20585.pdf |
 | LA QUIÑONERIA | Soria | nombre leído con OCR: la quinoneria | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-42346 |
 | PAONES | Soria | nombre leído con OCR: BerIanga de Duero | https://www.boe.es/boe/dias/1974/11/26/pdfs/A24008-24009.pdf |
 | SAN PEDRO MANRIQUE | Soria | nombre leído con OCR: Las Fuentes de San Pedro) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-30183 |
 | VALDESPINA II | Soria | nombre leído con OCR: Borlabad, Vaidespina | https://www.boe.es/boe/dias/1982/09/22/pdfs/A25870-25870.pdf |
+| AGUASAL | Valladolid | nombre leído con OCR: A g uasal | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6268 |
 | FUENSALDAÑA | Valladolid | nombre leído con OCR: Fuensaldaı1a | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-26001 |
+| MELGAR DE ABAJO | Valladolid | nombre leído con OCR: Melgal' de Abajo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-15304 |
 | Santervás de Campos | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | Santervás de Campos II | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | VILLABARUZ DE CAMPOS | Valladolid | nombre leído con OCR: Vülabaruz de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-1730 |
-| VILLALBA DE LOS ALCORES | Valladolid | nombre leído con OCR: V!llalba de los Alcores | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-25987 |
-| Alcorcillo | Zamora | nombre leído con OCR: Alcorcillo y | https://www.boe.es/boe/dias/1982/11/03/pdfs/A30235-30235.pdf |
+| CASTROGONZALO | Zamora | nombre leído con OCR: Castro gon zalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-6897 |
 | El Cubo de la Tierra del Vino | Zamora | nombre leído con OCR: El Cubo de la Tierra del Vino | https://bocyl.jcyl.es/html/1990/11/27/html/BOCYL-D-27111990-20.do |
+| FRESNO DE LA POLVOROSA | Zamora | nombre leído con OCR: · de Fresno de la Polvorpsa | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1961-4009 |
 | Fresno de Sayago | Zamora | nombre leído con OCR: Mogátar) | https://bocyl.jcyl.es/html/2020/10/13/html/BOCYL-D-13102020-22.do |
-| Fuente Encalada | Zamora | nombre leído con OCR: Rosinos de Vidriales de la | https://bocyl.jcyl.es/html/1990/07/11/html/BOCYL-D-11071990-10.do |
-| Fuente Encalada II | Zamora | nombre leído con OCR: Rosinos de Vidriales de la | https://bocyl.jcyl.es/html/1990/07/11/html/BOCYL-D-11071990-10.do |
 | MORALES DEL REY | Zamora | nombre leído con OCR: Morales del Rey | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-19008 |
 | MORALES DEL REY (SEC.) | Zamora | nombre leído con OCR: Morales del Rey | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-19008 |
 | PRADO-QUINTANILLA DEL OLMO | Zamora | el decreto no incluye Quintanilla del Olmo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5192 |
+| QUINTANILLA DEL MONTE (Zamora) | Zamora | nombre leído con OCR: Qu!ntanJlla de! Monte | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13744 |
+| RIEGO DEL CAMINO | Zamora | nombre leído con OCR: Riego' del Ca· mino | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8250 |
 | Riomanzanas | Zamora | nombre leído con OCR: Figuoruela de Arriba | https://www.boe.es/boe/dias/1981/10/26/pdfs/A25104-25104.pdf |
 | SANTIBAÑEZ DE TERA | Zamora | nombre leído con OCR: Santibáfiez de Tera | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
-| SANTIBAÑEZ DE TERA-MONTE | Zamora | nombre leído con OCR: Santibáfiez de Tera | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
 | SEJAS DE ALISTE | Zamora | nombre leído con OCR: Sejas de Alistó | https://www.boe.es/boe/dias/1981/10/26/pdfs/A25104-25104.pdf |
+| VALLESA DE LA GUAREÑA | Zamora | nombre leído con OCR: Olmo de la Guarefia | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-43764 |
 | VECILLA DE LA POLVOROSA | Zamora | nombre leído con OCR: Morales del Rey | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-3167 |
+| VEGA DE VILLALOBOS | Zamora | nombre leído con OCR: Vega de Vıllalobos I | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-20304 |
+| VILLALBA DE LA LAMPREANA | Zamora | nombre leído con OCR: Manganeses de l a Lampreana | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-1326 |
+| Villamayor de Campos | Zamora | nombre leído con OCR: ViIlamayor de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-6866 |
 
 ## Ambiguas
 
@@ -196,7 +228,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Las Vesgas - Terrazos | Burgos |
 | MERINDAD DE CASTILLA LA VIEJA | Burgos |
 | MONTERRUBIO DE DEMANDA | Burgos |
-| MOVILLA | Burgos |
 | Quintanilla del Monte (Burgos) | Burgos |
 | SILANES | Burgos |
 | SOLDUENGO | Burgos |
@@ -247,7 +278,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | AYUELA DE VALDAVIA | Palencia |
 | BECERRIL DE CARPIO | Palencia |
 | Báscones-Revilla-Collazos-Olea | Palencia |
-| Camporredondo-Los Cardaños | Palencia |
 | Montemayor de Palenzuela | Palencia |
 | PALACIOS DE ALCOR | Palencia |
 | PAREDES DEL MONTE | Palencia |
@@ -320,7 +350,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Collado Navabellida, El | Soria |
 | ESCOBOSA DE CALATAÑAZOR | Soria |
 | El Salcedo y La Veguilla | Soria |
-| FUENTES DE SAN PEDRO | Soria |
 | FUENTETOVAR | Soria |
 | Los Llanos de Ontalvilla de Almazán | Soria |
 | MARAZOBEL | Soria |
