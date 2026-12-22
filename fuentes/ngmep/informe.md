@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2971 | 93.1 |
-|   de ellas, por decreto (oficial) | 1698 | 53.2 |
+| Vinculadas | 2972 | 93.1 |
+|   de ellas, por decreto (oficial) | 1710 | 53.6 |
 |     de ellas, a revisar | 101 | 3.2 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 125 | 3.9 |
+|   de ellas, con más de un municipio | 128 | 4.0 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 5 | 0.2 |
-| Sin vincular | 216 | 6.8 |
+| Sin vincular | 215 | 6.7 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -67,18 +67,30 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | --- | --- | --- | --- |
 | TIÑOSILLOS | Ávila | el decreto no nombra el municipio que da nombre a la zona: El Bohodón, Pedro-Rodríguez, San Vicente de Arévalo, Nava de Arévalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-38268 |
 | CUBILLEJO | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
+| LORILLA | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1973/11/15/pdfs/A22115-22115.pdf |
+| CASTROTIERRA | León | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1964/10/14/pdfs/A13437-13437.pdf |
 | CEREZALES DEL CONDADO | León | solo nombres leídos con OCR aproximado | https://bocyl.jcyl.es/html/2006/11/16/html/BOCYL-D-16112006-62.do |
+| REPRESA-VILLAMAYOR (Secano) | León | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1977/09/26/pdfs/A21460-21460.pdf |
 | SAN MILLAN VILLADEMOR. (Regadio) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
 | SAN MILLAN VILLADEMOR. (Secano) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
+| AYUELA DE VALDAVIA | Palencia | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1980/02/08/pdfs/A03103-03103.pdf |
 | CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
+| ENDRINAL DE LA SIERRA | Salamanca | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1967/12/04/pdfs/A16799-16799.pdf |
 | Peralejos de Abajo II | Salamanca | el decreto no nombra el municipio que da nombre a la zona: Vitigudino | https://bocyl.jcyl.es/html/2002/09/19/html/BOCYL-D-19092002-12.do |
 | BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
+| DEHESA DE CUELLAR | Segovia | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1969/11/17/pdfs/A17935-17935.pdf |
 | AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
+| CANREDONDO | Soria | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1973/05/30/pdfs/A10959-10960.pdf |
 | LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
+| VALDEARCOS | Valladolid | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1964/07/11/pdfs/A08944-08944.pdf |
+| CARBAJALINOS DE LA REQUEJADA | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1981/10/26/pdfs/A25104-25105.pdf |
+| CARRACEDO DE VIDRIALES | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1976/04/30/pdfs/A08476-08477.pdf |
+| CONGOSTA DE VIDRIALES | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://www.boe.es/boe/dias/1976/04/30/pdfs/A08477-08477.pdf |
 | CORESES | Zamora | el decreto no nombra el municipio que da nombre a la zona: Zamora | https://www.boe.es/boe/dias/1975/05/31/pdfs/A11596-11596.pdf |
 | Peleagonzalo | Zamora | el decreto no nombra el municipio que da nombre a la zona: Toro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-53868 |
 | SAN ESTEBAN DEL MOLAR | Zamora | el decreto no nombra el municipio que da nombre a la zona: Castrogonzalo, Fuentes de Ropel, Villalobos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47086 |
 | SANTIBAÑEZ DE TERA-MONTE | Zamora | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
+| TAMAME DE SAYAGO | Zamora | nombre del decreto distinto al del portal y lugares que no encajan | https://bocyl.jcyl.es/html/1990/11/13/html/BOCYL-D-13111990-6.do |
 
 ## Decretos a revisar
 
@@ -424,7 +436,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Sesnández | Zamora |
 | TAMAME DE SAYAGO | Zamora |
 | TARDEMEZAR DE VIDRIALES-II | Zamora |
-| VALCABADO DEL PAN | Zamora |
 | VEGALATRAVE DE ALBA | Zamora |
 | VIESAS DE CASTROGONZALO | Zamora |
 | VILLAGERIZ DE VIDRIALES | Zamora |
