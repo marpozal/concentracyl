@@ -37,11 +37,14 @@ DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
 GAZETA = os.path.join(RAIZ, "fuentes", "decretos", "gazeta-decretos.jsonl")
 # Otras disposiciones (scripts/otras.py): solo cuando no hay decreto que sirva.
 OTRAS = os.path.join(RAIZ, "fuentes", "decretos", "otras.jsonl")
+# Memorias de la Junta en transparencia.jcyl.es (scripts/memorias.py): carpeta de la propia zona.
+MEMORIAS = os.path.join(RAIZ, "fuentes", "decretos", "memorias.jsonl")
+CLASE = {"otra": 0, "memoria": 1}  # sin clase = decreto con el perímetro, manda
 
 
 def leer_decretos():
     out = []
-    for ruta in (GAZETA, DECRETOS, OTRAS):
+    for ruta in (GAZETA, DECRETOS, OTRAS, MEMORIAS):
         if os.path.exists(ruta):
             with open(ruta, encoding="utf-8") as f:
                 out += [json.loads(l) for l in f]
@@ -180,6 +183,7 @@ def resolver(prov, trozo, indice):
 
 
 LEJOS_KM = 20
+LEJOS_MEMORIA_KM = 60
 
 
 def km(a, b):
@@ -431,12 +435,13 @@ def main():
             # Una zona en solicitud, estudio o impacto aún no tiene declaración de
             # utilidad pública: el decreto que encaja es el de una concentración
             # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
-            if FASE.get(d["zona"], 9) < 3:
+            # La memoria sale de la carpeta de la propia zona en transparencia: sí vale.
+            if FASE.get(d["zona"], 9) < 3 and d.get("clase") != "memoria":
                 continue
             # Un decreto con el perímetro manda sobre otros anuncios (clase «otra»);
             # entre los de la misma clase, el más reciente.
-            prio = (d.get("clase") != "otra", d["fecha"])
-            if d["zona"] not in ultimos or prio > (ultimos[d["zona"]].get("clase") != "otra", ultimos[d["zona"]]["fecha"]):
+            prio = (CLASE.get(d.get("clase"), 2), d["fecha"])
+            if d["zona"] not in ultimos or prio > (CLASE.get(ultimos[d["zona"]].get("clase"), 2), ultimos[d["zona"]]["fecha"]):
                 ultimos[d["zona"]] = d
         for zid, d in ultimos.items():
             if any(r["nivel"] == "oficial" for r in revisadas.get(zid, [])):
@@ -444,6 +449,9 @@ def main():
             url = d["url"] or (f"https://www.boe.es/diario_boe/txt.php?id={d['id']}" if d["boletin"] == "BOE" else
                                f"https://bocyl.jcyl.es/html/{d['fecha'][:4]}/{d['fecha'][5:7]}/{d['fecha'][8:]}/html/{d['id']}.do")
             fecha = "-".join(reversed(d["fecha"].split("-")))
+            nota = {"otra": f"municipio que la disposición cita junto a la zona ({d['boletin']} {fecha})",
+                    "memoria": f"memoria de la zona en el portal de transparencia de la Junta ({d.get('documento', '')})".replace(" ()", "")
+                    }.get(d.get("clase"), f"perímetro de la zona en el decreto ({d['boletin']} {fecha})")
             lista, vistos = [], set()
             fuera = linderos_y_exclusiones(d["perimetro"], [x["texto"] for x in d["lugares"] if x["codmun"]])
             # «Quintana y Congosto» es un municipio, no dos lugares.
@@ -463,7 +471,8 @@ def main():
             for x in d["lugares"]:
                 if primero and x is not primero and x["codmun"] and x["codmun"] != primero["codmun"] and x["texto"] not in fuera:
                     a, b = COORD.get(x["entidad"] or x["codmun"]), COORD.get(primero["entidad"] or primero["codmun"])
-                    if a and b and km(a, b) > LEJOS_KM:
+                    # Las memorias de las zonas regables (Canal de San José: Zamora…Toro) abarcan más.
+                    if a and b and km(a, b) > (LEJOS_MEMORIA_KM if d.get("clase") == "memoria" else LEJOS_KM):
                         fuera[x["texto"]] = f"a {round(km(a, b))} km de {primero['nombre']}"
             for x in d["lugares"]:
                 if x["texto"] in fuera:
@@ -476,7 +485,7 @@ def main():
                     "codmun": x["codmun"], "municipio": municipios.get(x["codmun"], x["municipio"]),
                     "entidad": x["entidad"], "entidad_nombre": x["nombre"] if x["entidad"] else "",
                     "tipo": x["tipo"], "texto": x["texto"], "nivel": "oficial", "alcance": "",
-                    "fuente": url, "revisado": "", "nota": (f"perímetro de la zona en el decreto ({d['boletin']} {fecha})" if d.get("clase") != "otra" else f"municipio que la disposición cita junto a la zona ({d['boletin']} {fecha})"),
+                    "fuente": url, "revisado": "", "nota": nota,
                 })
             if not lista:  # solo nombraba vecinos: no sirve
                 continue
