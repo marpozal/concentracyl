@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2980 | 93.4 |
-|   de ellas, por decreto (oficial) | 1739 | 54.5 |
-|     de ellas, a revisar | 109 | 3.4 |
+| Vinculadas | 2981 | 93.4 |
+|   de ellas, por decreto (oficial) | 1742 | 54.6 |
+|     de ellas, a revisar | 110 | 3.4 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 135 | 4.2 |
+|   de ellas, con más de un municipio | 136 | 4.3 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 5 | 0.2 |
-| Sin vincular | 207 | 6.5 |
+| Sin vincular | 206 | 6.5 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -155,6 +155,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | HUSILLOS | Palencia | nombre leído con OCR: Puentes de Valdepero | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17454 |
 | Respenda de la Peña | Palencia | nombre leído con OCR: Ríos Menudos de la Peña | https://bocyl.jcyl.es/html/1989/01/09/html/BOCYL-D-09011989-4.do |
 | SOTOBAÑADO Y PRIORATO | Palencia | nombre leído con OCR: Sotillo de Boedol | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8581 |
+| Santoyo-Boadilla-Frómista II | Palencia | nombre leído con OCR: San toyo, Frómi sta | https://transparencia.jcyl.es/concentracionparcelaria/palencia/santoyo-boadilla%20del%20camino-fromista%202/Sabofro_BPR_MEM_000.pdf |
 | VALDEGAMA | Palencia | nombre leído con OCR: Sanw Maria de Nave, Puente toma | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47068 |
 | VILLERIAS DE CAMPOS | Palencia | nombre leído con OCR: dé Torremormojón | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23399 |
 | Zona Regable del Bajo Carrión | Palencia | nombre leído con OCR: Revenga de Cam pos | https://transparencia.jcyl.es/concentracionparcelaria/palencia/zona%20regable%20del%20bajo%20carrion/Bajocar_ETP_MEM_001.pdf |
@@ -267,7 +268,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | CASTROTIERRA | León |
 | CASTROTIERRA-VALLE DE LA VALD | León |
 | Canal de Castañón - Presa Cerrajera - Presa de Regueras | León |
-| Canal de Villadangos - Canal de Velilla de la Reina | León |
 | Canal del Esla | León |
 | Fresno-Cubillas | León |
 | Las riberas del Cea y Valderaduey | León |
