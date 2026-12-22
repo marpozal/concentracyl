@@ -93,8 +93,8 @@ def texto(r):
 
 ZONA_TXT = re.compile(r"concentraci\S{0,4}n\s+parcelari\S{0,3}\s+de\s+(?:la\s+)?zona\s+(?:de\s+|del\s+)?(.{2,90}?)\s*[\(\{\[]", re.I | re.S)
 LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
-CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn|m)\S?n[oQ0]s?(?:\s+\S{0,2}(?:mun|unic|unie|cipa)\S{0,8})?|municipios?|entidad(?:es)?\s+local(?:es)?\s+menor(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
-ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|monte\b|margen|r\S{0,2}o\b|sector|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
+CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn|m)\S?n[oQ0e]s?(?:\s+\S{0,2}(?:mun|unic|unie|cipa)\S{0,8})?|municipios?|entidad(?:es)?\s+(?:local(?:es)?\s+)?menor(?:es)?|entidad(?:es)?\s+local(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
+ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|(?-i:monte)\b|margen|\b(?-i:r[ií]o)\b|sector|\bdel?\s+(?:ayuntamiento|municipio)|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
 NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|dicho\s+nombre|misma\s+denominaci\S+n)")
 
 
@@ -102,7 +102,13 @@ def parecido(a, b):
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
-def segmento(t, nombre):
+_SIN_TILDE = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
+# «zona de NOMBRE (Provincia)»: sin exigir «concentración parcelaria» delante,
+# porque el OCR la estropea a menudo («parcelaría», «concentraci6n»).
+MARCA = re.compile(r"zona\s+del?\s+((?:(?!per\S{0,2}metro|estar\S|ser\S\b|formad|t\S{0,3}rmino).){2,70}?)\s*[\(\{\[!]", re.I | re.S)
+
+
+def segmento_estricto(t, nombre):
     """Trozo del texto que trata de esta zona: desde «concentración parcelaria de la
     zona de NOMBRE (» hasta la siguiente zona distinta. El PDF del BOE trae varios decretos."""
     n = norm(nombre)
@@ -124,9 +130,38 @@ def segmento(t, nombre):
     return t[a:a + 3000], "sin perímetro"
 
 
+def segmento(t, nombre):
+    """Primero la búsqueda estricta («concentración parcelaria de la zona de
+    NOMBRE (»); si falla, una más tolerante con el OCR: «zona de NOMBRE (» sin
+    lo de delante y con el nombre parecido; manda la marca más parecida."""
+    seg, estado = segmento_estricto(t, nombre)
+    if estado == "ok":
+        return seg, estado
+    n = norm(nombre)
+    tt = t.translate(_SIN_TILDE)
+    marcas = [(m.start(), parecido(norm(re.sub(r"\xad\s*|-\s+", "", m.group(1))), n)) for m in MARCA.finditer(tt)]
+    if not marcas:
+        return "", "sin marca"
+    mejor = max(r for _, r in marcas)
+    if mejor < 0.8:
+        return "", "otra zona"
+    umbral = max(0.8, mejor - 0.1)
+    buenas = [k for k, (_, r) in enumerate(marcas) if r >= umbral]
+    # La marca buena que va seguida de «perímetro» es el articulado, no el título.
+    for k in buenas:
+        a = marcas[k][0]
+        fin = next((marcas[x][0] for x in range(k + 1, len(marcas)) if marcas[x][1] < umbral), len(t))
+        seg = t[a:min(fin, a + 5000)]
+        # «…perímetro de la misma y aportaciones…» es el preámbulo, no el perímetro.
+        if re.search(r"per\S{0,2}metro(?!\s+de\s+la\s+m\S{0,2}s\S{0,2}ma)", seg[:1500], re.I):
+            return seg, "ok"
+    a = marcas[buenas[-1]][0]
+    return t[a:a + 3000], "sin perímetro"
+
+
 def perimetro(seg):
     """La frase del perímetro, sin la descripción de los límites (que nombra a los vecinos)."""
-    m = re.search(r"per\S{0,2}metro", seg, re.I)
+    m = re.search(r"per\S{0,2}metro(?!\s+de\s+la\s+m\S{0,2}s\S{0,2}ma)", seg, re.I)
     if not m:
         return ""
     p = seg[m.start():m.start() + 1500]
@@ -148,7 +183,7 @@ def candidatos(per, nombre_zona):
         # X es el municipio de un pueblo ya citado, no una parte más de la zona.
         antes = per[max(0, m.start() - 25):m.start()]
         if not pueblo and (re.search(r"(?i)pertenecientes?\s+al?\s*$", antes)
-                           or (re.search(r"(?i)\bdel\s*$", antes) and not re.search(r"(?i)parte\s+del\s*$", antes)
+                           or (re.search(r"(?i)\bdel\s*$", antes) and not re.search(r"(?i)(?:parte|hect\S+|superficie|terrenos|resto)\s+del\s*$", antes)
                                and m.start() - fin_pueblo < 90)):
             continue
         if pueblo:
@@ -162,7 +197,7 @@ def candidatos(per, nombre_zona):
                 break
             a = ALTO.search(trozo)
             if a:
-                trozo = trozo[:a.start()].strip()
+                trozo = re.sub(r"(?i)\s+(?:y|e)$", "", trozo[:a.start()].strip())
             if trozo:
                 out.append((trozo, pueblo))
             if a or re.match(r"(?i)(?:la|el|los|las)\s+(?:totalidad|parte)", trozo):
@@ -182,6 +217,9 @@ def resolver(x, prov, indice, nombres_prov):
             res += resolver(p, prov, indice, nombres_prov)
         return res
     if re.match(r"(?i)(?:la|el|los|las)\s+(?:totalidad|parte)", x):
+        return []
+    # Un nombre cortado («Santa María del») no se completa a ojo.
+    if re.search(r"\b(?:de|del|de la|de los|de las|y)$", n):
         return []
     cerca = difflib.get_close_matches(n, nombres_prov, n=1, cutoff=0.86)
     return [(x, indice[(prov, cerca[0])], "aproximado")] if cerca else []

@@ -21,6 +21,7 @@ import csv
 import json
 import math
 import os
+import difflib
 import re
 import unicodedata
 
@@ -209,6 +210,12 @@ VUELVE = re.compile(r"(?i)\bm[aá]s\b|\bagregando|\bañadiendo|\bpertenec|\bsubz
 _SIN_TILDE = str.maketrans("áéíóúüàèìòùÁÉÍÓÚÜ", "aeiouuaeiouAEIOUU")
 
 
+def sin_art(s):
+    """Nombre para comparar: sin tildes, sin artículos ni «(…)»."""
+    s = norm(re.sub(r"\(.*?\)", " ", s))
+    return re.sub(r"\b(?:el|la|los|las|y|de|del)\b", " ", s).replace(" ", "")
+
+
 def linderos_y_exclusiones(per, textos):
     """Textos de lugares que el perímetro nombra como vecinos o exclusiones:
     {texto: frase}. El primer lugar nombrado es siempre de la zona."""
@@ -391,7 +398,7 @@ def main():
     # reciente de cada zona. Sustituye al nombre y al plano; si los contradice,
     # se publica el decreto y la zona queda en «revisar». Solo una revisión a
     # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
-    oficiales, revisar, linderos = {}, [], []
+    oficiales, revisar, linderos, no_oficial = {}, [], [], []
     todos_decretos = [json.loads(l) for l in open(DECRETOS, encoding="utf-8")] if os.path.exists(DECRETOS) else []
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
@@ -455,6 +462,19 @@ def main():
                 continue
             previo = revisadas.get(zid) or vinculos.get(zid) or []
             a, b = {x["codmun"] for x in lista}, {x["codmun"] for x in previo}
+            usados = [x for x in d["lugares"] if x["codmun"] and x["texto"] not in fuera]
+            # Solo nombres leídos a ojo (OCR aproximado): no basta para «oficial».
+            # Salvo que lo leído sea el propio nombre de la zona («Pajares de ios Oteros»).
+            if usados and all(x["metodo"] == "aproximado" and difflib.SequenceMatcher(None, sin_art(x["nombre"]), sin_art(d["titulo_zona"])).ratio() < 0.85 for x in usados):
+                no_oficial.append((d["titulo_zona"], lista[0]["codmun"][:2], "solo nombres leídos con OCR aproximado", url))
+                continue
+            # La zona se llama exactamente como un municipio que el decreto no nombra:
+            # casi siempre es que se leyó el decreto vecino o los linderos. Manda el nombre.
+            propio = [c for c in b if norm(municipios.get(c, "")) == norm(limpiar(d["titulo_zona"]))]
+            if propio and not a & set(propio):
+                no_oficial.append((d["titulo_zona"], propio[0][:2], "el decreto no nombra el municipio que da nombre a la zona: " +
+                                   ", ".join(x["entidad_nombre"] or x["municipio"] for x in lista), url))
+                continue
             motivo = ""
             if b and not a & b:
                 motivo = "el decreto contradice " + ("al plano" if zid in revisadas else "al nombre")
@@ -509,6 +529,9 @@ def main():
         f.write("\n## Linderos y exclusiones descartados\n\nLugares que el decreto nombra como vecinos («al Sur, término de X») o como partes excluidas: no son de la zona.\n\n| Zona | Provincia | Lugar | Frase |\n| --- | --- | --- | --- |\n")
         for t, p, nombre, frase in sorted(linderos, key=lambda x: (x[1], x[0])):
             f.write(f"| {t} | {pn.get(p, p)} | {nombre} | «{frase}» |\n")
+        f.write("\n## Decretos no usados\n\nSe deja lo deducido del nombre: el decreto leído no es fiable para esta zona.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
+        for t, p, m, u in sorted(no_oficial, key=lambda x: (x[1], x[0])):
+            f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")
         f.write("\n## Decretos a revisar\n\nSe publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se leyó con OCR.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
         for zid, t, p, m, u in sorted(revisar, key=lambda x: (x[2], x[1])):
             f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")
