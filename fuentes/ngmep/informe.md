@@ -5,8 +5,8 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 2981 | 93.4 |
-|   de ellas, por decreto (oficial) | 1779 | 55.7 |
-|     de ellas, a revisar | 110 | 3.4 |
+|   de ellas, por decreto (oficial) | 1831 | 57.4 |
+|     de ellas, a revisar | 114 | 3.6 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
 |   de ellas, con más de un municipio | 136 | 4.3 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
@@ -30,6 +30,7 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | JUNTA DE TRASLALOMA | Burgos | Castrobarto | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villave» |
 | JUNTA DE TRASLALOMA | Burgos | Villaventín | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villaventín. Dicho pe» |
 | MELGAR DE FERNAMENTAL | Burgos | Valtierra de Río Pisuerga | «o municipal del mismo nombre, exceptuando la jurisdicéión de la Entidad Local Menor de Valtierra de Riopisuerga. Dicho pe» |
+| REDECILLA DEL CAMPO | Burgos | Sotillo de Rioja | «cipal de Redecilla del Campo. excepto sus aneJOS de Quintanílla del Monte y Sotl11o de Rioja. Dicho pe» |
 | Magaz de Cepeda | León | Porqueros | «al de Magaz de Cepeda (León ) excepto la Entidad Local Menor de Porqueros. Dicho pe» |
 | COLLAZOS DE BOEDO | Palencia | Oteros de Boedo | «fica de material, de no haber excluido del perímetro descrito la superficie correspondiente a la Entidad local menor de Oteros de Boedo, que es a» |
 | HUSILLOS | Palencia | Fuentes de Valdepero | «municipal del mismo nombre, a excepción de la superficie comprendida entre el término de Puentes de Valdepero y la Aceq» |
@@ -110,9 +111,12 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | MORADILLO DE ROA | Burgos | nombre leído con OCR: Fu entenebro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-12450 |
 | MOVILLA | Burgos | nombre leído con OCR: movilla | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-10444 |
 | Ocilla-Ladrera | Burgos | nombre leído con OCR: ocilla ladrera | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17469 |
+| Pangua-San Esteban de Treviño | Burgos | nombre leído con OCR: Sı>n Esteban de Treviıio | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-11674 |
+| REDECILLA DEL CAMPO | Burgos | nombre leído con OCR: Sotl11o de Rioja | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-46457 |
 | REVILLA VALLEGERA | Burgos | nombre leído con OCR: revilla vallegera | https://www.boe.es/boe/dias/1980/08/27/pdfs/A19327-19327.pdf |
 | SANTA MARÍA DE MERCADILLO | Burgos | nombre leído con OCR: santa maria de mercadillo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-33435 |
 | SANTIBÁÑEZ DEL VAL | Burgos | nombre leído con OCR: Santtbáñez del Val | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-12869 |
+| SOTILLO DE RIOJA | Burgos | nombre leído con OCR: Redecilla d~l Campo | https://www.boe.es/boe/dias/1974/08/28/pdfs/A17868-17868.pdf |
 | Sordillos | Burgos | nombre leído con OCR: Máhailos | https://www.boe.es/boe/dias/1983/08/05/pdfs/A21717-21718.pdf |
 | VALLEGERA | Burgos | nombre leído con OCR: vallegera | https://www.boe.es/boe/dias/1982/09/07/pdfs/A24146-24146.pdf |
 | ALCOBA DE LA RIBERA | León | nombre leído con OCR: Milla del Río | https://bocyl.jcyl.es/html/1999/04/13/html/BOCYL-D-13041999-13.do |
@@ -158,6 +162,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Santoyo-Boadilla-Frómista II | Palencia | nombre leído con OCR: San toyo, Frómi sta | https://transparencia.jcyl.es/concentracionparcelaria/palencia/santoyo-boadilla%20del%20camino-fromista%202/Sabofro_BPR_MEM_000.pdf |
 | VALDEGAMA | Palencia | nombre leído con OCR: Sanw Maria de Nave, Puente toma | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47068 |
 | VILLERIAS DE CAMPOS | Palencia | nombre leído con OCR: dé Torremormojón | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23399 |
+| Villaprovedo II | Palencia | nombre leído con OCR: Villaprovedo II | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-31876 |
 | Zona Regable del Bajo Carrión | Palencia | nombre leído con OCR: Revenga de Cam pos | https://transparencia.jcyl.es/concentracionparcelaria/palencia/zona%20regable%20del%20bajo%20carrion/Bajocar_ETP_MEM_001.pdf |
 | ALAMEDA DE GARDON | Salamanca | nombre leído con OCR: alameda de gardon | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-8568 |
 | ALDEA DEL OBISPO | Salamanca | nombre leído con OCR: Aldea del Oblspo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9348 |

@@ -39,12 +39,14 @@ GAZETA = os.path.join(RAIZ, "fuentes", "decretos", "gazeta-decretos.jsonl")
 OTRAS = os.path.join(RAIZ, "fuentes", "decretos", "otras.jsonl")
 # Memorias de la Junta en transparencia.jcyl.es (scripts/memorias.py): carpeta de la propia zona.
 MEMORIAS = os.path.join(RAIZ, "fuentes", "decretos", "memorias.jsonl")
+# Segunda lectura de los decretos del BOE con «perímetro» mal leído (scripts/relectura.py).
+RELECTURA = os.path.join(RAIZ, "fuentes", "decretos", "relectura.jsonl")
 CLASE = {"otra": 0, "memoria": 1}  # sin clase = decreto con el perímetro, manda
 
 
 def leer_decretos():
     out = []
-    for ruta in (GAZETA, DECRETOS, OTRAS, MEMORIAS):
+    for ruta in (GAZETA, DECRETOS, RELECTURA, OTRAS, MEMORIAS):
         if os.path.exists(ruta):
             with open(ruta, encoding="utf-8") as f:
                 out += [json.loads(l) for l in f]
