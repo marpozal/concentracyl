@@ -95,7 +95,7 @@ NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|d
 
 # La frase que fija el perímetro, no «…perímetro de la misma y aportaciones…»
 # (preámbulo) ni «Dicho perímetro quedará modificado…» (aunque el OCR los estropee).
-PER = re.compile(r"per\S{0,2}metro(?!.{0,25}?(?:m\S{0,2}s\S{0,2}ma|ml\S{0,2}ma|m1sma|mlB|(?-i:ınl)|aport|q\S{0,4}dar))", re.I | re.S)
+PER = re.compile(r"per\S{0,2}metro(?!.{0,25}?(?:m\S{0,2}s\S{0,2}ma|ml\S{0,2}ma|m1sma|mlB|(?-i:ınl)|aport|q\S{0,4}d[aá]r|q\S{0,3}e\S?d\S?r|q\S{0,4}d\S?\s?[aá]\s?(?:en|definit)|suscept))", re.I | re.S)
 
 
 def pdf_texto(url):
@@ -248,13 +248,35 @@ def perimetro(seg):
     return p[:lim.start()] if lim else p
 
 
+# «del mismo nombre» con el OCR estropeado: «miS1n J nombre», «m~monómbte», «_o nombre», «mlSII10 nombre».
+MISMO_OCR = re.compile(r"(?i)\bde\S?\s+(?:m\S{1,7}|_\S{0,2})\s?(?:\S{1,2}\s)?n[o0](?:m|rn|w)\S{0,4}\b")
+
+
+def nombre_en(texto, nombre):
+    """Posición del nombre de la zona en el texto, con tolerancia al OCR (≥ 0,8)."""
+    n = limpiar(nombre)
+    if len(n) < 4:
+        return None
+    k = len(n.split())
+    palabras = list(re.finditer(r"\S+", texto))
+    for i in range(len(palabras)):
+        for j in (k - 1, k, k + 1):
+            if j < 1 or i + j > len(palabras):
+                continue
+            trozo = texto[palabras[i].start():palabras[i + j - 1].end()]
+            if parecido(norm(re.sub(r"[^\w\s]", "", trozo)), n) >= 0.8:
+                return palabras[i].start()
+    return None
+
+
 def candidatos(per, nombre_zona):
     """Nombres citados tras «término municipal de», «entidad local menor de», «anejo de»…
     Devuelve (texto, es_pueblo). Se para en cuanto el texto deja de ser una lista de nombres."""
     out, fin_pueblo = [], -999
     # «…el del término municipal del mismo nombre»: la zona se llama como su municipio.
-    if re.search(r"(?i)(?:mismo|dicho)\s+nombre|misma\s+denominaci", per[:300]):
+    if re.search(r"(?i)(?:mismo|dicho)\s+nombre|misma\s+denominaci", per[:300]) or MISMO_OCR.search(per[:300]):
         out.append((nombre_zona, False))
+
     for m in CLAVE.finditer(per):
         pueblo = not re.match(r"(?i)t|parte|munic", m.group(1))
         # «…perteneciente al término municipal de X» o «anejo Y del término municipal de X»:
@@ -280,6 +302,12 @@ def candidatos(per, nombre_zona):
                 out.append((trozo, pueblo))
             if a or re.match(r"(?i)(?:la|el|los|las)\s+(?:totalidad|parte)", trozo):
                 break
+    if not out:
+        # Nada tras «término municipal de…» (el OCR lo estropea: «térnálno municipal de
+        # Valderrey», «Entidad de Pobladura. de Fonteaba»): vale el nombre de la zona si está.
+        propio = nombre_en(per[:400], nombre_zona)
+        if propio is not None:
+            out.append((nombre_zona, bool(re.search(r"(?i)(?:entidad|anejo|pueblo|localidad|barrio)\S*\s+(?:\S+\s+){0,3}$", per[max(0, propio - 45):propio]))))
     return out
 
 

@@ -403,6 +403,7 @@ def main():
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
                                        list(csv.DictReader(f)), municipios)
+    FASE = {z[datos["cols"].index("id")]: z[datos["cols"].index("fase")] for z in datos["zonas"]}
     COORD = {}
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
@@ -415,6 +416,11 @@ def main():
             for linea in f:
                 d = json.loads(linea)
                 if d["estado"] != "ok" or not any(x["codmun"] for x in d["lugares"]):
+                    continue
+                # Una zona en solicitud, estudio o impacto aún no tiene declaración de
+                # utilidad pública: el decreto que encaja es el de una concentración
+                # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
+                if FASE.get(d["zona"], 9) < 3:
                     continue
                 if d["zona"] not in ultimos or d["fecha"] > ultimos[d["zona"]]["fecha"]:
                     ultimos[d["zona"]] = d
