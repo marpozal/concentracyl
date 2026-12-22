@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2966 | 92.9 |
-|   de ellas, por decreto (oficial) | 1572 | 49.2 |
+| Vinculadas | 2967 | 93.0 |
+|   de ellas, por decreto (oficial) | 1619 | 50.7 |
 |     de ellas, a revisar | 95 | 3.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
 |   de ellas, con más de un municipio | 123 | 3.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 6 | 0.2 |
-| Sin vincular | 220 | 6.9 |
+| Sin vincular | 219 | 6.9 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -70,7 +70,6 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | SAN MILLAN VILLADEMOR. (Regadio) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
 | SAN MILLAN VILLADEMOR. (Secano) | León | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-50427 |
 | CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
-| FRECHILLA | Palencia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5182 |
 | BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
 | AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
 | LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
@@ -111,6 +110,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | PAJARES DE LOS OTEROS | León | nombre leído con OCR: Pajares de ios Oteros | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-8347 |
 | Pajares de los Oteros II | León | nombre leído con OCR: Pajares de ios Oteros | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-8347 |
 | QUINTANA DEL CASTILLO | León | nombre leído con OCR: Villameriel, La Veguellina de Cepeda | https://bocyl.jcyl.es/html/1991/05/16/html/BOCYL-D-16051991-8.do |
+| SAELICES DEL RIO | León | nombre leído con OCR: saelices del rio | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-30913 |
 | SANTA COLOMBA DE CURUEÑO | León | nombre leído con OCR: Santa Calomba de Curueño | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8248 |
 | SANTA MARIA DEL MONTE DE CEA | León | nombre leído con OCR: Benecidas | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-18461 |
 | SOTO DE LA VEGA (Regadio Antiguo) | León | nombre leído con OCR: Oeruelo de la Vega | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-14343 |
@@ -129,8 +129,8 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona Regable Páramo Bajo Demarcación 8 | León | nombre leído con OCR: Grajal de la Ribera | https://bocyl.jcyl.es/html/2017/06/05/html/BOCYL-D-05062017-15.do |
 | BASCONES DE OJEDA | Palencia | nombre leído con OCR: Olmos de Ojeda por | https://www.boe.es/boe/dias/1977/01/21/pdfs/A01505-01505.pdf |
 | BAÑOS DE CERRATO | Palencia | nombre leído con OCR: Bafios de Cerrato | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17613 |
-| BAÑOS DE CERRATO II | Palencia | nombre leído con OCR: Bafios de Cerrato | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17613 |
 | CASTRILLO DE DON JUAN | Palencia | nombre leído con OCR: de’Castrillo de Don Juan | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-1700 |
+| FRECHILLA | Palencia | nombre leído con OCR: Fuentes de Na | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5182 |
 | FROMISTA | Palencia | nombre leído con OCR: Prómista | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-3518 |
 | HUSILLOS | Palencia | nombre leído con OCR: Puentes de Valdepero | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17454 |
 | Respenda de la Peña | Palencia | nombre leído con OCR: Ríos Menudos de la Peña | https://bocyl.jcyl.es/html/1989/01/09/html/BOCYL-D-09011989-4.do |
@@ -161,7 +161,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | MELGAR DE ABAJO | Valladolid | nombre leído con OCR: Melgal' de Abajo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-15304 |
 | NUEVA VILLA DE LAS TORRES | Valladolid | nombre leído con OCR: Nueva Villa de las To | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8252 |
 | Santervás de Campos | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
-| Santervás de Campos II | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | VILLABARUZ DE CAMPOS | Valladolid | nombre leído con OCR: Vülabaruz de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-1730 |
 | CASTROGONZALO | Zamora | nombre leído con OCR: Castro gon zalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-6897 |
 | El Cubo de la Tierra del Vino | Zamora | nombre leído con OCR: El Cubo de la Tierra del Vino | https://bocyl.jcyl.es/html/1990/11/27/html/BOCYL-D-27111990-20.do |
@@ -256,7 +255,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Payuelos 11.2. Villapadierna | León |
 | Payuelos 11.4. Sahechores | León |
 | REPRESA-VILLAMAYOR (Secano) | León |
-| SAELICES DEL RIO | León |
 | SAN CIPRIANO-VILLAF-SECOS (Secano) | León |
 | SAN MAMES-SANTIAGO DE LA VALD | León |
 | SAN MILLAN VILLADEMOR. (Regadio) | León |
