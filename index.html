@@ -842,7 +842,7 @@ function cargarBoletines() {
   if (!bolP) bolP = fetch('data/boletines.json').then((r) => r.json()).then((v) => { BOL = v.zonas; }).catch(() => { BOL = {}; });
   return bolP;
 }
-const bolUrl = (x) => (x[0] === 'BOE' ? 'https://www.boe.es/diario_boe/txt.php?id=' + encodeURIComponent(x[2]) : 'https://bocyl.jcyl.es/html/' + x[1].slice(0, 4) + '/' + x[1].slice(5, 7) + '/' + x[1].slice(8, 10) + '/html/' + encodeURIComponent(x[2]) + '.do');
+const bolUrl = (x) => (!x[2] ? x[4] : x[0] === 'BOE' ? 'https://www.boe.es/diario_boe/txt.php?id=' + encodeURIComponent(x[2]) : 'https://bocyl.jcyl.es/html/' + x[1].slice(0, 4) + '/' + x[1].slice(5, 7) + '/' + x[1].slice(8, 10) + '/html/' + encodeURIComponent(x[2]) + '.do');
 function bolHtml(items, titulo, conZona) {
   if (!items.length) return `<h3 style="font-size:18px;margin:0">${titulo}</h3><p class="cap" style="margin:4px 0 0">No hemos encontrado ninguna disposición con el nombre de ${conZona ? 'estas zonas' : 'esta zona'} en el BOE (1960-1983) ni en el BOCyL (1983-2026).</p>`;
   const li = (x) => `<li><a href="${esc(bolUrl(x))}" target="_blank" rel="noopener"><span class="kind bol">${x[0]}</span> <span><strong>${fdate(x[1])}</strong> · ${esc(x[3])}</span>${conZona ? `<small>Zona: ${esc(x.z)}</small>` : ''}</a>${x[4] ? `<a class="pdf" href="${esc(x[4])}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</li>`;

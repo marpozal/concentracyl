@@ -6,7 +6,7 @@ Empareja por el nombre de la zona que da el título de cada disposición,
 nombre exacto; si no hay, sin «II», «secano», etc. Es un emparejamiento por
 nombre: probable, no comprobado.
 """
-import csv, glob, json, os, re, sys, unicodedata
+import csv, difflib, glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vincular import limpiar, norm  # noqa: E402
 
@@ -20,6 +20,56 @@ def sin_tildes(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
 
 
+NPROV = {"05": "Ávila", "09": "Burgos", "24": "León", "34": "Palencia", "37": "Salamanca",
+         "40": "Segovia", "42": "Soria", "47": "Valladolid", "49": "Zamora"}
+
+
+def clave(s):
+    s = limpiar(re.sub(r"\(.*?\)", "", s))
+    s = re.sub(r"^(?:la|el|los|las)\s+|\s+(?:la|el|los|las)$", "", s)
+    return re.sub(r"[^a-z]", "", s)
+
+
+def citas_gazeta(d, c):
+    """BOE anterior a septiembre de 1960 (scripts/gazeta.py): páginas de los
+    diarios en PDF con texto OCR. La zona citada se empareja con el nombre de la
+    zona del portal: dentro de la cita (el más largo) o muy parecido (≥ 0,85).
+    Del OCR no se publica nada: solo la fecha, la página, el PDF y la zona."""
+    idx = {}
+    for z in d["zonas"]:
+        k = clave(z[c["titulo"]])
+        if len(k) >= 5:
+            idx.setdefault(z[c["prov"]], []).append((k, z))
+    out, vistos = {}, set()
+    for f in sorted(glob.glob(os.path.join(RAIZ, "fuentes", "boletines", "gazeta-*.csv"))):
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            zonas = idx.get(PROV.get(sin_tildes(r["provincia"]).strip()), [])
+            n = re.sub(r"[\u00ad\-]\s+", "", r["zona"])
+            n = re.sub(r".*\b(?:termino municipal de|parcelaria de|zona de|regable (?:de|por|del))\s+", "", n)
+            k = clave(n)
+            mejor = None
+            for zk, z in zonas:
+                if zk in k and (not mejor or len(zk) > len(mejor[0])):
+                    mejor = (zk, z)
+            if not mejor and len(k) >= 4 and zonas:
+                s, zk, z = max(((difflib.SequenceMatcher(None, k, zk).ratio(), zk, z) for zk, z in zonas), key=lambda x: x[0])
+                if s >= 0.85:
+                    mejor = (zk, z)
+            if not mejor:
+                continue
+            z = mejor[1]
+            if (z[c["id"]], r["pdf"]) in vistos:
+                continue
+            vistos.add((z[c["id"]], r["pdf"]))
+            dup = "utilidad publica" in r["contexto"]
+            titulo = (f"BOE del {r['fecha'][8:]}/{r['fecha'][5:7]}/{r['fecha'][:4]}, página {r['pagina']} del PDF: "
+                      f"{'declaración de utilidad pública u otra disposición' if dup else 'disposición'} sobre la zona de "
+                      f"{z[c['titulo']]} ({NPROV[z[c['prov']]]}). Texto escaneado (OCR), sin comprobar.")
+            out.setdefault(z[c["id"]], []).append(["BOE", r["fecha"], "", titulo, r["pdf"]])
+    print(f"BOE anterior a 1960: {sum(len(v) for v in out.values())} citas en {len(out)} zonas")
+    return out
+
+
 def main():
     d = json.load(open(os.path.join(RAIZ, "data", "zonas.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(d["cols"])}
@@ -29,7 +79,12 @@ def main():
         exacto.setdefault((p, norm(re.sub(r"\((?:" + "|".join(PROV) + r")\)", "", sin_tildes(t)))), []).append(z[c["id"]])
         limpio.setdefault((p, limpiar(t)), []).append(z[c["id"]])
     out, vistos, personas, dudosos = {}, set(), 0, 0
+    gazeta = citas_gazeta(d, c)
+    for zid, v in gazeta.items():
+        out.setdefault(zid, []).extend(v)
     for f in sorted(glob.glob(os.path.join(RAIZ, "fuentes", "boletines", "*.csv"))):
+        if os.path.basename(f).startswith("gazeta-"):
+            continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
             t = re.sub(r"\s+", " ", sin_tildes(r["titulo"]))
             # Las notificaciones a particulares nombran a personas: no se enlazan.
@@ -50,7 +105,7 @@ def main():
                     out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
     for v in out.values():
         v.sort(key=lambda x: x[1])
-    json.dump({"nota": "Disposiciones del BOE (1960-1983) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",
+    json.dump({"nota": "Disposiciones del BOE (1953-1983) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",
                "cols": ["boletin", "fecha", "id", "titulo", "pdf"], "zonas": out},
               open(os.path.join(RAIZ, "data", "boletines.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Zonas con enlaces: {len(out)} · enlaces: {sum(len(v) for v in out.values())} · "
