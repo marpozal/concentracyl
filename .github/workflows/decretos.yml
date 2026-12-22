@@ -1,10 +1,10 @@
 name: Texto de los decretos (issue 5)
 
 # Lee el texto de los decretos de utilidad pública ya emparejados con zonas
-# y anota los municipios que nombran. Solo en la rama buscador/5-boe.
+# y anota los municipios que nombran. Solo en ramas de trabajo (buscador/5-boe, buscador/9-decretos-pdf).
 on:
   push:
-    branches: [buscador/5-boe]
+    branches: [buscador/5-boe, buscador/9-decretos-pdf]
     paths: [scripts/decretos.py, .github/workflows/decretos.yml]
 
 permissions: {}
@@ -32,7 +32,7 @@ jobs:
           git add fuentes/decretos/
           git commit -m "Decretos: texto y municipios" || exit 0
           for i in 1 2 3 4 5; do
-            git pull --rebase origin buscador/5-boe && git push origin HEAD:buscador/5-boe && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && exit 0
             sleep $((i * 10))
           done
           exit 1
