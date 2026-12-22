@@ -1,0 +1,19 @@
+name: Sonda BOP León (issue 5)
+
+on:
+  push:
+    branches: [buscador/17-bop-leon]
+    paths: [scripts/bop_leon*.py, .github/workflows/bop-leon.yml]
+
+permissions: {}
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Sonda
+        run: python3 scripts/bop_leon_sonda.py
