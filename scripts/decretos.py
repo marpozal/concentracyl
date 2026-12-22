@@ -87,7 +87,7 @@ def texto(r):
 
 
 ZONA_TXT = re.compile(r"concentraci\S{0,4}n\s+parcelari\S{0,3}\s+de\s+(?:la\s+)?zona\s+(?:de\s+|del\s+)?(.{2,90}?)\s*[\(\{\[]", re.I | re.S)
-LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
+LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]|\bNorte\s+y\s|\S?iguiente\s+forma|\bdeli\S{1,3}it\S{0,2}d\S{1,2}\s+(?:al\s|por\s+la\s+zona)", re.I)
 CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn|m)\S?n[oQ0e]s?(?:\s+\S{0,2}(?:mun|unic|unie|cipa)\S{0,8})?|municipios?|entidad(?:es)?\s+(?:local(?:es)?\s+)?menor(?:es)?|entidad(?:es)?\s+local(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
 ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|(?-i:monte)\b|margen|\b(?-i:r[ií]o)\b|sector|\bdel?\s+(?:ayuntamiento|municipio)|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
 NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|dicho\s+nombre|misma\s+denominaci\S+n)")
@@ -346,6 +346,11 @@ def lugares(per, nombre_zona, prov, indice, municipios, nombres_prov):
     return out
 
 
+def de_la_zona(lug, nombre):
+    n = norm(nombre)
+    return any(x.get("metodo") == "mismo nombre" or parecido(norm(x.get("nombre", "")), n) >= 0.85 for x in lug)
+
+
 def main():
     limite = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else None
     municipios, indice = cargar_indice()
@@ -357,6 +362,7 @@ def main():
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     # Textos ya descargados en una ejecución anterior: no se vuelven a pedir.
     cache = {}
+    juntados, juntado = set(), set()  # ya buscada la página de al lado / texto con ella
     previos = SALIDA.replace(".jsonl", "-textos.jsonl.gz")
     if os.path.exists(previos):
         with gzip.open(previos, "rt", encoding="utf-8") as g:
@@ -364,8 +370,9 @@ def main():
                 x = json.loads(linea)
                 if len(x["texto"]) >= 300:  # «Texto no disponible» o vacío: se vuelve a pedir
                     cache[x["id"]] = (x.get("url", ""), x["texto"])
+                    if x.get("vecinos"):
+                        juntado.add(x["id"])
         print(f"Textos ya descargados: {len(cache)}", flush=True)
-    juntados = set()
     nombres = {}
     for (p, clave) in indice:
         nombres.setdefault(p, []).append(clave)
@@ -388,13 +395,19 @@ def main():
                         print(f"   página de al lado: {r['titulo_zona']}", flush=True)
                         t, seg, estado = t2, seg2, estado2
                         cache[r["id"]] = (url, t)
+                        juntado.add(r["id"])
             per = perimetro(seg)
             lug = lugares(per, nombre, r["prov"], indice, municipios, nombres[r["prov"]]) if per else []
+            if r["id"] in juntado and estado == "ok" and not de_la_zona(lug, nombre):
+                # Con la página de al lado, el perímetro puede ser del decreto vecino:
+                # solo vale si nombra la propia zona.
+                seg, estado, per, lug = "", "otra zona", "", []
             f.write(json.dumps({"zona": r["zona"], "titulo_zona": r["titulo_zona"], "boletin": r["boletin"],
                                 "id": r["id"], "fecha": r["fecha"], "titulo": r["titulo"], "url": url,
                                 "caracteres": len(t), "estado": estado, "perimetro": per, "lugares": lug},
                                ensure_ascii=False) + "\n")
-            textos.write(json.dumps({"id": r["id"], "url": url, "texto": t}, ensure_ascii=False) + "\n")
+            textos.write(json.dumps({"id": r["id"], "url": url, "texto": t, **({"vecinos": True} if r["id"] in juntado else {})},
+                                    ensure_ascii=False) + "\n")
             f.flush()
             print(f"{n}/{len(disp)} {r['fecha']} {r['titulo_zona']}: {len(t)} car., {estado}, "
                   f"{', '.join(x['nombre'] for x in lug) or '-'}", flush=True)

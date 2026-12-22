@@ -485,6 +485,11 @@ def main():
                 lista += [dict(x) for x in previo if x["codmun"] in b - a]
             elif zid in revisadas and a != b:
                 motivo = "el decreto difiere del plano"
+            # El nombre de la zona apunta a un pueblo de un municipio que el decreto
+            # nombra («Franco», en «parte del término de Condado de Treviño»): el pueblo
+            # se mantiene, con su nivel, porque concreta dónde está la zona.
+            ents = {x["entidad"] for x in lista if x["entidad"]}
+            lista += [dict(x) for x in previo if x["entidad"] and x["codmun"] in a and x["entidad"] not in ents]
             if any(x["metodo"] == "aproximado" for x in d["lugares"] if x["codmun"]):
                 motivo = "; ".join(filter(None, [motivo, "nombre leído con OCR: " + ", ".join(
                     x["texto"] for x in d["lugares"] if x["codmun"] and x["metodo"] == "aproximado")]))
