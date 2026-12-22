@@ -4,14 +4,14 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 2965 | 92.9 |
-|   de ellas, por decreto (oficial) | 1523 | 47.7 |
-|     de ellas, a revisar | 93 | 2.9 |
+| Vinculadas | 2966 | 92.9 |
+|   de ellas, por decreto (oficial) | 1572 | 49.2 |
+|     de ellas, a revisar | 95 | 3.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
 |   de ellas, con más de un municipio | 123 | 3.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 6 | 0.2 |
-| Sin vincular | 221 | 6.9 |
+| Sin vincular | 220 | 6.9 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -31,12 +31,12 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | JUNTA DE TRASLALOMA | Burgos | Villaventín | «o municipal del mismo nombre, excepto la superficie correspondiente a las Entidades locales menores de Castrobarto y Villaventín. Dicho pe» |
 | MELGAR DE FERNAMENTAL | Burgos | Valtierra de Río Pisuerga | «o municipal del mismo nombre, exceptuando la jurisdicéión de la Entidad Local Menor de Valtierra de Riopisuerga. Dicho pe» |
 | Magaz de Cepeda | León | Porqueros | «al de Magaz de Cepeda (León ) excepto la Entidad Local Menor de Porqueros. Dicho pe» |
+| COLLAZOS DE BOEDO | Palencia | Oteros de Boedo | «fica de material, de no haber excluido del perímetro descrito la superficie correspondiente a la Entidad local menor de Oteros de Boedo, que es a» |
 | HUSILLOS | Palencia | Fuentes de Valdepero | «municipal del mismo nombre, a excepción de la superficie comprendida entre el término de Puentes de Valdepero y la Aceq» |
 | MAZARIEGOS (Secano) | Palencia | Becerril de Campos | «de Mazariegos (Falencia), con excepción del polígono catastral número veintiséis y la superficie comprendida entre la raya del término de Becerril de Campos y la líne» |
 | Mazariegos (Regadío) | Palencia | Becerril de Campos | «de Mazariegos (Falencia), con excepción del polígono catastral número veintiséis y la superficie comprendida entre la raya del término de Becerril de Campos y la líne» |
 | SOTOBAÑADO Y PRIORATO | Palencia | Sotillo de Boedo | «unicipal del mismo nombre con excepción del anejo de Sotillo de Boedol. Dicho pe» |
 | Guadapero (Serradilla del Arroyo) | Salamanca | Morasverdes | «unicipal de Tenebrón, enclave entre los términos municipales de Morasverdes y Serradi» |
-| Viñas de Santiago de la Puebla | Salamanca | Malpartida | «anterior Decreto de 4-6-1964, al Sur por el término municipal de Malpartida (Salamanc» |
 | Cabañas de Polendos | Segovia | Mata de Quintanar | «icipal del mismo nombre , con excepción de su anejo de Mata de Quintanar. Dicho pe» |
 | ESPIRDO | Segovia | Tizneros | «nicipal del mismo nombre, con exclusión de su anejo de Tizneros. Dicho pe» |
 | Hinojosas del Cerro | Segovia | Aldehuela | «a 42 km de Hinojosas del Cerro» |
@@ -53,12 +53,6 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | Villamarciel | Valladolid | Simancas | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Mig» |
 | Villamarciel | Valladolid | San Miguel del Pino | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Miguel del Pino y el río» |
 | Fresno de Sayago | Zamora | Mogátar | «unicipal de Fresno de Sayago (excepto el anejo de Mogátar), con los» |
-| Fuente Encalada | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
-| Fuente Encalada | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
-| Fuente Encalada | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
-| Fuente Encalada II | Zamora | San Pedro de la Viña | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de» |
-| Fuente Encalada II | Zamora | Ayoó de Vidriales | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villager» |
-| Fuente Encalada II | Zamora | Villageriz | «l de Fuente Encalada (Zamora) delimitado por la zona anteriormente concentrada y los términos municipales de San Pedro de la Viña, Ayoó de Vidriales, Villageriz y Rosinos» |
 | PRADO-QUINTANILLA DEL OLMO | Zamora | Quintanilla | «a 75 km de Prado» |
 | TAPIOLES | Zamora | Revellinos | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafá» |
 | TAPIOLES | Zamora | Villafáfila | «nte modo, descrita de Oeste a Este: Camino de San Isidro, dentro de los términos de Revellinos y Villafáfila, en 700 m» |
@@ -78,6 +72,8 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
 | FRECHILLA | Palencia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5182 |
 | BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
+| AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
+| LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
 | CORESES | Zamora | el decreto no nombra el municipio que da nombre a la zona: Zamora | https://www.boe.es/boe/dias/1975/05/31/pdfs/A11596-11596.pdf |
 | Peleagonzalo | Zamora | el decreto no nombra el municipio que da nombre a la zona: Toro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-53868 |
 | SAN ESTEBAN DEL MOLAR | Zamora | el decreto no nombra el municipio que da nombre a la zona: Castrogonzalo, Fuentes de Ropel, Villalobos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47086 |
@@ -89,7 +85,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 
 | Zona | Provincia | Motivo | Decreto |
 | --- | --- | --- | --- |
-| CILLERUELO DE ARRIBA | Burgos | nombre leído con OCR: CillerueIo de Arriba | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-6701 |
+| BARBADILLO DEL MERCADO | Burgos | nombre leído con OCR: Barbadlllo del Mercado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13738 |
 | CUBILLOS DEL ROJO | Burgos | nombre leído con OCR: ' Sancillo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8247 |
 | HURONES | Burgos | nombre leído con OCR: Valle de Navas | https://bocyl.jcyl.es/html/1986/09/29/html/BOCYL-D-29091986-34.do |
 | La Piedra | Burgos | nombre leído con OCR: Fuenteurbel | https://bocyl.jcyl.es/html/1987/06/26/html/BOCYL-D-26061987-16.do |
@@ -160,8 +156,10 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | SAN PEDRO MANRIQUE | Soria | nombre leído con OCR: Las Fuentes de San Pedro) | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1971-30183 |
 | VALDESPINA II | Soria | nombre leído con OCR: Borlabad, Vaidespina | https://www.boe.es/boe/dias/1982/09/22/pdfs/A25870-25870.pdf |
 | AGUASAL | Valladolid | nombre leído con OCR: A g uasal | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6268 |
+| BOBADILLA DEL CAMPO | Valladolid | nombre leído con OCR: ae Bobadilla del Campo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-18212 |
 | FUENSALDAÑA | Valladolid | nombre leído con OCR: Fuensaldaı1a | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-26001 |
 | MELGAR DE ABAJO | Valladolid | nombre leído con OCR: Melgal' de Abajo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-15304 |
+| NUEVA VILLA DE LAS TORRES | Valladolid | nombre leído con OCR: Nueva Villa de las To | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-8252 |
 | Santervás de Campos | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | Santervás de Campos II | Valladolid | nombre leído con OCR: oe Santervas d~ Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-16747 |
 | VILLABARUZ DE CAMPOS | Valladolid | nombre leído con OCR: Vülabaruz de Campos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-1730 |
@@ -416,7 +414,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | ROALES DEL PAN | Zamora |
 | ROBLEDO DE SANABRIA | Zamora |
 | ROSINOS D.L.REQUEJADA Y ANEJOS | Zamora |
-| Regadío de Toro | Zamora |
 | SANTA CRISTINA DE LA POLVOR II | Zamora |
 | SANTA CRISTINA DE LA POLVOR III | Zamora |
 | SANTOVENIA DEL ESLA | Zamora |

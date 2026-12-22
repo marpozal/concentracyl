@@ -25,7 +25,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from boletines import leer, permitido  # noqa: E402  (mismas pausas, reintentos y robots.txt)
+from boletines import BOE_API, items_boe, leer, permitido  # noqa: E402  (mismas pausas, reintentos y robots.txt)
 from vincular import cargar_indice, km, limpiar, norm  # noqa: E402
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -79,23 +79,65 @@ def texto(r):
     h = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", h, flags=re.S)
     t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h))).strip()
     # El BOE antiguo no tiene versión HTML («Texto no disponible»): se lee el PDF.
-    if len(t) < 300 and r["pdf"] and permitido(r["pdf"]):
-        raw = leer(r["pdf"])
-        if raw:
-            try:
-                from pypdf import PdfReader
-                t = re.sub(r"\s+", " ", " ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(raw)).pages)).strip()
-                url = r["pdf"]
-            except Exception as e:  # PDF dañado
-                print(f"PDF ilegible {r['pdf']}: {e}", flush=True)
+    if len(t) < 300 and r["pdf"]:
+        tp = pdf_texto(r["pdf"])
+        if tp:
+            t, url = tp, r["pdf"]
     return url, t
 
 
 ZONA_TXT = re.compile(r"concentraci\S{0,4}n\s+parcelari\S{0,3}\s+de\s+(?:la\s+)?zona\s+(?:de\s+|del\s+)?(.{2,90}?)\s*[\(\{\[]", re.I | re.S)
-LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]", re.I)
+LIMITES = re.compile(r"siguientes?\s+(?:forma|manera)|\blimit(?:a|an|ando|ado|ada)\b|\blinda|cuyos\s+l\S{0,2}mites|l\S{0,2}mites\s+(?:son|ser\S{0,2}n|siguientes)|siguientes\s+l\S{0,2}mites|\bNorte\s*[,.:;]|\bNorte\s+y\s|\S?iguiente\s+forma|\bdeli\S{1,3}it\S{0,2}d\S{1,2}\s+(?:al\s|por\s+la\s+zona)", re.I)
 CLAVE = re.compile(r"(t\S{0,3}(?:rm|nn|rn|m)\S?n[oQ0e]s?(?:\s+\S{0,2}(?:mun|unic|unie|cipa)\S{0,8})?|municipios?|entidad(?:es)?\s+(?:local(?:es)?\s+)?menor(?:es)?|entidad(?:es)?\s+local(?:es)?|anejos?|pueblos?|localidad(?:es)?|parte\s+del)\s+(?:de[il1]?\s+)?", re.I)
 ALTO = re.compile(r"(?i)\b\d+\b|\bde[il1]?\s+t\S{0,3}(?:rm|nn|rn)ino|\b(?:parte\b|pol\S{0,2}gono|todos?\b|todas?\b|ubicad|situad|excep|exclu|con\b|que\b|cuy|perten|seg\S{0,2}n\b|delimit|limit|comprend|provincia|zona\b|finca|(?-i:monte)\b|margen|\b(?-i:r[ií]o)\b|sector|\bdel?\s+(?:ayuntamiento|municipio)|al\s+(?:norte|sur|este|oeste)|en\s+su\b|siguiente|m\S{0,2}s\b|juntamente|junto\b|y\s+por\b|y\s+la\s+parte)")
 NOMBRE_ZONA = re.compile(r"(?i)^(?:de\S?\s+)?(?:el\s+|la\s+)?(?:mismo\s+nombre|dicho\s+nombre|misma\s+denominaci\S+n)")
+
+
+# La frase que fija el perímetro, no «…perímetro de la misma y aportaciones…»
+# (preámbulo) ni «Dicho perímetro quedará modificado…» (aunque el OCR los estropee).
+PER = re.compile(r"per\S{0,2}metro(?!.{0,25}?(?:m\S{0,2}s\S{0,2}ma|ml\S{0,2}ma|m1sma|mlB|(?-i:ınl)|aport|q\S{0,4}dar))", re.I | re.S)
+
+
+def pdf_texto(url):
+    raw = leer(url) if url and permitido(url) else None
+    if not raw:
+        return ""
+    try:
+        from pypdf import PdfReader
+        return re.sub(r"\s+", " ", " ".join((p.extract_text() or "") for p in PdfReader(io.BytesIO(raw)).pages)).strip()
+    except Exception as e:  # PDF dañado
+        print(f"PDF ilegible {url}: {e}", flush=True)
+        return ""
+
+
+PAGINAS = re.compile(r"/A(\d{5})-(\d{5})\.pdf$")
+
+
+def vecinos(r):
+    """El BOE de 1960-1983 parte el PDF por páginas: a veces el decreto empieza o
+    sigue en la página de al lado, que es el PDF de otra disposición del mismo
+    día. Se buscan en el sumario del día las que tocan a estas páginas."""
+    m = PAGINAS.search(r["pdf"] or "")
+    if not m:
+        return "", ""
+    ini, fin = int(m.group(1)), int(m.group(2))
+    import datetime as dt
+    raw = leer(BOE_API.format(dt.date.fromisoformat(r["fecha"])), aceptar="application/json")
+    if not raw:
+        return "", ""
+    antes, despues = set(), set()
+    for _, i in items_boe(json.loads(raw)):
+        u = i.get("url_pdf")
+        u = u.get("texto", "") if isinstance(u, dict) else (u or "")
+        n = PAGINAS.search(u)
+        if not n or u == r["pdf"]:
+            continue
+        a, b = int(n.group(1)), int(n.group(2))
+        if a <= ini - 1 <= b or b == ini:
+            antes.add(u)
+        if a <= fin + 1 <= b or a == fin:
+            despues.add(u)
+    return (" ".join(pdf_texto(u) for u in sorted(antes)), " ".join(pdf_texto(u) for u in sorted(despues)))
 
 
 def parecido(a, b):
@@ -120,17 +162,18 @@ def segmento_estricto(t, nombre):
     if not buenas:
         return "", "otra zona"
     # La marca buena que va seguida de «perímetro» es el articulado, no el título.
-    for k in buenas:
-        a = marcas[k][0]
-        fin = next((marcas[x][0] for x in range(k + 1, len(marcas)) if marcas[x][1] < 0.8), len(t))
-        seg = t[a:min(fin, a + 5000)]
-        if re.search(r"per\S{0,2}metro", seg[:1500], re.I):
-            return seg, "ok"
+    for alcance in (1500, 5000):
+        for k in buenas:
+            a = marcas[k][0]
+            fin = next((marcas[x][0] for x in range(k + 1, len(marcas)) if marcas[x][1] < 0.8), len(t))
+            seg = t[a:min(fin, a + 5000)]
+            if re.search(PER, seg[:alcance]):
+                return seg, "ok"
     a = marcas[buenas[-1]][0]
     return t[a:a + 3000], "sin perímetro"
 
 
-def segmento(t, nombre):
+def segmento_tolerante(t, nombre):
     """Primero la búsqueda estricta («concentración parcelaria de la zona de
     NOMBRE (»); si falla, una más tolerante con el OCR: «zona de NOMBRE (» sin
     lo de delante y con el nombre parecido; manda la marca más parecida."""
@@ -148,20 +191,55 @@ def segmento(t, nombre):
     umbral = max(0.8, mejor - 0.1)
     buenas = [k for k, (_, r) in enumerate(marcas) if r >= umbral]
     # La marca buena que va seguida de «perímetro» es el articulado, no el título.
-    for k in buenas:
-        a = marcas[k][0]
-        fin = next((marcas[x][0] for x in range(k + 1, len(marcas)) if marcas[x][1] < umbral), len(t))
-        seg = t[a:min(fin, a + 5000)]
-        # «…perímetro de la misma y aportaciones…» es el preámbulo, no el perímetro.
-        if re.search(r"per\S{0,2}metro(?!\s+de\s+la\s+m\S{0,2}s\S{0,2}ma)", seg[:1500], re.I):
-            return seg, "ok"
+    for alcance in (1500, 5000):
+        for k in buenas:
+            a = marcas[k][0]
+            fin = next((marcas[x][0] for x in range(k + 1, len(marcas)) if marcas[x][1] < umbral), len(t))
+            seg = t[a:min(fin, a + 5000)]
+            if re.search(PER, seg[:alcance]):
+                return seg, "ok"
     a = marcas[buenas[-1]][0]
     return t[a:a + 3000], "sin perímetro"
 
 
+def segmento_nombre(t, nombre):
+    """Último recurso con OCR muy estropeado («la ıan? de Almanza (Le6nı»): el
+    nombre de la zona, parecido, seguido de «(Provincia». Se corta en la
+    siguiente marca de otra zona."""
+    n = norm(nombre)
+    tt = t.translate(_SIN_TILDE)
+    otras = [m.start() for m in MARCA.finditer(tt) if parecido(norm(m.group(1)), n) < 0.6]
+    pal = max(re.findall(r"[a-z]{4,}", n) or [""], key=len)
+    if not pal:
+        return "", "sin marca"
+    for m in re.finditer(re.escape(pal), tt.lower()):
+        a = max(0, m.start() - len(nombre))
+        cola = tt[a:m.end() + len(nombre) + 6]
+        k = cola.find("(", m.start() - a)
+        if k < 0:
+            continue
+        trozo = cola[:k]
+        trozo = trozo[max(0, len(trozo) - len(nombre) - 2):]
+        if parecido(norm(trozo), n) < 0.75 or not re.search(r"parc", tt[max(0, a - 200):a], re.I):
+            continue
+        fin = next((o for o in otras if o > m.end()), len(t))
+        seg = t[a:min(fin, a + 5000)]
+        if re.search(PER, seg):
+            return seg, "ok"
+    return "", "sin marca"
+
+
+def segmento(t, nombre):
+    seg, estado = segmento_tolerante(t, nombre)
+    if estado == "ok":
+        return seg, estado
+    seg2, estado2 = segmento_nombre(t, nombre)
+    return (seg2, estado2) if estado2 == "ok" else (seg, estado)
+
+
 def perimetro(seg):
     """La frase del perímetro, sin la descripción de los límites (que nombra a los vecinos)."""
-    m = re.search(r"per\S{0,2}metro(?!\s+de\s+la\s+m\S{0,2}s\S{0,2}ma)", seg, re.I)
+    m = re.search(PER, seg)
     if not m:
         return ""
     p = seg[m.start():m.start() + 1500]
@@ -268,6 +346,11 @@ def lugares(per, nombre_zona, prov, indice, municipios, nombres_prov):
     return out
 
 
+def de_la_zona(lug, nombre):
+    n = norm(nombre)
+    return any(x.get("metodo") == "mismo nombre" or parecido(norm(x.get("nombre", "")), n) >= 0.85 for x in lug)
+
+
 def main():
     limite = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] else None
     municipios, indice = cargar_indice()
@@ -279,12 +362,16 @@ def main():
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     # Textos ya descargados en una ejecución anterior: no se vuelven a pedir.
     cache = {}
+    juntados, juntado = set(), set()  # ya buscada la página de al lado / texto con ella
     previos = SALIDA.replace(".jsonl", "-textos.jsonl.gz")
     if os.path.exists(previos):
         with gzip.open(previos, "rt", encoding="utf-8") as g:
             for linea in g:
                 x = json.loads(linea)
-                cache[x["id"]] = (x.get("url", ""), x["texto"])
+                if len(x["texto"]) >= 300:  # «Texto no disponible» o vacío: se vuelve a pedir
+                    cache[x["id"]] = (x.get("url", ""), x["texto"])
+                    if x.get("vecinos"):
+                        juntado.add(x["id"])
         print(f"Textos ya descargados: {len(cache)}", flush=True)
     nombres = {}
     for (p, clave) in indice:
@@ -297,13 +384,30 @@ def main():
             url, t = cache[r["id"]]
             nombre = re.sub(r"\s*\(.*$", "", ZONA.search(re.sub(r"\s+", " ", sin_tildes(r["titulo"]))).group(1)) if ZONA.search(re.sub(r"\s+", " ", sin_tildes(r["titulo"]))) else r["titulo_zona"]
             seg, estado = segmento(t, nombre)
+            if estado != "ok" and r["boletin"] == "BOE" and (r["id"], r["zona"]) not in juntados:
+                # El decreto puede empezar o seguir en la página de al lado.
+                juntados.add((r["id"], r["zona"]))
+                antes, despues = vecinos(r)
+                if antes or despues:
+                    t2 = f"{antes} {t} {despues}".strip()
+                    seg2, estado2 = segmento(t2, nombre)
+                    if estado2 == "ok":
+                        print(f"   página de al lado: {r['titulo_zona']}", flush=True)
+                        t, seg, estado = t2, seg2, estado2
+                        cache[r["id"]] = (url, t)
+                        juntado.add(r["id"])
             per = perimetro(seg)
             lug = lugares(per, nombre, r["prov"], indice, municipios, nombres[r["prov"]]) if per else []
+            if r["id"] in juntado and estado == "ok" and not de_la_zona(lug, nombre):
+                # Con la página de al lado, el perímetro puede ser del decreto vecino:
+                # solo vale si nombra la propia zona.
+                seg, estado, per, lug = "", "otra zona", "", []
             f.write(json.dumps({"zona": r["zona"], "titulo_zona": r["titulo_zona"], "boletin": r["boletin"],
                                 "id": r["id"], "fecha": r["fecha"], "titulo": r["titulo"], "url": url,
                                 "caracteres": len(t), "estado": estado, "perimetro": per, "lugares": lug},
                                ensure_ascii=False) + "\n")
-            textos.write(json.dumps({"id": r["id"], "url": url, "texto": t}, ensure_ascii=False) + "\n")
+            textos.write(json.dumps({"id": r["id"], "url": url, "texto": t, **({"vecinos": True} if r["id"] in juntado else {})},
+                                    ensure_ascii=False) + "\n")
             f.flush()
             print(f"{n}/{len(disp)} {r['fecha']} {r['titulo_zona']}: {len(t)} car., {estado}, "
                   f"{', '.join(x['nombre'] for x in lug) or '-'}", flush=True)
