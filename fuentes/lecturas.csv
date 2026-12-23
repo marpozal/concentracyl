@@ -1,7 +1,6 @@
 zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034378616,Montecillo-Tallar y Cuesta Morena,05133,,oficial,,https://bocyl.jcyl.es/html/1987/04/22/html/BOCYL-D-22041987-17.do,1987-04-22,«en el término municipal de Monsalupe» (título),
 1207034377716,Pascualcobo,05181,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034437298,AFORADOS DE MONEO,09209,09209001300,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034419990,CEREZO DE RIOTIRÓN,09098,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-43743,1970-07-15,el término municipal del mismo nombre,
 1207034429892,"ESCÓBADOS, LOS",09014,09014000400,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1981-24932,1981-10-26,"Escobados de Arriba, Escobados de Abajo y Villalta",
 1207034429892,"ESCÓBADOS, LOS",09014,09014000300,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1981-24932,1981-10-26,"Escobados de Arriba, Escobados de Abajo y Villalta",
@@ -155,7 +154,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034588415,CARBONERO DE AUSIN,40022,40022000200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-1368,1967-01-31,el término municipal de Carbonero de Ahusín,Municipio desaparecido: hoy pueblo de Armuña (nomenclátor del IGN)
 1207034591595,DEHESA DE CUELLAR,40063,40063000600,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-51611,1969-11-17,Dehesa y parte de Cuéllar,
 1207034591145,El Cubillo,40062,,oficial,,https://bocyl.jcyl.es/html/1989/11/14/html/BOCYL-D-14111989-4.do,1989-11-14,el término municipal de El Cubillo,
-1207034607312,El Temeroso de Otero,40152,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034593820,FUENTE SANTA CRUZ,40082,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-5101,1964-03-03,el término municipal del mismo nombre,
 1207034594811,GALLEGOS DE LA SIERRA,40093,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034599063,MELQUE,40126,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-1369,1967-01-31,el término municipal del mismo nombre,
@@ -250,12 +248,10 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034707535,FUENTELCARNERO,49054,49054000200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1979-15648,1979-06-30,Fuente el Carnero,
 1207034696435,GEMA DEL VINO,49090,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-21936,1967-12-04,el término municipal del mismo nombre,
 1207034704257,GRANUCILLO DE VIDRIALES,49092,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1972-46799,1972-08-24,el término municipal del mismo nombre,
-1207034709108,LOSILLA DE ALBA,49202,49202000100,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1285375280949,La Torre de Aliste (Zamora) - Iniciativa privada,49104,49104000500,oficial,,https://bocyl.jcyl.es/html/2024/03/11/html/BOCYL-D-11032024-38.do,2024-03-11,"«La Torre de Aliste, en el término municipal de Mahide» (título)",
 1207034715611,Las Puentes de Uña Quintana,49225,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1284862029536,Nuez de Aliste (iniciativa privada),49223,49223000200,oficial,,https://bocyl.jcyl.es/html/2021/11/05/html/BOCYL-D-05112021-27.do,2021-11-05,"«en la localidad de Nuez de Aliste, en el término municipal de Trabazos» (título)",
 1207034706132,"PIZUELO,EL-CASTRO-LA ZAMORANA",49119,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1981-19323,1981-08-27,"El Pizuelo, Castro y La Zamorana, de Molacillos",
-1207034710200,ROALES DEL PAN,49178,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034707445,ROSINOS D.L.REQUEJADA Y ANEJOS,49181,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034715341,SANTA CRISTINA DE LA POLVOR II,49200,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034715881,SANTA CRISTINA DE LA POLVOR III,49200,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
@@ -942,8 +938,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034720196,"Asturianos, Entrepeñas, Lagarejos, Cerezal",49017,49017000300,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034720196,"Asturianos, Entrepeñas, Lagarejos, Cerezal",49017,49017000400,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034720196,"Asturianos, Entrepeñas, Lagarejos, Cerezal",49017,49017000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000800,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,49224000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,49224000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
@@ -1778,3 +1772,90 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034621957,VILLANUEVA DE ZAMAJON,42183,42183000700,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-6913,1960-05-12,el perímetro incluye parte de su término,El decreto divide la zona de Tejado en tres subzonas
 1207034622047,ZAMAJON,42183,42183000800,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-6913,1960-05-12,el perímetro incluye parte de su término,El decreto divide la zona de Tejado en tres subzonas
 1207034622697,SEÑUELA,42123,42123000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1960-7930,1960-05-30,el perímetro incluye parte de su término,El decreto divide la zona de Morón de Almazán en dos subzonas
+1207034709918,BARCIAL DEL BARCO,49019,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-20193,1985-09-28,el perímetro es el de su término,
+1207034433695,BARRIOS DE COLINA,09044,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-5139,1984-03-01,el perímetro es el de su término,
+1207034657113,BOROBIA,42039,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20863,1984-09-13,el perímetro es el de su término,
+1207034716241,Carbajales de Alba-Losacino-Manzanal del Barco,49036,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7141,1985-04-26,el perímetro incluye su término,
+1207034716241,Carbajales de Alba-Losacino-Manzanal del Barco,49098,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7141,1985-04-26,el perímetro incluye su término,
+1207034716241,Carbajales de Alba-Losacino-Manzanal del Barco,49111,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7141,1985-04-26,el perímetro incluye su término,
+1207034434782,CARDEÑADIJO,09073,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7138,1985-04-26,el perímetro es el de su término,
+1207034589329,CASTROSERNA DE ABAJO,40049,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20875,1984-09-13,el perímetro es el de su término,
+1207034428612,CUEVAS DE SAN CLEMENTE,09119,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-5140,1984-03-01,el perímetro es el de su término,
+1207034591235,Cuéllar,40063,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-21458,1985-10-17,el perímetro es el de su término,
+1207034434242,HONTORIA DE LA CANTERA,09162,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-12761,1985-07-02,el perímetro es el de su término,
+1207034437658,Ibeas de Juarros,09177,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19495,1985-09-14,el perímetro es el de su término,
+1207034712091,La Bóveda de Toro,49024,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-9501,1985-05-24,el perímetro es el de su término,
+1207034436120,Mamolar,09201,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20860,1984-09-13,el perímetro es el de su término,
+1207034598703,MATA DE CUELLAR,40124,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-25071,1984-11-13,el perímetro es el de su término,
+1207034601922,Orejana,40150,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7299,1985-04-27,el perímetro es el de su término,
+1207034721135,Otero de Bodas - Val de Santa María,49139,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21173,1984-09-14,el perímetro incluye su término,
+1207034721135,Otero de Bodas - Val de Santa María,49139,49139000200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21173,1984-09-14,el perímetro incluye su término,
+1207034433409,PARDILLA,09253,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-12760,1985-07-02,el perímetro es el de su término,
+1207034567918,Peralejos de Arriba,37249,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-2317,1985-02-05,el perímetro es el de su término,
+1207034438387,Rebolledo de la Torre,09306,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-25072,1984-11-13,el perímetro es el de su término,
+1207034710200,ROALES DEL PAN,49178,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-12758,1985-07-02,el perímetro es el de su término,
+1207034605693,Santo Domingo de Pirón,40190,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20876,1984-09-13,el perímetro es el de su término,
+1207034437478,Sargentes de la Lora,09361,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-5141,1984-03-01,el perímetro es el de su término,
+1207034433590,VALDEANDE,09403,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-4201,1984-02-17,el perímetro es el de su término,
+1207034441717,Valles de Palenzuela,09418,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20870,1984-09-13,el perímetro es el de su término,
+1207034431249,VILLAQUIRÁN DE LOS INFANTES,09456,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19490,1985-09-14,el perímetro es el de su término,
+1207034436848,Villasur de Herreros,09463,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20871,1984-09-13,el perímetro es el de su término,
+1207034611606,Zarzuela del Pinar,40234,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-13946,1985-07-10,el perímetro es el de su término,
+1207034716602,Abraveses de Tera-Monte,49117,49117000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-8815,1985-05-14,el perímetro incluye parte de su término,
+1207034380454,Aldealabad del Mirón,05129,05129000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-2312,1985-02-05,el perímetro incluye parte de su término,
+1207034658283,AYLAGAS,42194,42194000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20862,1984-09-13,el perímetro incluye parte de su término,
+1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-19498,1984-08-31,el perímetro incluye parte de su término,
+1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000800,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-19498,1984-08-31,el perímetro incluye parte de su término,
+1207034432329,BARRUELO DE VILLADIEGO,09427,09427000400,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-20194,1985-09-28,el perímetro incluye parte de su término,
+1207034378166,CARPIO MEDIANERO,05903,05903000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-27928,1984-12-21,el perímetro incluye parte de su término,
+1207034662567,Castillejo de San Pedro,42196,42196000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20864,1984-09-13,el perímetro incluye parte de su término,
+1207034588961,Castrillo de Sepúlveda,40195,40195000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21178,1984-09-14,el perímetro incluye parte de su término,
+1207034592800,ESTEBANVELA,40024,40024000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21176,1984-09-14,el perímetro incluye parte de su término,
+1207034662207,Las Fuesas,42060,42060000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20866,1984-09-13,el perímetro incluye parte de su término,
+1207034441627,Peñaranda de Duero,09261,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-4202,1984-02-17,el perímetro incluye parte de su término,
+1207034709468,SANTA COLOMBA DE LAS CARABIAS II,49187,49187000300,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-2318,1985-02-05,el perímetro incluye parte de su término,
+1207034486211,SANTA OLAJA DE LA VARGA,24056,24056000700,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20874,1984-09-13,el perímetro incluye parte de su término,
+1207034568384,"Uces, Las (Valsalabroso)",37340,37340000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19496,1985-09-14,el perímetro incluye parte de su término,
+1207034435184,VADOCONDES II,09400,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7137,1985-04-26,el perímetro incluye parte de su término,
+1207034658103,Valdeavellano de Ucero,42194,42194000300,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20878,1984-09-13,el perímetro incluye parte de su término,
+1207034430522,VILLUSTO,09427,09427003200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20873,1984-09-13,el perímetro incluye parte de su término,
+1207034654670,VILVIESTRE DE LOS NABOS,42160,42160000500,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20872,1984-09-13,el perímetro incluye parte de su término,
+1207034437298,AFORADOS DE MONEO,09209,09209001300,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-9502,1985-05-24,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034439107,Hinojal de Riopisuerga,09088,09088000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19491,1985-09-14,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034709108,LOSILLA DE ALBA,49202,49202000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-12759,1985-07-02,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034430612,SOTOVELLANOS,09373,09373001100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20869,1984-09-13,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034431699,URREZ,09463,09463000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-7139,1985-04-26,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034430342,VILLAESCUSA DEL BUTRÓN,09014,09014001100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-4203,1984-02-17,el perímetro incluye parte de su término,"El decreto habla de su término municipal, que hoy es parte de otro municipio"
+1207034654283,CAÑICERA,42155,42155000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20877,1984-09-13,el perímetro incluye parte de su término,"El decreto declara juntas Tarancueña, Cañicera y Rebollosa de los Escuderos"
+1207034657653,TARANCUEÑA,42155,42155000800,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20877,1984-09-13,el perímetro incluye parte de su término,"El decreto declara juntas Tarancueña, Cañicera y Rebollosa de los Escuderos"
+1207034655337,REBOLLOSA DE LOS ESCUDEROS,42155,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20877,1984-09-13,el perímetro incluye parte de su término,"El decreto declara juntas Tarancueña, Cañicera y Rebollosa de los Escuderos"
+1207034440097,Acedillo-Coculina,09427,09427000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20858,1984-09-13,el perímetro incluye parte de su término,"El decreto declara juntas Acedillo, Bustillo del Páramo, Hormazuela, Coculina, Brulles y Melgosa de Villadiego"
+1207034440097,Acedillo-Coculina,09427,09427000900,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20858,1984-09-13,el perímetro incluye parte de su término,"El decreto declara juntas Acedillo, Bustillo del Páramo, Hormazuela, Coculina, Brulles y Melgosa de Villadiego"
+1207034437028,CUEVAS DE AMAYA,09373,09373000400,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20859,1984-09-13,el perímetro incluye parte de su término,
+1207034437028,CUEVAS DE AMAYA,09373,09373000900,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20859,1984-09-13,el perímetro incluye parte de su término,
+1207034536662,Barrio de San Pedro,34004,34004000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21174,1984-09-14,el perímetro incluye parte de su término,"El decreto nombra también Quintanilla de la Berzosa, que no está en el nomenclátor"
+1207034536662,Barrio de San Pedro,34004,34004000300,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21174,1984-09-14,el perímetro incluye parte de su término,"El decreto nombra también Quintanilla de la Berzosa, que no está en el nomenclátor"
+1207034536662,Barrio de San Pedro,34004,34004000900,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21174,1984-09-14,el perímetro incluye parte de su término,"El decreto nombra también Quintanilla de la Berzosa, que no está en el nomenclátor"
+1207034536662,Barrio de San Pedro,34004,34004002400,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21174,1984-09-14,el perímetro incluye parte de su término,"El decreto nombra también Quintanilla de la Berzosa, que no está en el nomenclátor"
+1207034538338,Quintanaluengos,34056,34056000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21179,1984-09-14,el perímetro incluye parte de su término,
+1207034538338,Quintanaluengos,34056,34056001100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21179,1984-09-14,el perímetro incluye parte de su término,
+1207034538338,Quintanaluengos,34056,34056001500,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21179,1984-09-14,el perímetro incluye parte de su término,
+1207034538338,Quintanaluengos,34056,34056002100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21179,1984-09-14,el perímetro incluye parte de su término,
+1207034659093,Cubilla - Cubillos,42070,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20865,1984-09-13,el perímetro incluye su término,
+1207034659093,Cubilla - Cubillos,42045,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20865,1984-09-13,el perímetro incluye parte de su término,
+1207034658463,Santa Cruz de Yanguas,42166,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20867,1984-09-13,el perímetro incluye su término,
+1207034658463,Santa Cruz de Yanguas,42209,42209000500,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-20867,1984-09-13,el perímetro incluye parte de su término,
+1207034434422,CUBILLO DEL CAMPO,09114,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19493,1985-09-14,el perímetro incluye su término,
+1207034434422,CUBILLO DEL CAMPO,09162,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19493,1985-09-14,el perímetro incluye parte de su término,
+1207034438927,Castrillo de la Reina,09084,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19494,1985-09-14,el perímetro incluye su término,
+1207034438927,Castrillo de la Reina,09154,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19494,1985-09-14,el perímetro incluye parte de su término,
+1207034438927,Castrillo de la Reina,09330,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19494,1985-09-14,el perímetro incluye parte de su término,
+1207034438927,Castrillo de la Reina,09246,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19494,1985-09-14,el perímetro incluye parte de su término,
+1207034438927,Castrillo de la Reina,09225,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19494,1985-09-14,el perímetro incluye parte de su término,
+1207034430432,"AYNOSA, LA",09033,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19489,1985-09-14,el perímetro incluye parte de su término,
+1207034430432,"AYNOSA, LA",09355,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19489,1985-09-14,el perímetro incluye parte de su término,
+1207034430432,"AYNOSA, LA",09103,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1985-19489,1985-09-14,el perímetro incluye parte de su término,
+1207034534934,VILLOTA DEL PARAMO,34245,34245000400,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-2403,1984-01-30,el perímetro incluye parte de su término,
+1207034534934,VILLOTA DEL PARAMO,34245,34245000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-2403,1984-01-30,el perímetro incluye parte de su término,
+1207034534934,VILLOTA DEL PARAMO,34136,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-2403,1984-01-30,el perímetro incluye parte de su término,
+1207034607312,El Temeroso de Otero,40160,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21177,1984-09-14,el perímetro incluye parte de su término,
