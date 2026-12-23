@@ -42,11 +42,62 @@ def quitar_nombres(t):
     return t
 
 
+# Del contexto de las citas del BOE antiguo (OCR en minúsculas, donde un nombre no se
+# distingue de otra palabra) solo se guarda si la página habla de «utilidad pública».
+MARCA = "utilidad publica"
+MINUSCULAS = re.compile(r"\b(?:don|dona|doña|d\.)\s+(?!(?:juan|diego|sancho|gomez|alvaro|guillen|luis|olimpa|mencia|santos|maria)\s*$)[a-záéíóúñ]+.*$")
+
+
+def marca(contexto):
+    return MARCA if MARCA in (contexto or "") else ""
+
+
+# «…se adjudican las obras … a «Fulano y Cía»»: el adjudicatario puede llevar nombre de persona.
+ADJUDICATARIO = re.compile(r"\ba\s+(?:la\s+empresa\s+)?[«\"“][^»\"”]*[»\"”]")
+_ZONA = re.compile(r"\bzonas?\s+(?:de|del|denominada)\s[^,;]{2,90}?\((?:Ávila|Avila|Burgos|León|Leon|Palencia|Salamanca|Segovia|Soria|Valladolid|Zamora)\)", re.I)
+
+
+def titulo_publicable(t):
+    """El título de una disposición sin nadie dentro. Si nombra a un particular o es
+    una notificación, se queda en quién la firma y la zona: el resto no hace falta."""
+    n = quitar_nombres(t or "")
+    if re.search(r"(?i)\badjudica", n):
+        n = ADJUDICATARIO.sub("a [persona]", n)
+    if "[persona]" in n or re.match(r"(?i)\W*notificaci", n):
+        zonas = "; ".join(dict.fromkeys(m.group(0) for m in _ZONA.finditer(n)))
+        n = re.split(r"[,;:]|\sa\s", n, maxsplit=1)[0].strip() + ", a [persona]" + (f", sobre la {zonas}" if zonas else "")
+    return n
+
+
 def sin_firmas(t):
     if not t:
         return t
     m = FIRMAS.search(t)
     return quitar_nombres(t[:m.start()] if m else t)
+
+
+# La fórmula final de un decreto y las firmas, aunque el OCR las traiga con espacios
+# dentro («FR ANCO», «M1nlStro»): se busca sobre el texto sin espacios ni signos.
+CIERRE = re.compile(r"asilod[il1i]sp|d[ao0]d[ao0]en(?:ma|sa|va|la|bar)|mil?novec|dosmil(?!hec)|m[il1]n[il1]?[il1s]?s?tr[oq0]d?e?a?g|pres[a-z]{1,3}[ei]n?tedelaj|"
+                    r"fdo|persona|franc[il1]s|ambrona|garciabaxter|decret[oe0]\d")
+MARGEN = 200  # lo que se conserva tras el último lugar nombrado
+
+
+def solo_perimetro(t, lugares=()):
+    """El texto del perímetro hasta poco después del último lugar que nombra,
+    y siempre antes de la fórmula final del decreto, que lleva las firmas."""
+    if not t:
+        return t
+    fin = max([0] + [t.rfind(x["texto"]) + len(x["texto"]) for x in lugares if x.get("texto") and x["texto"] in t])
+    plano, pos = [], []
+    for i, l in enumerate(t[fin:].lower()):
+        l = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u"}.get(l, l)
+        if l.isascii() and l.isalnum():
+            plano.append(l)
+            pos.append(fin + i)
+    m = CIERRE.search("".join(plano))
+    corte = min(pos[m.start()] if m else len(t), fin + (MARGEN if fin else 2 * MARGEN))
+    return quitar_nombres(t[:corte]).rstrip(" ,.;:-«\"")
 
 
 # Lo que se guarda en el repositorio (que es público). Los textos completos
@@ -62,7 +113,7 @@ def _jsonl(ruta):
         x = json.loads(l)
         antes = json.dumps(x, ensure_ascii=False)
         if "perimetro" in x:
-            x["perimetro"] = sin_firmas(x["perimetro"])
+            x["perimetro"] = solo_perimetro(sin_firmas(x["perimetro"]), x.get("lugares") or ())
         if "titulo" in x:
             x["titulo"] = quitar_nombres(x["titulo"])
         for m in x.get("memorias", []):  # inventario: el principio de cada memoria
@@ -82,9 +133,9 @@ def _csv(ruta):
         campos, filas = r.fieldnames, list(r)
     cambio = False
     for x in filas:
-        for k in ("titulo", "contexto"):
+        for k, limpiar in (("titulo", titulo_publicable), ("contexto", marca), ("zona", lambda z: JEFES.sub("[persona]", MINUSCULAS.sub("[persona]", z)))):
             if x.get(k):
-                n = quitar_nombres(x[k])
+                n = limpiar(x[k])
                 cambio |= n != x[k]
                 x[k] = n
     if cambio:

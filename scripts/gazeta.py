@@ -25,6 +25,9 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from anonimizar import marca  # noqa: E402
+
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CARPETA = os.path.join(RAIZ, "fuentes", "boletines")
 UA = "concentracyl (https://github.com/marpozal/concentracyl)"
@@ -183,7 +186,7 @@ def main():
                         m = re.search(re.escape(nombre), t)
                         ctx = t[max(0, m.start() - 250):m.end() + 60] if m else ""
                         filas.append({"boletin": "BOE", "fecha": d.isoformat(), "pdf": url, "pagina": i,
-                                      "zona": nombre, "provincia": prov, "contexto": ctx})
+                                      "zona": nombre, "provincia": prov, "contexto": marca(ctx)})
             if d.day == 1:
                 print(f"{d:%Y-%m}: {len(filas)} citas de zonas de CyL, {len(fallidos)} días fallidos, {sin_pdf} sin PDF", flush=True)
                 guardar(base, filas, fallidos)

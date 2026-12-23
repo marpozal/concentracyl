@@ -30,6 +30,7 @@ ZONAS = os.path.join(RAIZ, "data", "zonas.json")
 ENTIDADES = os.path.join(RAIZ, "fuentes", "ngmep", "entidades-cyl.csv")
 SALIDA = os.path.join(RAIZ, "data", "vinculos.json")
 INFORME = os.path.join(RAIZ, "fuentes", "ngmep", "informe.md")
+LIMITES = os.path.join(RAIZ, "fuentes", "limites", "municipios.csv")
 # Vínculos revisados a mano: prevalecen sobre el cruce por nombre.
 REVISIONES = os.path.join(RAIZ, "fuentes", "revisiones.csv")
 DECRETOS = os.path.join(RAIZ, "fuentes", "decretos", "decretos.jsonl")
@@ -41,6 +42,9 @@ OTRAS = os.path.join(RAIZ, "fuentes", "decretos", "otras.jsonl")
 MEMORIAS = os.path.join(RAIZ, "fuentes", "decretos", "memorias.jsonl")
 # Segunda lectura de los decretos del BOE con «perímetro» mal leído (scripts/relectura.py).
 RELECTURA = os.path.join(RAIZ, "fuentes", "decretos", "relectura.jsonl")
+# Decretos leídos uno a uno cuando la máquina no los entendió (OCR malo, otro nombre
+# en el boletín, municipio desaparecido). Mandan sobre la lectura automática.
+LECTURAS = os.path.join(RAIZ, "fuentes", "lecturas.csv")
 CLASE = {"otra": 0, "memoria": 1}  # sin clase = decreto con el perímetro, manda
 
 
@@ -51,6 +55,40 @@ def leer_decretos():
             with open(ruta, encoding="utf-8") as f:
                 out += [json.loads(l) for l in f]
     return out
+
+
+def leer_lecturas(municipios, entidades, prov_zona):
+    """fuentes/lecturas.csv → {zona: [enlaces]}. Una zona sin municipio en el
+    fichero ([]) se queda sin vincular: lo que había era de otra zona. Se para si
+    un código no existe o cae en otra provincia sin que la fuente lo respalde."""
+    out = {}
+    if not os.path.exists(LECTURAS):
+        return out
+    with open(LECTURAS, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            lista = out.setdefault(r["zona"], [])
+            if r["zona"] not in prov_zona:
+                raise SystemExit(f"lecturas.csv: zona desconocida {r['zona']}")
+            if not r["codmun"]:
+                continue
+            if r["codmun"] not in municipios or (r["entidad"] and r["entidad"] not in entidades):
+                raise SystemExit(f"lecturas.csv: código desconocido en {r['titulo']}")
+            if r["nivel"] not in ("oficial", "nombre") or (r["nivel"] == "oficial" and not r["fuente"]):
+                raise SystemExit(f"lecturas.csv: nivel o fuente no válidos en {r['titulo']}")
+            if r["codmun"][:2] != prov_zona[r["zona"]] and r["nivel"] != "oficial":
+                raise SystemExit(f"lecturas.csv: otra provincia sin fuente en {r['titulo']}")
+            oficial = r["nivel"] == "oficial"
+            fecha = "-".join(reversed(r["fecha"].split("-")))
+            nota = f"zona según la fuente oficial ({fecha}): {r['lectura']}" if oficial else ""
+            lista.append({
+                "codmun": r["codmun"], "municipio": municipios[r["codmun"]],
+                "entidad": r["entidad"], "entidad_nombre": entidades.get(r["entidad"], ""),
+                "tipo": "Entidad" if r["entidad"] else "Municipio", "texto": "", "nivel": r["nivel"],
+                "alcance": r["alcance"], "fuente": r["fuente"] or FUENTE, "revisado": "",
+                "nota": ". ".join(filter(None, [nota, r["nota"]])),
+            })
+    return out
+
 
 CYL = {"05", "09", "24", "34", "37", "40", "42", "47", "49"}
 TIPOS = {"Municipio", "Entidad singular", "Otras entidades", "Entidad colectiva"}
@@ -256,6 +294,45 @@ def propio_del_nombre(d, enlaces):
                      "metodo": "mismo nombre"}]
 
 
+_ROMANOS = {"II": 2, "III": 3, "IV": 4, "V": 5}
+
+
+def fase_del_nombre(t):
+    """«Aguilafuente II» → 2; «Gordoncillo, 2ª Fase» → 2; «Aguilafuente» → 1. Los
+    sectores y demarcaciones no cuentan: comparten el decreto de su zona."""
+    t = re.sub(r"\(.*?\)", " ", t)
+    t = re.sub(r"(?i)\b(?:sector(?:es)?|demarcaci[oó]n|subzona|s)[\s.\-]*(?:n\.?[ºo°]\s*)?(?:[IVX]+|\d+)(?:\s*(?:y|-)\s*(?:[IVX]+|\d+))*\b", " ", t)
+    m = re.search(r"\b(II|III|IV|V)\b|\b([2-5])(?:\s*\.?\s*[ªºao°]\.?)?(?=\s*(?:fase)?\s*$)", t.strip(), re.I)
+    return 1 if not m else (_ROMANOS[m.group(1).upper()] if m.group(1) else int(m.group(2)))
+
+
+def otra_fase(d, titulo):
+    """¿El decreto es de otra concentración del mismo sitio («Almanza II» para la
+    zona «Almanza», de 1967)? Entonces no prueba nada sobre esta zona."""
+    if d.get("clase") == "memoria":  # sale de la carpeta de la propia zona
+        return False
+    m = re.findall(r"(?i)zonas? (?:de |del )?(.+?)\s*(?:\((?:" + "|".join(["Ávila", "Avila", "Burgos", "Le[oó]n", "Palencia", "Salamanca", "Segovia", "Soria", "Valladolid", "Zamora"]) + r")|$)", d["titulo"])
+    return bool(m) and fase_del_nombre(m[-1]) != fase_del_nombre(titulo)
+
+
+def no_caben(vinculos, datos, holgura=1.15):
+    """Zonas que ocupan más que la suma de sus municipios: falta alguno, o la
+    superficie del portal está mal. Es un aviso para el informe, no corrige nada."""
+    if not os.path.exists(LIMITES):
+        return []
+    with open(LIMITES, encoding="utf-8", newline="") as f:
+        ha = {r["codmun"]: float(r["ha"]) for r in csv.DictReader(f)}
+    c = {k: i for i, k in enumerate(datos["cols"])}
+    out = []
+    for z in datos["zonas"]:
+        muns = {x["codmun"] for x in vinculos.get(z[c["id"]], [])}
+        total = sum(ha.get(m, 0) for m in muns)
+        if muns and all(m in ha for m in muns) and (z[c["sup"]] or 0) > holgura * total:
+            nivel = "oficial" if any(x["nivel"] == "oficial" for x in vinculos[z[c["id"]]]) else "nombre"
+            out.append((z[c["prov"]], z[c["titulo"]], nivel, round(z[c["sup"]]), round(total)))
+    return sorted(out)
+
+
 def sin_art(s):
     """Nombre para comparar: sin tildes, sin artículos ni «(…)»."""
     s = norm(re.sub(r"\(.*?\)", " ", s))
@@ -444,12 +521,13 @@ def main():
     # reciente de cada zona. Sustituye al nombre y al plano; si los contradice,
     # se publica el decreto y la zona queda en «revisar». Solo una revisión a
     # mano con nivel «oficial» (Alberto) prevalece sobre el decreto.
-    oficiales, revisar, linderos, no_oficial = {}, [], [], []
+    oficiales, revisar, linderos, no_oficial, otras_fases = {}, [], [], [], {}
     todos_decretos = leer_decretos()
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
                                        list(csv.DictReader(f)), municipios)
     FASE = {z[datos["cols"].index("id")]: z[datos["cols"].index("fase")] for z in datos["zonas"]}
+    PROV_TITULO = {z[datos["cols"].index("id")]: (z[datos["cols"].index("prov")], z[datos["cols"].index("titulo")]) for z in datos["zonas"]}
     COORD = {}
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
@@ -468,6 +546,9 @@ def main():
             # anterior («Villamañán II» toma el de Villamañán). No vale como «oficial».
             # La memoria sale de la carpeta de la propia zona en transparencia: sí vale.
             if FASE.get(d["zona"], 9) < 3 and d.get("clase") != "memoria":
+                continue
+            if otra_fase(d, d["titulo_zona"]):
+                otras_fases.setdefault(d["zona"], d)
                 continue
             # Un decreto con el perímetro manda sobre otros anuncios (clase «otra»);
             # entre los de la misma clase, el más reciente.
@@ -570,6 +651,20 @@ def main():
     sin = [x for x in sin if x[0] not in revisadas and x[0] not in oficiales]
     ambiguas = [x for x in ambiguas if x[0] not in revisadas and x[0] not in oficiales]
     parciales = [x for x in parciales if x[0] not in revisadas and x[0] not in oficiales]
+    # Lecturas: por encima de lo automático y por debajo de lo que Alberto revisa a mano.
+    lecturas = {k: v for k, v in leer_lecturas(municipios, nombres, {k: v[0] for k, v in PROV_TITULO.items()}).items() if k not in revisadas}
+    for zid, lista in lecturas.items():
+        if lista:
+            vinculos[zid] = lista
+        else:
+            vinculos.pop(zid, None)
+            sin.append((zid, PROV_TITULO[zid][1], PROV_TITULO[zid][0]))
+    leidas = {k for k, v in lecturas.items() if v}
+    revisar = [x for x in revisar if x[0] not in lecturas]
+    no_oficial = [x for x in no_oficial if (x[1], x[0]) not in {PROV_TITULO[k] for k in lecturas}]
+    ambiguas = [x for x in ambiguas if x[0] not in leidas]
+    parciales = [x for x in parciales if x[0] not in leidas]
+    sin = [x for x in sin if x[0] not in leidas]
 
     salida = {
         "nota": "Nivel «oficial»: perímetro del decreto en el BOE o el BOCyL (manda el más reciente). «plano»: planos de la Junta revisados a mano. «nombre»: deducido del nombre, sin confirmar. Lo marcado «revisar» está pendiente de comprobar.",
@@ -590,16 +685,23 @@ def main():
         f.write("# Informe del cruce por nombre\n\n")
         f.write(f"Fuente: {FUENTE}. Zonas: {total}.\n\n")
         f.write("| Resultado | Zonas | % |\n| --- | --- | --- |\n")
-        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, por decreto (oficial)", len(oficiales)),
+        for nombre, n in [("Vinculadas", len(vinculos)), ("  de ellas, por fuente oficial", sum(1 for v in vinculos.values() if any(x["nivel"] == "oficial" for x in v))),
+                          ("    de ellas, leídas una a una (fuentes/lecturas.csv)", sum(1 for k in leidas if vinculos[k][0]["nivel"] == "oficial")),
                           ("    de ellas, a revisar", len(revisar)), ("  de ellas, revisadas a mano", len(set(revisadas) - set(oficiales))), ("  de ellas, con más de un municipio", varios),
                           ("  de ellas, con alguna parte ambigua", len(parciales)),
                           ("Ambiguas (nombre repetido en la provincia)", len(ambiguas)),
                           ("Sin vincular", len(sin))]:
             f.write(f"| {nombre} | {n} | {100 * n / total:.1f} |\n")
-        f.write("\nNivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.\n")
+        f.write("\nNivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/) y lecturas una a una (fuentes/lecturas.csv). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.\n")
         f.write("\n## Linderos y exclusiones descartados\n\nLugares que el decreto nombra como vecinos («al Sur, término de X») o como partes excluidas: no son de la zona.\n\n| Zona | Provincia | Lugar | Frase |\n| --- | --- | --- | --- |\n")
         for t, p, nombre, frase in sorted(linderos, key=lambda x: (x[1], x[0])):
             f.write(f"| {t} | {pn.get(p, p)} | {nombre} | «{frase}» |\n")
+        f.write("\n## Decretos de otra fase, descartados\n\nDecretos de otra concentración del mismo sitio («X II» para la zona «X», o al revés): no prueban nada sobre esta zona.\n\n| Zona | Provincia | Decreto |\n| --- | --- | --- |\n")
+        for d in sorted(otras_fases.values(), key=lambda d: (PROV_TITULO[d["zona"]][0], d["titulo_zona"])):
+            f.write(f"| {d['titulo_zona']} | {pn[PROV_TITULO[d['zona']][0]]} | {d['boletin']} {d['fecha']} |\n")
+        f.write("\n## Zonas que no caben en sus municipios\n\nOcupan más superficie que todos sus municipios juntos: probablemente falta alguno.\n\n| Zona | Provincia | Nivel | Zona (ha) | Municipios (ha) |\n| --- | --- | --- | --- | --- |\n")
+        for p, t, nivel, a, b in no_caben(vinculos, datos):
+            f.write(f"| {t} | {pn[p]} | {nivel} | {a} | {b} |\n")
         f.write("\n## Decretos no usados\n\nSe deja lo deducido del nombre: el decreto leído no es fiable para esta zona.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
         for t, p, m, u in sorted(no_oficial, key=lambda x: (x[1], x[0])):
             f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")

@@ -23,9 +23,6 @@ for u in ["https://www.boe.es/boe/dias/1960/05/30/pdfs/BOE-S-1960-129.pdf",
             f.write(raw); f.flush()
             t = subprocess.run(["pdftotext", "-q", f.name, "-"], capture_output=True, text=True).stdout
         print("bytes", len(raw), "páginas", t.count("\f"), "| concentraci:", len(re.findall(r"(?i)concentraci", t)))
-        print(re.sub(r"\s+", " ", t[:700]))
-        for m in list(re.finditer(r"(?i)parcelaria", t))[:2]:
-            print("--- contexto:", re.sub(r"\s+", " ", t[max(0, m.start() - 300):m.end() + 200]))
     except Exception as e:
         print("error", e)
     time.sleep(3)
