@@ -9,6 +9,7 @@ nombre: probable, no comprobado.
 import csv, difflib, glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vincular import limpiar, norm  # noqa: E402
+from anonimizar import quitar_nombres  # noqa: E402  (ningún nombre de persona en la web)
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PROV = {"avila": "05", "burgos": "09", "leon": "24", "palencia": "34", "salamanca": "37",
@@ -87,8 +88,10 @@ def main():
             continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
             t = re.sub(r"\s+", " ", sin_tildes(r["titulo"]))
-            # Las notificaciones a particulares nombran a personas: no se enlazan.
-            if re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. ", t):
+            # Lo que nombra a personas (notificaciones, recursos, revisiones, adjudicaciones)
+            # no se enlaza: no da información general de la zona (Alberto, 23-12-2026).
+            if (re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. ", t)
+                    or "[persona]" in r["titulo"] or quitar_nombres(r["titulo"]) != r["titulo"]):
                 personas += 1
                 continue
             for nombre, p in ZONA.findall(t):

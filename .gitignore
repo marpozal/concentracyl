@@ -1,0 +1,5 @@
+# Ningún nombre de persona en el repositorio (es público): los textos completos
+# de boletines y memorias se quedan en la máquina que los lee.
+fuentes/decretos/*-textos.jsonl.gz
+fuentes/boletines/*-paginas.jsonl.gz
+scripts/__pycache__/
