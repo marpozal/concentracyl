@@ -45,6 +45,7 @@ RELECTURA = os.path.join(RAIZ, "fuentes", "decretos", "relectura.jsonl")
 # Decretos leídos uno a uno cuando la máquina no los entendió (OCR malo, otro nombre
 # en el boletín, municipio desaparecido). Mandan sobre la lectura automática.
 LECTURAS = os.path.join(RAIZ, "fuentes", "lecturas.csv")
+FINALIZADA = 9  # última fase de data/zonas.json
 CLASE = {"otra": 0, "memoria": 1}  # sin clase = decreto con el perímetro, manda
 
 
@@ -315,6 +316,15 @@ def otra_fase(d, titulo):
     return bool(m) and fase_del_nombre(m[-1]) != fase_del_nombre(titulo)
 
 
+def posterior(d, fase, fin):
+    """¿El decreto es posterior al final de la zona? Una declaración de utilidad
+    pública de 1987 no puede ser la de una concentración terminada en 1964: es la
+    de la segunda, aunque el título no diga «II» («Cigales»)."""
+    if d.get("clase") or fase.get(d["zona"]) != FINALIZADA:
+        return False
+    return bool(fin.get(d["zona"])) and d["fecha"][:7] > fin[d["zona"]][:7]
+
+
 def no_caben(vinculos, datos, holgura=1.15):
     """Zonas que ocupan más que la suma de sus municipios: falta alguno, o la
     superficie del portal está mal. Es un aviso para el informe, no corrige nada."""
@@ -569,6 +579,7 @@ def main():
         antiguos = antiguos_municipios(todos_decretos, {z[datos["cols"].index("id")]: z[datos["cols"].index("prov")] for z in datos["zonas"]},
                                        list(csv.DictReader(f)), municipios)
     FASE = {z[datos["cols"].index("id")]: z[datos["cols"].index("fase")] for z in datos["zonas"]}
+    FIN = {z[datos["cols"].index("id")]: z[datos["cols"].index("fecha")] for z in datos["zonas"]}
     PROV_TITULO = {z[datos["cols"].index("id")]: (z[datos["cols"].index("prov")], z[datos["cols"].index("titulo")]) for z in datos["zonas"]}
     COORD = {}
     with open(ENTIDADES, encoding="utf-8", newline="") as f:
@@ -589,7 +600,7 @@ def main():
             # La memoria sale de la carpeta de la propia zona en transparencia: sí vale.
             if FASE.get(d["zona"], 9) < 3 and d.get("clase") != "memoria":
                 continue
-            if otra_fase(d, d["titulo_zona"]):
+            if otra_fase(d, d["titulo_zona"]) or posterior(d, FASE, FIN):
                 otras_fases.setdefault(d["zona"], d)
                 continue
             # Un decreto con el perímetro manda sobre otros anuncios (clase «otra»);
@@ -740,7 +751,7 @@ def main():
         f.write("\n## Linderos y exclusiones descartados\n\nLugares que el decreto nombra como vecinos («al Sur, término de X») o como partes excluidas: no son de la zona.\n\n| Zona | Provincia | Lugar | Frase |\n| --- | --- | --- | --- |\n")
         for t, p, nombre, frase in sorted(linderos, key=lambda x: (x[1], x[0])):
             f.write(f"| {t} | {pn.get(p, p)} | {nombre} | «{frase}» |\n")
-        f.write("\n## Decretos de otra fase, descartados\n\nDecretos de otra concentración del mismo sitio («X II» para la zona «X», o al revés): no prueban nada sobre esta zona.\n\n| Zona | Provincia | Decreto |\n| --- | --- | --- |\n")
+        f.write("\n## Decretos de otra fase, descartados\n\nDecretos de otra concentración del mismo sitio («X II» para la zona «X», o al revés, y los posteriores al final de la zona): no prueban nada sobre esta zona.\n\n| Zona | Provincia | Decreto |\n| --- | --- | --- |\n")
         for d in sorted(otras_fases.values(), key=lambda d: (PROV_TITULO[d["zona"]][0], d["titulo_zona"])):
             f.write(f"| {d['titulo_zona']} | {pn[PROV_TITULO[d['zona']][0]]} | {d['boletin']} {d['fecha']} |\n")
         f.write("\n## Zonas que no caben en sus municipios\n\nOcupan más superficie que todos sus municipios juntos: probablemente falta alguno.\n\n| Zona | Provincia | Nivel | Zona (ha) | Municipios (ha) |\n| --- | --- | --- | --- | --- |\n")

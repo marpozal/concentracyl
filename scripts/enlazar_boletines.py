@@ -3,7 +3,8 @@
 
 Empareja por el nombre de la zona que da el título de cada disposición,
 «zona de X (Provincia)», con el título de la zona en el portal. Primero por
-nombre exacto; si no hay, sin «II», «secano», etc. Es un emparejamiento por
+nombre exacto; si no hay, sin «II», «secano», etc.; y si tampoco, sin el artículo
+(«ANTIGUA,LA» es «La Antigua»). Es un emparejamiento por
 nombre: probable, no comprobado.
 """
 import csv, difflib, glob, json, os, re, sys, unicodedata
@@ -14,7 +15,7 @@ from anonimizar import quitar_nombres  # noqa: E402  (ningún nombre de persona 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PROV = {"avila": "05", "burgos": "09", "leon": "24", "palencia": "34", "salamanca": "37",
         "segovia": "40", "soria": "42", "valladolid": "47", "zamora": "49"}
-ZONA = re.compile(r"zona (?:de concentracion parcelaria )?(?:de |del |denominada )?(.+?)\s*\((" + "|".join(PROV) + r")\)")
+ZONA = re.compile(r"zona (?:de concentracion parcelaria )?(?:de |del |denominada )?(.+?)\s*\((?:[^()]*[,\-] ?)?(" + "|".join(PROV) + r")\)")
 
 
 def sin_tildes(s):
@@ -29,6 +30,13 @@ def clave(s):
     s = limpiar(re.sub(r"\(.*?\)", "", s))
     s = re.sub(r"^(?:la|el|los|las)\s+|\s+(?:la|el|los|las)$", "", s)
     return re.sub(r"[^a-z]", "", s)
+
+
+def numeros(s):
+    """Números de fase, sector o demarcación: sin artículo solo se empareja si coinciden
+    («Páramo Bajo Sector II» no es «Páramo Bajo Demarcación 6»)."""
+    romanos = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6}
+    return sorted(romanos.get(x) or int(x) for x in re.findall(r"\b(?:[iv]+|\d{1,2})\b", sin_tildes(s)) if x in romanos or x.isdigit())
 
 
 def citas_gazeta(d, c):
@@ -74,11 +82,13 @@ def citas_gazeta(d, c):
 def main():
     d = json.load(open(os.path.join(RAIZ, "data", "zonas.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(d["cols"])}
-    exacto, limpio = {}, {}
+    exacto, limpio, sin_articulo, nums = {}, {}, {}, {}
     for z in d["zonas"]:
         p, t = z[c["prov"]], z[c["titulo"]]
         exacto.setdefault((p, norm(re.sub(r"\((?:" + "|".join(PROV) + r")\)", "", sin_tildes(t)))), []).append(z[c["id"]])
         limpio.setdefault((p, limpiar(t)), []).append(z[c["id"]])
+        nums[z[c["id"]]] = numeros(t)
+        sin_articulo.setdefault((p, clave(t), str(numeros(t))), []).append(z[c["id"]])
     out, vistos, personas, dudosos = {}, set(), 0, 0
     gazeta = citas_gazeta(d, c)
     for zid, v in gazeta.items():
@@ -97,7 +107,9 @@ def main():
             for nombre, p in ZONA.findall(t):
                 ids = exacto.get((PROV[p], norm(nombre)))
                 if not ids:
-                    ids = limpio.get((PROV[p], limpiar(nombre))) or []
+                    ids = limpio.get((PROV[p], limpiar(nombre))) or sin_articulo.get((PROV[p], clave(nombre), str(numeros(nombre)))) or []
+                    n = numeros(nombre)
+                    ids = [i for i in ids if not (n and nums[i] and n != nums[i])]
                     if len(ids) > 1:  # «Zazuar - Regadío» podría ser Zazuar, Zazuar II o III: no se adivina
                         dudosos += 1
                         continue
