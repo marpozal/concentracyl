@@ -5,11 +5,11 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 3171 | 99.3 |
-|   de ellas, por fuente oficial | 2652 | 83.1 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1040 | 32.6 |
+|   de ellas, por fuente oficial | 2674 | 83.8 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1062 | 33.3 |
 |     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 251 | 7.9 |
+|   de ellas, con más de un municipio | 252 | 7.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
 | Sin vincular | 19 | 0.6 |
@@ -171,7 +171,6 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Valdelagua del Cerro | Soria | oficial | 560 | 485 |
 | Amusquillo II | Valladolid | nombre | 1963 | 1591 |
 | MORALEJA DEL VINO | Zamora | nombre | 4793 | 1949 |
-| VILLANUEVA DEL CAMPO | Zamora | nombre | 4665 | 4009 |
 
 ## Pueblos del título sin enlazar
 
@@ -180,7 +179,6 @@ El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene.
 | Zona | Provincia | Parte del título | Pueblos cercanos |
 | --- | --- | --- | --- |
 | Duruelo (Blascomillán) y Montechico (Mancera de Arriba) | Ávila | Duruelo | El Convento de Duruelo |
-| ALDEA DEL PUENTE LA-VILLAMOND. | León | VILLAMOND. | Villamondrín de Rueda |
 | CAMPONARAYA-LAS CHANAS | León | LAS CHANAS | La Chana |
 | Canal de Villadangos - Canal de Velilla de la Reina | León | Canal de Villadangos | Villadangos del Páramo |
 | La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
