@@ -5,11 +5,11 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 3170 | 99.3 |
-|   de ellas, por fuente oficial | 1994 | 62.5 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 374 | 11.7 |
+|   de ellas, por fuente oficial | 2443 | 76.5 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 821 | 25.7 |
 |     de ellas, a revisar | 0 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 224 | 7.0 |
+|   de ellas, con más de un municipio | 245 | 7.7 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
 | Sin vincular | 20 | 0.6 |
@@ -144,7 +144,7 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Zona | Provincia | Nivel | Zona (ha) | Municipios (ha) |
 | --- | --- | --- | --- | --- |
 | BLASCONUÑO DE MATACABRAS | Ávila | oficial | 1996 | 1299 |
-| FUENTE EL SAUZ | Ávila | nombre | 1291 | 981 |
+| FUENTE EL SAUZ | Ávila | oficial | 1291 | 981 |
 | MADRIGAL DEL MONTE | Burgos | oficial | 4917 | 2688 |
 | TORRECILLA DEL MONTE | Burgos | oficial | 1790 | 1493 |
 | Margen Izquierda del Porma (Sectores III y IV) | León | oficial | 4194 | 2477 |
@@ -154,7 +154,7 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Zona Regable Páramo Bajo Demarcación 3 | León | oficial | 4989 | 3841 |
 | MAZUECOS DE VALDEGINATE | Palencia | oficial | 2285 | 1856 |
 | Martiago | Salamanca | oficial | 6290 | 4736 |
-| ALDEALCORVO | Segovia | nombre | 1128 | 608 |
+| ALDEALCORVO | Segovia | oficial | 1128 | 608 |
 | Valdelagua del Cerro | Soria | oficial | 560 | 485 |
 | Amusquillo II | Valladolid | nombre | 1963 | 1591 |
 | MORALEJA DEL VINO | Zamora | nombre | 4793 | 1949 |
@@ -186,18 +186,10 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 
 | Zona | Provincia | Motivo | Decreto |
 | --- | --- | --- | --- |
-| TIÑOSILLOS | Ávila | el decreto no nombra el municipio que da nombre a la zona: El Bohodón, Pedro-Rodríguez, San Vicente de Arévalo, Nava de Arévalo | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-38268 |
 | CUBILLEJO | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
-| LORILLA | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1973/11/15/pdfs/A22115-22115.pdf |
 | CEREZALES DEL CONDADO | León | solo nombres leídos con OCR aproximado | https://bocyl.jcyl.es/html/2006/11/16/html/BOCYL-D-16112006-62.do |
-| CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
 | Peralejos de Abajo II | Salamanca | el decreto no nombra el municipio que da nombre a la zona: Vitigudino | https://bocyl.jcyl.es/html/2002/09/19/html/BOCYL-D-19092002-12.do |
-| AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
-| LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
 | Las Fraguas II (Soria) - Iniciativa Privada | Soria | solo nombres leídos con OCR aproximado | https://transparencia.jcyl.es/concentracionparcelaria/soria/las_fraguas_2_privada/etp/Fragua2_ETP_MEM_1_Memoria.pdf |
-| CORESES | Zamora | el decreto no nombra el municipio que da nombre a la zona: Zamora | https://www.boe.es/boe/dias/1975/05/31/pdfs/A11596-11596.pdf |
-| Peleagonzalo | Zamora | el decreto no nombra el municipio que da nombre a la zona: Toro | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-53868 |
-| SAN ESTEBAN DEL MOLAR | Zamora | el decreto no nombra el municipio que da nombre a la zona: Castrogonzalo, Fuentes de Ropel, Villalobos | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-47086 |
 | SANTIBAÑEZ DE TERA-MONTE | Zamora | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
 
 ## Decretos a revisar
