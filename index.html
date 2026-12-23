@@ -298,7 +298,7 @@ button,input,select{font:inherit;color:inherit}
 <section class="wrap sec" id="municipios">
   <div class="shead"><h2>Mapa de municipios</h2><div><label class="lbl" for="mmProv">Provincia</label><select id="mmProv"><option value="">Castilla y León</option></select></div></div>
   <p style="margin:6px 0 0;color:var(--mute)">Cada municipio, según cómo se sabe que le afectan sus zonas. Pasa el ratón para ver el dato y púlsalo para abrir su ficha. Toca un color de la leyenda para resaltar solo esos municipios.</p>
-  <div class="card mmcard"><div class="mm" id="mm" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas."><p class="cap" id="mmMsg">Cargando el mapa…</p></div>
+  <div class="card mmcard"><div class="mmwrap" id="mmWrap"><div class="mmctl" role="group" aria-label="Zoom del mapa"><button type="button" id="mmIn" aria-label="Ampliar" title="Ampliar">+</button><button type="button" id="mmOut" aria-label="Reducir" title="Reducir">−</button><button type="button" id="mmReset" aria-label="Ver el mapa entero" title="Ver el mapa entero">⟲</button><button type="button" id="mmFs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><span id="mmPct" aria-live="polite">100 %</span></div><div class="mmhint" id="mmHint" hidden></div><div class="mm" id="mm" tabindex="0" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas. Teclas: más y menos para ampliar, flechas para moverse, cero para volver."><p class="cap" id="mmMsg">Cargando el mapa…</p></div></div>
   <div class="mmleg" id="mmLeg" role="group" aria-label="Resaltar municipios"></div>
   <p class="cap" id="mmNote" style="margin:8px 0 0"></p></div>
 </section>
@@ -427,6 +427,12 @@ button,input,select{font:inherit;color:inherit}
 .mm{position:relative;aspect-ratio:640/510;max-height:78vh;margin:0 auto}.mm svg{position:absolute;inset:0;width:100%;height:100%}
 .mm .mu{stroke:#fff;stroke-width:.25;cursor:pointer;transition:opacity .2s}.mm .mu.off{opacity:.18}.mm .mu.com{stroke:#2F4C80;stroke-width:.6}.mm .mu.com.off{opacity:.5}.mm .mu.nz{cursor:default}
 .mm .pb{fill:none;stroke:#2B2A26;stroke-width:.9;stroke-linejoin:round;pointer-events:none}.mm .mh{fill:none;stroke:var(--ink);stroke-width:1.4;pointer-events:none}
+.mmwrap{position:relative}.mm{touch-action:pan-y}.mmwrap.zoomed .mm{touch-action:none;cursor:grab}.mmwrap.drag .mm{cursor:grabbing}.mm:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.mm .mu,.mm .pb,.mm .mh{vector-effect:non-scaling-stroke}.mm .pb{stroke-width:1.3}.mm .mh{stroke-width:2}.mm .mu{stroke-width:.4}.mm .mu.com{stroke-width:.8}
+.mmctl{position:absolute;top:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:4px;align-items:center}.mmctl button{width:36px;height:36px;font:600 18px/1 inherit;background:#FBF8F0;color:var(--ink);border:1px solid #CFC5AA;border-radius:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.mmctl button:disabled{opacity:.4;cursor:default}.mmctl button:focus-visible{outline:2px solid var(--ink)}
+#mmPct{font-size:11px;color:var(--mute);background:rgba(251,248,240,.85);padding:1px 4px;border-radius:3px}
+.mmhint{position:absolute;inset:auto 0 12px;margin:auto;width:max-content;max-width:90%;z-index:5;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 12px;border-radius:4px;pointer-events:none}
+.mmwrap.fs{position:fixed;inset:0;z-index:2500;background:#FBF8F0;padding:8px}.mmwrap.fs .mm{width:100%;height:100%;max-height:none;aspect-ratio:auto}html.mmfsOn{overflow:hidden}
 .mmleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mmleg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;background:none;border:1px solid #D8CFB8;border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .mmleg button[aria-pressed="true"]{border-color:var(--ink);background:#F3EEE2}.mmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}.mmleg b{font-weight:600}
 .niv{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -969,17 +975,73 @@ function renderMunMap() {
   $('mmLeg').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; mmSel = mmSel === b.dataset.c ? '' : b.dataset.c; mmPaint(); };
   const tot = Object.keys(REVM).length;
   $('mmNote').innerHTML = `«Confirmados»: todas sus zonas aparecen en el BOE, el BOCyL o los planos. «En parte»: alguna zona solo se ha deducido del nombre. «Deducidos»: ninguna está confirmada todavía. ${tot ? fmt(tot) + ' municipios tienen alguna zona pendiente de comprobar porque las fuentes no coinciden. ' : ''}En azul rayado, terrenos que comparten varios municipios (no son zonas de concentración); no se cuentan como municipios. Límites municipales: IGN, Unidades Administrativas (CC BY 4.0).`;
+  if (!MM.zi) { MM.zi = 1; mmInitZoom(); }
   mmZoom();
 }
 function mmPaint() {
   $('mm').querySelectorAll('.mu').forEach((p) => p.classList.toggle('off', !!mmSel && MM.cl[p.dataset.m] !== mmSel));
   $('mmLeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === mmSel)));
 }
+let MMV = null, MMB = null;
+function mmSvg() { return $('mm').querySelector('svg'); }
+function mmSet(v) {
+  const B = MMB, minW = B.w / 20; let { x, y, w, h } = v;
+  if (w > B.w) { const k = B.w / w; w *= k; h *= k; } if (w < minW) { const k = minW / w; w *= k; h *= k; }
+  const cx = Math.min(B.x + B.w, Math.max(B.x, x + w / 2)), cy = Math.min(B.y + B.h, Math.max(B.y, y + h / 2));
+  MMV = { x: cx - w / 2, y: cy - h / 2, w, h };
+  const s = mmSvg(); if (!s) return; s.setAttribute('viewBox', `${MMV.x} ${MMV.y} ${MMV.w} ${MMV.h}`);
+  const z = B.w / MMV.w; $('mmWrap').classList.toggle('zoomed', z > 1.01);
+  $('mmPct').textContent = Math.round(z * 100) + ' %'; $('mmOut').disabled = z <= 1.01; $('mmIn').disabled = MMV.w <= minW * 1.01;
+}
+function mmPt(cx, cy) { const s = mmSvg(), p = s.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(s.getScreenCTM().inverse()); }
+function mmZoomAt(f, px, py) { const v = MMV; if (px == null) { px = v.x + v.w / 2; py = v.y + v.h / 2; } mmSet({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }); }
 function mmZoom() {
-  const svg = $('mm').querySelector('svg'); if (!svg) return;
-  if (!mmProv) { svg.setAttribute('viewBox', `0 0 ${MM.g.w} ${MM.g.h}`); return; }
-  const b = svg.querySelectorAll('.pb')[MM.g.provincias.findIndex((p) => p.id === mmProv)].getBBox(), m = 6;
-  svg.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`);
+  const svg = mmSvg(); if (!svg) return;
+  if (!mmProv) MMB = { x: 0, y: 0, w: MM.g.w, h: MM.g.h };
+  else { const b = svg.querySelectorAll('.pb')[MM.g.provincias.findIndex((p) => p.id === mmProv)].getBBox(), m = 6; MMB = { x: b.x - m, y: b.y - m, w: b.width + 2 * m, h: b.height + 2 * m }; }
+  mmSet({ ...MMB });
+}
+function mmFs(on) {
+  const w = $('mmWrap'); on = on == null ? !w.classList.contains('fs') : on;
+  w.classList.toggle('fs', on); document.documentElement.classList.toggle('mmfsOn', on);
+  $('mmFs').textContent = on ? '✕' : '⛶'; $('mmFs').setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa'); $('mmFs').title = $('mmFs').getAttribute('aria-label');
+  requestAnimationFrame(() => mmSet(MMV));
+}
+function mmInitZoom() {
+  const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false, hintT = 0;
+  const hint = (t) => { const h = $('mmHint'); h.textContent = t; h.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => (h.hidden = true), 1400); };
+  $('mmIn').onclick = () => mmZoomAt(1.6); $('mmOut').onclick = () => mmZoomAt(1 / 1.6); $('mmReset').onclick = () => mmSet({ ...MMB }); $('mmFs').onclick = () => mmFs();
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fs')) mmFs(false); });
+  mm.addEventListener('wheel', (e) => {
+    if (!(e.ctrlKey || e.metaKey || wrap.classList.contains('fs'))) { hint(/Mac/.test(navigator.platform) ? 'Usa ⌘ + rueda para ampliar el mapa' : 'Usa Ctrl + rueda para ampliar el mapa'); return; }
+    e.preventDefault(); const p = mmPt(e.clientX, e.clientY); mmZoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), p.x, p.y);
+  }, { passive: false });
+  mm.addEventListener('pointerdown', (e) => {
+    P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (P.size === 2) { const [a, b] = [...P.values()]; drag = { pinch: Math.hypot(a.x - b.x, a.y - b.y), v: { ...MMV }, c: mmPt((a.x + b.x) / 2, (a.y + b.y) / 2) }; }
+    else if (P.size === 1) drag = { x: e.clientX, y: e.clientY, v: { ...MMV }, m: mmSvg().getScreenCTM().a };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!P.has(e.pointerId) || !drag) return; P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (P.size === 2 && drag.pinch) { const [a, b] = [...P.values()], f = Math.hypot(a.x - b.x, a.y - b.y) / drag.pinch, v = drag.v, c = drag.c;
+      mmSet({ x: c.x - (c.x - v.x) / f, y: c.y - (c.y - v.y) / f, w: v.w / f, h: v.h / f }); moved = true; e.preventDefault(); return; }
+    if (P.size !== 1 || drag.pinch) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    if (e.pointerType !== 'mouse' && !wrap.classList.contains('zoomed')) return;
+    moved = true; $('ctip').hidden = true; wrap.classList.add('drag');
+    mmSet({ ...drag.v, x: drag.v.x - dx / drag.m, y: drag.v.y - dy / drag.m });
+  });
+  const up = (e) => { P.delete(e.pointerId); if (P.size < 2 && drag && drag.pinch) drag = null; if (!P.size) { drag = null; wrap.classList.remove('drag'); } };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  mm.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  mm.addEventListener('keydown', (e) => {
+    const k = e.key, st = MMV.w * 0.15;
+    if (k === '+' || k === '=') mmZoomAt(1.4); else if (k === '-' || k === '_') mmZoomAt(1 / 1.4); else if (k === '0') mmSet({ ...MMB });
+    else if (k === 'ArrowLeft') mmSet({ ...MMV, x: MMV.x - st }); else if (k === 'ArrowRight') mmSet({ ...MMV, x: MMV.x + st });
+    else if (k === 'ArrowUp') mmSet({ ...MMV, y: MMV.y - st }); else if (k === 'ArrowDown') mmSet({ ...MMV, y: MMV.y + st }); else return;
+    e.preventDefault();
+  });
 }
 (() => { const el = $('municipios'); if (!el) return;
   const go = () => { if (S.zs && S.zs.length) initMunMap(); else setTimeout(go, 300); };
