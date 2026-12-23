@@ -4,15 +4,15 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 3170 | 99.3 |
-|   de ellas, por fuente oficial | 2443 | 76.5 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 821 | 25.7 |
-|     de ellas, a revisar | 0 | 0.0 |
+| Vinculadas | 3171 | 99.3 |
+|   de ellas, por fuente oficial | 2579 | 80.8 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 967 | 30.3 |
+|     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 245 | 7.7 |
+|   de ellas, con más de un municipio | 248 | 7.8 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
-| Sin vincular | 20 | 0.6 |
+| Sin vincular | 19 | 0.6 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/) y lecturas una a una (fuentes/lecturas.csv). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -62,7 +62,7 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 
 ## Decretos de otra fase, descartados
 
-Decretos de otra concentración del mismo sitio («X II» para la zona «X», o al revés): no prueban nada sobre esta zona.
+Decretos de otra concentración del mismo sitio («X II» para la zona «X», o al revés, y los posteriores al final de la zona): no prueban nada sobre esta zona.
 
 | Zona | Provincia | Decreto |
 | --- | --- | --- |
@@ -78,11 +78,13 @@ Decretos de otra concentración del mismo sitio («X II» para la zona «X», o 
 | VALLE DE VALDEBEZANA III | Burgos | BOCyL 1989-11-06 |
 | Valle de Tobalina II | Burgos | BOCyL 2025-03-31 |
 | Valle de Valdebezana II | Burgos | BOE 1976-09-03 |
+| ZAZUAR | Burgos | BOCyL 1987-10-16 |
 | ZAZUAR II | Burgos | BOCyL 1987-10-16 |
 | ALCOBA DE LA RIBERA | León | BOCyL 1999-04-13 |
 | ALMANZA | León | BOCyL 2021-08-02 |
 | ARENILLAS DE VALDERADUEY | León | BOCyL 1999-04-13 |
 | Arenillas de Valderaduey II | León | BOE 1964-03-11 |
+| Cimanes de la Vega (Secano) | León | BOE 1972-04-18 |
 | GORDONCILLO | León | BOCyL 1990-11-27 |
 | GRAJAL DE CAMPOS | León | BOCyL 1990-11-27 |
 | GUSENDOS DE LOS OTEROS | León | BOCyL 1995-03-01 |
@@ -91,11 +93,13 @@ Decretos de otra concentración del mismo sitio («X II» para la zona «X», o 
 | Pajares de los Oteros II | León | BOE 1965-04-26 |
 | QUINTANA DEL CASTILLO | León | BOCyL 1991-05-16 |
 | VALDERAS | León | BOCyL 1990-11-27 |
+| AGUILAR DE CAMPOO (Vega de Villallano) | Palencia | BOCyL 2003-06-13 |
 | Aguilar de Campoo 2ª Fase | Palencia | BOCyL 2003-06-13 |
 | Ampudia II | Palencia | BOE 1962-08-10 |
 | Becerril del Carpio II | Palencia | BOE 1964-06-22 |
 | Espinosa de Villagonzalo II | Palencia | BOE 1966-10-26 |
 | Hontoria de Cerrato II | Palencia | BOE 1961-12-14 |
+| LOMAS (Secano) | Palencia | BOE 1965-10-21 |
 | Lantadilla II | Palencia | BOE 1966-07-05 |
 | OSORNILLO | Palencia | BOCyL 2020-10-13 |
 | Osornillo II | Palencia | BOE 1966-07-22 |
@@ -107,7 +111,9 @@ Decretos de otra concentración del mismo sitio («X II» para la zona «X», o 
 | ARMUÑA II | Segovia | BOE 1965-03-22 |
 | Aguilafuente II | Segovia | BOE 1965-04-26 |
 | Castro de Fuentidueña II | Segovia | BOE 1977-01-26 |
+| Escalona del Prado | Segovia | BOCyL 1986-07-16 |
 | Escalona del Prado II | Segovia | BOCyL 1986-07-16 |
+| GOMEZSERRACIN | Segovia | BOCyL 2019-09-23 |
 | Labajos II | Segovia | BOE 1969-06-03 |
 | MIGUEL IBAÑEZ | Segovia | BOCyL 1990-09-12 |
 | MIGUEL IBAÑEZ II | Segovia | BOE 1965-11-17 |
@@ -117,21 +123,28 @@ Decretos de otra concentración del mismo sitio («X II» para la zona «X», o 
 | ALCUBILLA DE AVELLANEDA | Soria | BOCyL 2013-09-11 |
 | Alcubilla de Avellaneda II | Soria | BOE 1969-01-14 |
 | Bocigas de Perales | Soria | BOCyL 2026-03-02 |
+| CANOS | Soria | BOE 1966-10-10 |
 | HINOJOSA DEL CAMPO | Soria | BOCyL 2003-03-18 |
 | LAS FRAGUAS | Soria | BOCyL 2026-03-02 |
 | Maján | Soria | BOCyL 2025-06-23 |
 | VALDESPINA II | Soria | BOE 1966-11-22 |
 | CASTRONUÑO | Valladolid | BOCyL 2022-11-28 |
 | CASTRONUÑO (Regadio) | Valladolid | BOCyL 2022-11-28 |
+| CIGALES | Valladolid | BOCyL 1987-01-05 |
 | Castronuño II | Valladolid | BOE 1966-09-13 |
 | Cigales II | Valladolid | BOCyL 1987-01-05 |
 | Pollos II | Valladolid | BOE 1969-04-15 |
 | SAN ROMAN DE HORNIJA | Valladolid | BOCyL 2019-03-18 |
+| ALCUBILLA DE NOGALES | Zamora | BOE 1966-07-05 |
+| ARCOS DE LA POLVOROSA | Zamora | BOE 1980-10-11 |
 | AYOO DE VIDRIALES | Zamora | BOCyL 1997-03-12 |
+| CAMARZANA DE TERA | Zamora | BOCyL 1988-05-18 |
 | COOMONTE | Zamora | BOCyL 1989-01-09 |
 | COOMONTE II | Zamora | BOE 1965-04-26 |
 | Fuente Encalada | Zamora | BOCyL 1990-07-11 |
 | Fuente Encalada II | Zamora | BOE 1964-01-15 |
+| Micereces de Tera | Zamora | BOCyL 1988-05-23 |
+| PELEAS DE ARRIBA | Zamora | BOE 1972-04-18 |
 | POBLADURA DEL VALLE | Zamora | BOCyL 1990-06-05 |
 | POZOANTIGUO | Zamora | BOCyL 1991-06-19 |
 | SANTA COLOMBA DE LAS CARABIAS II | Zamora | BOE 1968-01-15 |
@@ -167,6 +180,7 @@ El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene.
 | Zona | Provincia | Parte del título | Pueblos cercanos |
 | --- | --- | --- | --- |
 | Duruelo (Blascomillán) y Montechico (Mancera de Arriba) | Ávila | Duruelo | El Convento de Duruelo |
+| ALDEA DEL PUENTE LA-VILLAMOND. | León | VILLAMOND. | Villamondrín de Rueda |
 | CAMPONARAYA-LAS CHANAS | León | LAS CHANAS | La Chana |
 | Canal de Villadangos - Canal de Velilla de la Reina | León | Canal de Villadangos | Villadangos del Páramo |
 | La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
@@ -198,6 +212,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 
 | Zona | Provincia | Motivo | Decreto |
 | --- | --- | --- | --- |
+| Micereces de Tera | Zamora | nombre leído con OCR: Mlcereces de Tera | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6271 |
 
 ## Ambiguas
 
@@ -232,7 +247,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona Regable Páramo Alto Demarcación 3 | León |
 | Zona Regable Páramo Bajo Demarcación 8 | León |
 | Zona regable del río Valdavia | Palencia |
-| Baldío de la Jara y el Moral | Salamanca |
 | La Irbienza | Segovia |
 | Canal de Almazán Demarcación 1 | Soria |
 | Canal de Almazán Demarcación 2 | Soria |
