@@ -298,7 +298,7 @@ button,input,select{font:inherit;color:inherit}
 <section class="wrap sec" id="municipios">
   <div class="shead"><h2>Mapa de municipios</h2><div><label class="lbl" for="mmProv">Provincia</label><select id="mmProv"><option value="">Castilla y León</option></select></div></div>
   <p style="margin:6px 0 0;color:var(--mute)">Cada municipio, según cómo se sabe que le afectan sus zonas. Pasa el ratón para ver el dato y púlsalo para abrir su ficha. Amplía con la rueda del ratón, pellizcando en el móvil o con los botones, y arrastra para moverte. Toca un color de la leyenda para resaltar solo esos municipios.</p>
-  <div class="card mmcard"><div class="mmwrap" id="mmWrap"><div class="mmctl" role="group" aria-label="Zoom del mapa"><button type="button" id="mmIn" aria-label="Ampliar" title="Ampliar">+</button><button type="button" id="mmOut" aria-label="Reducir" title="Reducir">−</button><button type="button" id="mmReset" aria-label="Ver el mapa entero" title="Ver el mapa entero">⟲</button><button type="button" id="mmFs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><span id="mmPct" aria-live="polite">100 %</span></div><div class="mm" id="mm" tabindex="0" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas. Teclas: más y menos para ampliar, flechas para moverse, cero para volver."><p class="cap" id="mmMsg">Cargando el mapa…</p></div></div>
+  <div class="card mmcard"><div class="mmwrap" id="mmWrap"><div class="mmctl" role="group" aria-label="Zoom del mapa"><button type="button" id="mmIn" aria-label="Ampliar" title="Ampliar">+</button><button type="button" id="mmOut" aria-label="Reducir" title="Reducir">−</button><button type="button" id="mmReset" aria-label="Ver el mapa entero" title="Ver el mapa entero">⟲</button><button type="button" id="mmFs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><span id="mmPct" aria-live="polite">100 %</span></div><div class="mmbase" id="mmBase" role="group" aria-label="Fondo del mapa"><button type="button" data-b="dib" aria-pressed="true">Dibujo</button><button type="button" data-b="sat" aria-pressed="false">Satélite</button><button type="button" data-b="topo" aria-pressed="false">Topográfico</button></div><p class="mmatr" id="mmAtr" aria-live="polite" hidden></p><div class="mm" id="mm" tabindex="0" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas. Teclas: más y menos para ampliar, flechas para moverse, cero para volver."><p class="cap" id="mmMsg">Cargando el mapa…</p></div></div>
   <div class="mmleg" id="mmLeg" role="group" aria-label="Resaltar municipios"></div>
   <p class="cap" id="mmNote" style="margin:8px 0 0"></p></div>
 </section>
@@ -390,7 +390,7 @@ button,input,select{font:inherit;color:inherit}
 <div id="informe" aria-hidden="true"></div>
 
 <footer class="wrap" style="padding-top:28px;padding-bottom:48px;font-size:13px;color:var(--mute);display:grid;gap:8px">
-  <p class="pielogo" style="margin:0"><svg viewBox="-4 -4 248 200" aria-hidden="true" focusable="false"><use href="#logoCyL"></use></svg><span>Proyecto independiente con datos abiertos de la Junta de Castilla y León. No es una web oficial. Sin cookies ni analítica, y sin cargar nada de servidores de terceros.</span></p>
+  <p class="pielogo" style="margin:0"><svg viewBox="-4 -4 248 200" aria-hidden="true" focusable="false"><use href="#logoCyL"></use></svg><span>Proyecto independiente con datos abiertos de la Junta de Castilla y León. No es una web oficial. Sin cookies ni analítica. Solo si eliges las vistas Satélite o Topográfico del mapa de municipios, tu navegador pide esas imágenes al Instituto Geográfico Nacional.</span></p>
   <p style="margin:0">Fuentes: <a href="https://analisis.datosabiertos.jcyl.es/explore/assets/concentracion-parcelaria/">Concentración Parcelaria</a> y <a href="https://analisis.datosabiertos.jcyl.es/explore/dataset/limites-municipales-de-castilla-y-leon-recintos/">Límites municipales</a>, unidos por provincia (Junta de Castilla y León, CC BY 4.0).</p>
 </footer>
 
@@ -432,6 +432,10 @@ button,input,select{font:inherit;color:inherit}
 .mmctl{position:absolute;top:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:4px;align-items:center}.mmctl button{width:36px;height:36px;font:600 18px/1 inherit;background:#FBF8F0;color:var(--ink);border:1px solid #CFC5AA;border-radius:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.mmctl button:disabled{opacity:.4;cursor:default}.mmctl button:focus-visible{outline:2px solid var(--ink)}
 #mmPct{font-size:11px;color:var(--mute);background:rgba(251,248,240,.85);padding:1px 4px;border-radius:3px}
 .mmwrap.fs{position:fixed;inset:0;z-index:950;background:#FBF8F0;padding:8px}.mmwrap.fs .mm{width:100%;height:100%;max-height:none;aspect-ratio:auto}html.mmfsOn{overflow:hidden}
+.mmbase{position:absolute;top:8px;left:8px;z-index:5;display:flex;border:1px solid #CFC5AA;border-radius:6px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}.mmbase button{height:36px;padding:0 11px;font:600 13px/1 inherit;font-family:inherit;background:#FBF8F0;color:var(--ink);border:0;cursor:pointer}.mmbase button+button{border-left:1px solid #CFC5AA}.mmbase button[aria-pressed="true"]{background:var(--olive);color:#fff}.mmbase button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
+.mmatr{position:absolute;left:8px;bottom:8px;z-index:5;margin:0;font-size:11px;line-height:1.4;color:var(--ink);background:rgba(251,248,240,.88);padding:2px 6px;border-radius:3px;max-width:75%;pointer-events:none}
+.mm .mt{pointer-events:none}.mm.foto{overflow:hidden}.mm.foto .mu{fill-opacity:.62;stroke-width:.3}.mm.foto .mu.nz:not(.com){fill-opacity:0}.mm.foto .pb{stroke-width:2}.mm.sat .pb,.mm.sat .mh{stroke:#fff}.mm.topo .mu{stroke:#6B6455}.mm.foto .mu.com{fill-opacity:.8}.mm.foto.cerca .mu{fill-opacity:.24;stroke-width:1.6}.mm.foto.cerca .mu.nz:not(.com){fill-opacity:0}.mm.foto.muycerca .mu:not(.com){fill-opacity:0}.mm.topo.cerca .mu{stroke:#3A2A5E;stroke-width:2.4}.mm.foto .mu.off{opacity:.12}
+@media (max-width:700px){.mmwrap:not(.fs) .mm{margin-top:0}.mmwrap:not(.fs){padding-top:46px}.mmwrap:not(.fs) .mmbase{top:0;left:0}.mmwrap:not(.fs) .mmctl{top:46px}}
 .mmleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mmleg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;background:none;border:1px solid #D8CFB8;border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .mmleg button[aria-pressed="true"]{border-color:var(--ink);background:#F3EEE2}.mmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}.mmleg b{font-weight:600}
 .niv{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -954,7 +958,7 @@ function initMunMap() {
 }
 function renderMunMap() {
   const g = MM.g;
-  $('mm').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}" role="img"><defs><pattern id="mmCom" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#A9BCE0"></rect><line x1="0" y1="0" x2="0" y2="3" stroke="#2F4C80" stroke-width="1.4"></line></pattern></defs><g class="mf">${MM.mun.map((m) => `<path class="mu${MM.cl[m.id] === 'sin' ? ' nz' : MM.cl[m.id] === 'com' ? ' nz com' : ''}" d="${m.d}" fill="${MM.cl[m.id] === 'com' ? 'url(#mmCom)' : MMC[MM.cl[m.id]][1]}" data-m="${m.id}"></path>`).join('')}</g>${g.provincias.map((p) => `<path class="pb" d="${p.d}"></path>`).join('')}<path class="mh" d=""></path></svg>`;
+  $('mm').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}" role="img"><defs><pattern id="mmCom" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#A9BCE0"></rect><line x1="0" y1="0" x2="0" y2="3" stroke="#2F4C80" stroke-width="1.4"></line></pattern></defs><g class="mt"></g><g class="mf">${MM.mun.map((m) => `<path class="mu${MM.cl[m.id] === 'sin' ? ' nz' : MM.cl[m.id] === 'com' ? ' nz com' : ''}" d="${m.d}" fill="${MM.cl[m.id] === 'com' ? 'url(#mmCom)' : MMC[MM.cl[m.id]][1]}" data-m="${m.id}"></path>`).join('')}</g>${g.provincias.map((p) => `<path class="pb" d="${p.d}"></path>`).join('')}<path class="mh" d=""></path></svg>`;
   const svg = $('mm').querySelector('svg'), mh = svg.querySelector('.mh'), tip = $('ctip');
   svg.addEventListener('pointermove', (e) => { if (tip.hidden) return; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px'; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 18 : e.clientY - h - 12) + 'px'; });
   svg.addEventListener('mouseover', (e) => {
@@ -981,16 +985,69 @@ function mmPaint() {
   $('mm').querySelectorAll('.mu').forEach((p) => p.classList.toggle('off', !!mmSel && MM.cl[p.dataset.m] !== mmSel));
   $('mmLeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === mmSel)));
 }
+/* Fondos del IGN (satélite y topográfico): se piden solo al elegirlos. El mapa es un
+   dibujo en grados (x = longitud, y = latitud); cada tesela se coloca entre sus propias
+   latitudes, así que coincide con los límites sin cambiar de motor de mapa.
+   Constantes de la proyección de scripts/limites.py. */
+const MME = 161.72194, MMK = Math.cos(41.7 * Math.PI / 180), MMLON = -7.0761875, MMLAT = 43.237477;
+const MMT = {
+  sat: { s: 'pnoa-ma', l: 'OI.OrthoimageCoverage', max: 19, nitidez: 1.6, a: 'Imagen: PNOA © Instituto Geográfico Nacional' },
+  topo: { s: 'mapa-raster', l: 'MTN', max: 18, nitidez: 0.5, a: 'Mapa: MTN © Instituto Geográfico Nacional' },
+};
+const MMPXMAX = 256 * 2 ** 18 / (360 * MMK * MME); // acercamiento máximo sobre imagen: nivel 18 del IGN, como en Balsas de Riego CyL
+let mmBase = 'dib', mmT = 0, mmFallos = 0, mmTurno = 0, mmPoda = () => {};
+const mmTes = new Map();
+const mmUrl = (b, z, x, y) => `https://www.ign.es/wmts/${MMT[b].s}?layer=${MMT[b].l}&style=default&tilematrixset=GoogleMapsCompatible&Service=WMTS&Request=GetTile&Version=1.0.0&Format=image/jpeg&TileMatrix=${z}&TileCol=${x}&TileRow=${y}`;
+const mmNivel = (z) => z;
+const mmTx = (px, z) => (px / (MMK * MME) + MMLON + 180) / 360 * 2 ** z;
+const mmTy = (py, z) => { const f = (MMLAT - py / MME) * Math.PI / 180; return (1 - Math.asinh(Math.tan(f)) / Math.PI) / 2 * 2 ** z; };
+const mmPx = (x, z) => (x / 2 ** z * 360 - 180 - MMLON) * MMK * MME;
+const mmPy = (y, z) => (MMLAT - Math.atan(Math.sinh(Math.PI * (1 - 2 * y / 2 ** z))) * 180 / Math.PI) * MME;
+function mmElige(b) {
+  if (b === mmBase) return;
+  mmBase = b; mmFallos = 0; mmTes.clear(); const g = $('mm').querySelector('.mt'); if (g) g.replaceChildren();
+  $('mmBase').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.b === b)));
+  $('mm').classList.toggle('foto', b !== 'dib'); $('mm').classList.toggle('sat', b === 'sat'); $('mm').classList.toggle('topo', b === 'topo'); if (b === 'dib') $('mm').classList.remove('cerca', 'muycerca');
+  $('mmAtr').hidden = b === 'dib'; $('mmAtr').textContent = b === 'dib' ? '' : MMT[b].a;
+  if (MMV) mmSet({ ...MMV });
+}
+function mmFondo() { clearTimeout(mmT); if (mmBase !== 'dib') mmT = setTimeout(mmTeselas, 90); }
+function mmTeselas() {
+  const s = mmSvg(); if (!s || mmBase === 'dib') return;
+  const r = $('mm').getBoundingClientRect(), a = s.getScreenCTM().a; if (!r.width || !a) return;
+  const p = mmPt(r.left, r.top), q = mmPt(r.right, r.bottom), b = mmBase;
+  const A = { x: Math.max(p.x, -500), y: Math.max(p.y, -500) }, Z = { x: Math.min(q.x, MM.g.w + 500), y: Math.min(q.y, MM.g.h + 500) };
+  // «escala» es el nivel del IGN que corresponde al encuadre. En pantallas de alta densidad se
+  // piden niveles más finos (menos en el topográfico, donde los rótulos saldrían diminutos).
+  // El 0,35 evita estirar la imagen en los zooms intermedios de la rueda y el pellizco.
+  const escala = Math.log2(360 * MMK * MME * a / 256), ideal = escala + Math.min(MMT[b].nitidez, Math.log2(devicePixelRatio) + 0.35);
+  const z = mmNivel(Math.max(6, Math.min(MMT[b].max, Math.round(ideal))), A, Z);
+  $('mm').classList.toggle('cerca', escala > 11); $('mm').classList.toggle('muycerca', escala > 12.5);
+  if (mmFallos < 4) $('mmAtr').textContent = MMT[b].a + (escala > 13.5 ? '. Límites municipales aproximados (unos 60 m)' : '');
+  const g = s.querySelector('.mt'), pide = new Set(), n = 2 / a, turno = ++mmTurno;
+  // Las teselas del encuadre anterior se quitan cuando han llegado todas las del actual
+  const poda = () => { if (turno === mmTurno && [...pide].every((k) => !mmTes.has(k) || mmTes.get(k).lista)) mmTes.forEach((im, k) => { if (!pide.has(k)) { im.remove(); mmTes.delete(k); } }); };
+  for (let y = Math.floor(mmTy(A.y, z)); y <= Math.floor(mmTy(Z.y, z)); y++) for (let x = Math.floor(mmTx(A.x, z)); x <= Math.floor(mmTx(Z.x, z)); x++) {
+    const k = z + '/' + x + '/' + y; pide.add(k); if (mmTes.has(k)) { g.append(mmTes.get(k)); continue; }
+    const im = document.createElementNS('http://www.w3.org/2000/svg', 'image'), x0 = mmPx(x, z), y0 = mmPy(y, z);
+    for (const [c, v] of Object.entries({ x: x0, y: y0, width: mmPx(x + 1, z) - x0 + n / 4, height: mmPy(y + 1, z) - y0 + n / 4, preserveAspectRatio: 'none' })) im.setAttribute(c, v);
+    im.onload = () => { im.lista = true; mmPoda(); };
+    im.onerror = () => { im.remove(); if (mmTes.get(k) === im) mmTes.delete(k); if (b === mmBase && ++mmFallos === 4) $('mmAtr').textContent = 'El servidor del IGN no responde ahora mismo. Vuelve a «Dibujo» o prueba más tarde.'; mmPoda(); };
+    im.setAttribute('href', mmUrl(b, z, x, y)); mmTes.set(k, im); g.append(im);
+  }
+  mmPoda = poda; poda();
+}
 let MMV = null, MMB = null;
 function mmSvg() { return $('mm').querySelector('svg'); }
 function mmSet(v) {
-  const B = MMB, minW = B.w / 20; let { x, y, w, h } = v;
+  const B = MMB, minW = mmBase === 'dib' ? B.w / 20 : Math.min(B.w / 20, Math.min($('mm').clientWidth, $('mm').clientHeight * B.w / B.h) / MMPXMAX); let { x, y, w, h } = v;
   if (w > B.w) { const k = B.w / w; w *= k; h *= k; } if (w < minW) { const k = minW / w; w *= k; h *= k; }
   const cx = Math.min(B.x + B.w, Math.max(B.x, x + w / 2)), cy = Math.min(B.y + B.h, Math.max(B.y, y + h / 2));
   MMV = { x: cx - w / 2, y: cy - h / 2, w, h };
   const s = mmSvg(); if (!s) return; s.setAttribute('viewBox', `${MMV.x} ${MMV.y} ${MMV.w} ${MMV.h}`);
   const z = B.w / MMV.w; $('mmWrap').classList.toggle('zoomed', z > 1.01);
-  $('mmPct').textContent = Math.round(z * 100) + ' %'; $('mmOut').disabled = z <= 1.01; $('mmIn').disabled = MMV.w <= minW * 1.01;
+  $('mmPct').textContent = z < 20.5 ? Math.round(z * 100) + ' %' : '× ' + Math.round(z); $('mmOut').disabled = z <= 1.01; $('mmIn').disabled = MMV.w <= minW * 1.01;
+  mmFondo();
 }
 function mmPt(cx, cy) { const s = mmSvg(), p = s.createSVGPoint(); p.x = cx; p.y = cy; return p.matrixTransform(s.getScreenCTM().inverse()); }
 function mmZoomAt(f, px, py) { const v = MMV; if (px == null) { px = v.x + v.w / 2; py = v.y + v.h / 2; } mmSet({ x: px - (px - v.x) / f, y: py - (py - v.y) / f, w: v.w / f, h: v.h / f }); }
@@ -1010,7 +1067,9 @@ function mmFs(on) {
 }
 function mmInitZoom() {
   const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false;
-  $('mmIn').onclick = () => mmZoomAt(1.6); $('mmOut').onclick = () => mmZoomAt(1 / 1.6); $('mmReset').onclick = () => mmSet({ ...MMB }); $('mmFs').onclick = () => mmFs();
+  $('mmBase').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) mmElige(b.dataset.b); };
+  window.addEventListener('resize', mmFondo);
+  const paso = () => (mmBase === 'dib' ? 1.6 : 2); $('mmIn').onclick = () => mmZoomAt(paso()); $('mmOut').onclick = () => mmZoomAt(1 / paso()); $('mmReset').onclick = () => mmSet({ ...MMB }); $('mmFs').onclick = () => mmFs();
   // Escape cierra primero la ficha o la comparación abiertas encima del mapa y, después, la pantalla completa
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fs') && !$('drawer').classList.contains('open') && $('modal').hidden) mmFs(false); }, true);
   // La rueda amplía sin Ctrl, salvo si la página venía desplazándose al llegar
