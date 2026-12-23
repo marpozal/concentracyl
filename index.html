@@ -956,7 +956,7 @@ function renderMunMap() {
     const p = e.target.closest('[data-m]'); if (!p) return; mh.setAttribute('d', p.getAttribute('d'));
     const m = MM.mun.find((x) => x.id === p.dataset.m), l = LUGK['m' + m.id];
     let t = `<b>${esc(m.nombre)}</b><br>`;
-    if (m.id.startsWith('53')) t += 'Territorio compartido entre municipios';
+    if (m.id.startsWith('53')) t += 'Terreno que comparten varios municipios (no es una zona de concentración)';
     else if (!l) t += 'Ninguna zona relacionada';
     else { const d = l.zs.filter((x) => x.nivel === 'nombre').length, r = REVM[m.id] ? REVM[m.id].size : 0;
       t += `${l.zs.length} ${l.zs.length === 1 ? 'zona' : 'zonas'}: ${l.zs.length - d} ${l.zs.length - d === 1 ? 'confirmada' : 'confirmadas'}, ${d} ${d === 1 ? 'deducida' : 'deducidas'}${r ? `<br>${r} pendiente${r === 1 ? '' : 's'} de comprobar` : ''}`; }
@@ -965,10 +965,10 @@ function renderMunMap() {
   svg.addEventListener('mouseleave', () => { tip.hidden = true; mh.setAttribute('d', ''); });
   svg.addEventListener('click', (e) => { const p = e.target.closest('[data-m]'); if (p && LUGK['m' + p.dataset.m]) { tip.hidden = true; openLugar('m' + p.dataset.m, true); } });
   const n = {}; Object.values(MM.cl).forEach((c) => (n[c] = (n[c] || 0) + 1)); 
-  $('mmLeg').innerHTML = Object.entries(MMC).map(([k, [t, col, d]]) => `<button type="button" data-c="${k}" aria-pressed="${mmSel === k}" title="${esc(d)}"><i style="background:${col}"></i>${esc(t)} <b>${fmt(n[k] || 0)}</b></button>`).join('') + `<span class="cap" style="align-self:center"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:repeating-linear-gradient(45deg,#A9BCE0 0 2px,#2F4C80 2px 3.5px)"></i> Territorios compartidos entre municipios (${fmt(n.com || 0)}), fuera del recuento</span>`;
+  $('mmLeg').innerHTML = Object.entries(MMC).map(([k, [t, col, d]]) => `<button type="button" data-c="${k}" aria-pressed="${mmSel === k}" title="${esc(d)}"><i style="background:${col}"></i>${esc(t)} <b>${fmt(n[k] || 0)}</b></button>`).join('') + `<span class="cap" style="align-self:center"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:repeating-linear-gradient(45deg,#A9BCE0 0 2px,#2F4C80 2px 3.5px)"></i> Terrenos que comparten varios municipios (no son zonas de concentración). Son ${fmt(n.com || 0)} y no cuentan como municipios</span>`;
   $('mmLeg').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; mmSel = mmSel === b.dataset.c ? '' : b.dataset.c; mmPaint(); };
   const tot = Object.keys(REVM).length;
-  $('mmNote').innerHTML = `«Confirmados»: todas sus zonas aparecen en el BOE, el BOCyL o los planos. «En parte»: alguna zona solo se ha deducido del nombre. «Deducidos»: ninguna está confirmada todavía. ${tot ? fmt(tot) + ' municipios tienen alguna zona pendiente de comprobar porque las fuentes no coinciden. ' : ''}Los territorios compartidos entre varios municipios (rayados en azul) no son municipios y no se cuentan. Límites municipales: IGN, Unidades Administrativas (CC BY 4.0).`;
+  $('mmNote').innerHTML = `«Confirmados»: todas sus zonas aparecen en el BOE, el BOCyL o los planos. «En parte»: alguna zona solo se ha deducido del nombre. «Deducidos»: ninguna está confirmada todavía. ${tot ? fmt(tot) + ' municipios tienen alguna zona pendiente de comprobar porque las fuentes no coinciden. ' : ''}En azul rayado, terrenos que comparten varios municipios (no son zonas de concentración); no se cuentan como municipios. Límites municipales: IGN, Unidades Administrativas (CC BY 4.0).`;
   mmZoom();
 }
 function mmPaint() {
