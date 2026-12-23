@@ -5,11 +5,11 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 3170 | 99.3 |
-|   de ellas, por fuente oficial | 1946 | 61.0 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 316 | 9.9 |
+|   de ellas, por fuente oficial | 1994 | 62.5 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 374 | 11.7 |
 |     de ellas, a revisar | 0 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 184 | 5.8 |
+|   de ellas, con más de un municipio | 224 | 7.0 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
 | Sin vincular | 20 | 0.6 |
@@ -144,48 +144,41 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Zona | Provincia | Nivel | Zona (ha) | Municipios (ha) |
 | --- | --- | --- | --- | --- |
 | BLASCONUÑO DE MATACABRAS | Ávila | oficial | 1996 | 1299 |
-| ESPINOSA DE LOS CABALLEROS | Ávila | nombre | 2247 | 1940 |
 | FUENTE EL SAUZ | Ávila | nombre | 1291 | 981 |
-| GOTARRENDURA | Ávila | oficial | 1307 | 1063 |
-| Narros-Muñomer-Albornos | Ávila | nombre | 2965 | 1710 |
-| POYALES DEL HOYO-VEGA | Ávila | nombre | 536 | 338 |
-| POZANCO-STO. DOMINGO DE POSADAS | Ávila | nombre | 1797 | 1107 |
-| SALOBRAL | Ávila | nombre | 881 | 755 |
 | MADRIGAL DEL MONTE | Burgos | oficial | 4917 | 2688 |
 | TORRECILLA DEL MONTE | Burgos | oficial | 1790 | 1493 |
-| VILLAFRUELA | Burgos | oficial | 6124 | 5201 |
-| ALGADEFE-TORAL (Regadio) | León | nombre | 2001 | 1533 |
 | Margen Izquierda del Porma (Sectores III y IV) | León | oficial | 4194 | 2477 |
-| POBLADURA DE PELAYO G.-ZUARES | León | nombre | 2952 | 2017 |
-| Payuelos 09. Joarilla-Izagre | León | nombre | 6507 | 4423 |
-| SANTOVENIA DE LA VALDONCINA-VALVERDE | León | nombre | 4983 | 3027 |
-| Valencia-Villafer | León | nombre | 7893 | 5342 |
 | Zona Regable Páramo Alto Demarcación 1 | León | oficial | 5666 | 3841 |
 | Zona Regable Páramo Alto Demarcación 2 | León | oficial | 5736 | 3284 |
 | Zona Regable Páramo Bajo Demarcación 2 | León | oficial | 7641 | 5780 |
 | Zona Regable Páramo Bajo Demarcación 3 | León | oficial | 4989 | 3841 |
-| Amayuelas de Arriba y de Abajo | Palencia | nombre | 1659 | 1017 |
 | MAZUECOS DE VALDEGINATE | Palencia | oficial | 2285 | 1856 |
-| PEDROSA DE LA VEGA | Palencia | oficial | 2565 | 2106 |
-| Villarmentero de Campos-Villacieco-Revenga-Población | Palencia | nombre | 7547 | 768 |
-| Zona regable de los Canales de Palenzuela y Quintana del Puente | Palencia | nombre | 1632 | 1167 |
-| Canal de Villagonzalo | Salamanca | nombre | 4527 | 2556 |
 | Martiago | Salamanca | oficial | 6290 | 4736 |
 | ALDEALCORVO | Segovia | nombre | 1128 | 608 |
 | Valdelagua del Cerro | Soria | oficial | 560 | 485 |
 | Amusquillo II | Valladolid | nombre | 1963 | 1591 |
-| ROBLADILLO-VILLAN D.TORDESILLA | Valladolid | nombre | 1560 | 884 |
-| VALLE DE VALCORBA | Valladolid | nombre | 5426 | 2417 |
-| ALMENDRA-CAMPILLO-VALDEPERDIC. | Zamora | nombre | 4513 | 2274 |
-| ANDAVIAS | Zamora | nombre | 2736 | 2313 |
-| CASASECA-PONTEROS-CAZURRA | Zamora | nombre | 2750 | 839 |
 | MORALEJA DEL VINO | Zamora | nombre | 4793 | 1949 |
-| PEGO,EL | Zamora | nombre | 4800 | 2681 |
-| Pobladura II-Torre del Valle-Paladinos-San Román del Valle | Zamora | nombre | 2934 | 2327 |
-| Regadío de Toro | Zamora | oficial | 2505 | 1329 |
 | VILLANUEVA DEL CAMPO | Zamora | nombre | 4665 | 4009 |
-| VILLAVENDIMIO | Zamora | oficial | 1990 | 1562 |
-| Villamayor de Campos | Zamora | oficial | 4777 | 2632 |
+
+## Pueblos del título sin enlazar
+
+El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene. Puede ser un paraje del mismo nombre.
+
+| Zona | Provincia | Parte del título | Pueblos cercanos |
+| --- | --- | --- | --- |
+| Duruelo (Blascomillán) y Montechico (Mancera de Arriba) | Ávila | Duruelo | El Convento de Duruelo |
+| CAMPONARAYA-LAS CHANAS | León | LAS CHANAS | La Chana |
+| Canal de Villadangos - Canal de Velilla de la Reina | León | Canal de Villadangos | Villadangos del Páramo |
+| La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
+| Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique | León | Castrotierra | Castrotierra de Valmadrigal |
+| Zona regable de la margen izquierda del Porma-Sectores II y III | León | Zona regable de la margen izquierda del Porma | Santibáñez de Porma, Santa Olaja de Porma |
+| CALVARRASA-PELABRAVO | Salamanca | CALVARRASA | Calvarrasa de Abajo, Calvarrasa de Arriba |
+| Monte Viejo y Coto Minero | Salamanca | Monte Viejo | Castillejo de Martín Viejo |
+| Canal de Ines-Dem 2. Aldea de San Esteban y Soto de San Esteban | Soria | Canal de Ines | Inés |
+| Canal de Ines-Demarcación 1. Atauta- San Esteban de Gormaz | Soria | Canal de Ines | Inés |
+| El Salcedo y La Veguilla | Soria | El Salcedo | Santa Cruz de la Salceda |
+| Payuelos 10. Mayorga-Melgar | Valladolid | Melgar | Melgar de Abajo, Melgar de Arriba |
+| PIZUELO,EL-CASTRO-LA ZAMORANA | Zamora | CASTRO | Piedrahita de Castro, San Cebrián de Castro, Castronuevo |
 
 ## Decretos no usados
 
@@ -199,7 +192,6 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | CEREZALES DEL CONDADO | León | solo nombres leídos con OCR aproximado | https://bocyl.jcyl.es/html/2006/11/16/html/BOCYL-D-16112006-62.do |
 | CORDOVILLA LA REAL | Palencia | el decreto no nombra el municipio que da nombre a la zona: Torquemada | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-47861 |
 | Peralejos de Abajo II | Salamanca | el decreto no nombra el municipio que da nombre a la zona: Vitigudino | https://bocyl.jcyl.es/html/2002/09/19/html/BOCYL-D-19092002-12.do |
-| BOCEGUILLAS-ALDEANUEVA | Segovia | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1964-23401 |
 | AGUILERA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-41692 |
 | LUBIA | Soria | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1974/05/30/pdfs/A11122-11123.pdf |
 | Las Fraguas II (Soria) - Iniciativa Privada | Soria | solo nombres leídos con OCR aproximado | https://transparencia.jcyl.es/concentracionparcelaria/soria/las_fraguas_2_privada/etp/Fragua2_ETP_MEM_1_Memoria.pdf |
