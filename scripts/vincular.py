@@ -333,6 +333,48 @@ def no_caben(vinculos, datos, holgura=1.15):
     return sorted(out)
 
 
+# Palabras de un título que no son nombre de pueblo aunque haya un lugar que se llame igual.
+_NO_LUGAR = set("santa santo valle monte sierra alto alta bajo baja arriba abajo zona zonas regable regadio secano sector sectores "
+                "demarcacion canal canales margen izquierda derecha fase vega campos campo otros fusionadas consolidacion mejora "
+                "payuelos castilleria castillo torre puente villa iniciativa privada actualmente incluida anejo anejos nuevo nueva".split())
+
+
+def pueblos_sin_enlazar(vinculos, datos, filas, radio=20):
+    """Partes del título que nombran un pueblo cercano que la zona no tiene enlazado
+    («Algadefe-Toral» solo con Algadefe). Es un aviso: puede ser un paraje del mismo
+    nombre, así que no enlaza nada."""
+    c = {k: i for i, k in enumerate(datos["cols"])}
+    por_cod, por_palabra = {}, {}
+    for r in filas:
+        por_cod.setdefault(r["codine"], r)
+        for w in set(norm(r["nombre"]).split()):
+            if len(w) > 3 and w not in _NO_LUGAR:
+                por_palabra.setdefault(w[:5], []).append((w, r))
+    out = []
+    for z in datos["zonas"]:
+        lista = vinculos.get(z[c["id"]]) or []
+        partes = re.split(r"\s*[-–—/,;+]\s*|\s+[yY]\s+|\d\.\s+", re.sub(r"\(.*?\)", " ", z[c["titulo"]]))
+        if not lista or len(partes) < 2:
+            continue
+        puestos = [norm(n) for x in lista for n in (x["municipio"], x["entidad_nombre"]) if n]
+        palabras = {w[:4] for n in puestos for w in n.split()}
+        origen = [por_cod.get(x["entidad"] or x["codmun"] + "000000") for x in lista]
+        for parte in partes:
+            clave = [w for w in norm(parte.replace(".", " ")).split() if len(w) > 3 and w not in _NO_LUGAR]
+            if not clave or any(w[:4] in palabras for w in clave):
+                continue
+            cerca = {}
+            for w, r in por_palabra.get(clave[0][:5], []):
+                if not w.startswith(clave[0][:max(5, len(clave[0]) - 1)]):
+                    continue
+                d = min((km(o, r) for o in origen if o), default=0)
+                if d <= radio:
+                    cerca[r["nombre"]] = min(d, cerca.get(r["nombre"], radio))
+            if cerca:
+                out.append((z[c["prov"]], z[c["titulo"]], parte.strip(), sorted(cerca, key=cerca.get)[:3]))
+    return sorted(out)
+
+
 def sin_art(s):
     """Nombre para comparar: sin tildes, sin artículos ni «(…)»."""
     s = norm(re.sub(r"\(.*?\)", " ", s))
@@ -681,6 +723,8 @@ def main():
     pn = {"05": "Ávila", "09": "Burgos", "24": "León", "34": "Palencia", "37": "Salamanca",
           "40": "Segovia", "42": "Soria", "47": "Valladolid", "49": "Zamora"}
     varios = sum(1 for v in vinculos.values() if len({x["codmun"] for x in v}) > 1)
+    with open(ENTIDADES, encoding="utf-8", newline="") as f:
+        sin_enlazar = pueblos_sin_enlazar(vinculos, datos, list(csv.DictReader(f)))
     with open(INFORME, "w", encoding="utf-8") as f:
         f.write("# Informe del cruce por nombre\n\n")
         f.write(f"Fuente: {FUENTE}. Zonas: {total}.\n\n")
@@ -702,6 +746,9 @@ def main():
         f.write("\n## Zonas que no caben en sus municipios\n\nOcupan más superficie que todos sus municipios juntos: probablemente falta alguno.\n\n| Zona | Provincia | Nivel | Zona (ha) | Municipios (ha) |\n| --- | --- | --- | --- | --- |\n")
         for p, t, nivel, a, b in no_caben(vinculos, datos):
             f.write(f"| {t} | {pn[p]} | {nivel} | {a} | {b} |\n")
+        f.write("\n## Pueblos del título sin enlazar\n\nEl título nombra algo que coincide con un pueblo cercano y la zona no lo tiene. Puede ser un paraje del mismo nombre.\n\n| Zona | Provincia | Parte del título | Pueblos cercanos |\n| --- | --- | --- | --- |\n")
+        for p, t, parte, cerca in sin_enlazar:
+            f.write(f"| {t} | {pn[p]} | {parte} | {', '.join(cerca)} |\n")
         f.write("\n## Decretos no usados\n\nSe deja lo deducido del nombre: el decreto leído no es fiable para esta zona.\n\n| Zona | Provincia | Motivo | Decreto |\n| --- | --- | --- | --- |\n")
         for t, p, m, u in sorted(no_oficial, key=lambda x: (x[1], x[0])):
             f.write(f"| {t} | {pn.get(p, p)} | {m} | {u} |\n")
@@ -723,6 +770,8 @@ def main():
         for zid, t, p in sorted(sin, key=lambda x: (x[2], x[1])):
             f.write(f"| {t} | {pn[p]} |\n")
     print(f"Vinculadas {len(vinculos)}/{total} · ambiguas {len(ambiguas)} · sin vincular {len(sin)} · descartados por distancia {len(descartados)}")
+    if sin_enlazar:
+        print(f"AVISO: {len(sin_enlazar)} pueblos nombrados en un título sin enlazar (fuentes/ngmep/informe.md)")
 
 
 if __name__ == "__main__":
