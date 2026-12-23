@@ -1,0 +1,28 @@
+name: Límites municipales (issue 8)
+
+# Descarga los términos municipales del IGN y prepara el dibujo del mapa.
+# Solo se lanza a mano, cuando haga falta rehacer los límites.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  limites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write        # solo para guardar el dibujo en esta rama
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: Instalar librerías de geometría
+        run: "pip install --quiet --only-binary=:all: shapely pyproj"
+      - name: Descargar y simplificar
+        run: python3 scripts/limites.py
+      - name: Guardar en la rama
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/municipios-dibujo.json fuentes/limites/
+          git commit -m "Límites municipales del IGN" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"
