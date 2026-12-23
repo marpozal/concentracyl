@@ -1004,7 +1004,9 @@ function mmFs(on) {
   const w = $('mmWrap'); on = on == null ? !w.classList.contains('fs') : on;
   w.classList.toggle('fs', on); document.documentElement.classList.toggle('mmfsOn', on);
   $('mmFs').textContent = on ? '✕' : '⛶'; $('mmFs').setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa'); $('mmFs').title = $('mmFs').getAttribute('aria-label');
-  requestAnimationFrame(() => mmSet(MMV));
+  // Al entrar y al salir se vuelve a la vista inicial (comunidad o provincia elegida);
+  // al salir, la página se coloca con el mapa entero a la vista.
+  requestAnimationFrame(() => { mmSet({ ...MMB }); if (!on) w.scrollIntoView({ block: innerHeight > w.offsetHeight ? 'center' : 'start', behavior: 'instant' }); });
 }
 function mmInitZoom() {
   const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false;
