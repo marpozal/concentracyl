@@ -513,6 +513,7 @@ const iso = (t) => t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, 
 const today = () => iso(new Date());
 const daysAgo = (n) => { const t = new Date(); t.setDate(t.getDate() - n); return iso(t); };
 const daysTo = (s) => Math.round((new Date(s + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 86400000);
+const quedan = (d) => (d <= 0 ? 'Acaba hoy' : d === 1 ? 'Queda 1 día' : 'Quedan ' + d + ' días');
 const since = (s) => { const d = -daysTo(s); if (d < 1) return 'hoy'; if (d < 45) return 'hace ' + d + (d === 1 ? ' día' : ' días'); const m = Math.round(d / 30.44); if (m < 24) return 'hace ' + m + ' meses'; const y = Math.floor(m / 12), r = m % 12; return 'hace ' + y + ' años' + (r ? ' y ' + r + (r === 1 ? ' mes' : ' meses') : ''); };
 const privada = (z) => /iniciativa privada/i.test(z.titulo);
 const tagCls = (z) => (z.fase === 9 ? 'fin' : z.plazo && z.plazo >= today() ? 'hot' : 'cur');
@@ -665,7 +666,7 @@ function renderMap() {
 function renderPlazos() {
   const ps = plazosHoy();
   $('plist').innerHTML = ps.length ? ps.map((z) => { const d = daysTo(z.plazo);
-    const cd = d <= 0 ? `<span class="cd urg hoy" aria-label="Último día de plazo"><small>Último</small><b>día</b></span>`
+    const cd = d <= 0 ? `<span class="cd urg hoy" aria-label="El plazo de esta zona acaba hoy"><small>Acaba</small><b>hoy</b></span>`
       : `<span class="cd${d <= 3 ? ' urg' : ''}" aria-label="Quedan ${d} ${d === 1 ? 'día' : 'días'} de plazo"><small>${d === 1 ? 'Queda' : 'Quedan'}</small><b>${d}</b><small>${d === 1 ? 'día' : 'días'}</small></span>`;
     return zA(z, `${cd}<span class="tx"><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])} · ${FC[z.fase]}</small><span class="pz">Plazo para <em>${DOCS[z.doc].toLowerCase()}</em><br>hasta el ${fdate(z.plazo)}</span></span>`, 'pcard'); }).join('')
     : '<p style="margin:0;color:var(--line)">Hoy no hay ningún plazo abierto según el portal.</p>';
@@ -793,7 +794,7 @@ function ficha(z) {
   const d = z.plazo ? daysTo(z.plazo) : null;
   const ratio = z.parc && z.fincas ? fmtD(z.parc / z.fincas, 1) : null;
   const ex = { s: 'La superficie que figura en el portal parece un error y no se suma en los totales.', f: 'La fecha que figura en el portal parece un error y no entra en los gráficos por año.', d: 'Esta zona está incluida en otra y no se suma en los totales para no contarla dos veces.' };
-  return { d, ratio, plazoTxt: d == null ? 'Sin plazo publicado' : d >= 0 ? 'Quedan ' + d + (d === 1 ? ' día' : ' días') + ' · hasta el ' + fdate(z.plazo) : 'Plazo cerrado el ' + fdate(z.plazo), excl: z.excl ? z.excl.split('').map((k) => ex[k]).join(' ') : '' };
+  return { d, ratio, plazoTxt: d == null ? 'Sin plazo publicado' : d >= 0 ? quedan(d) + ' · hasta el ' + fdate(z.plazo) : 'Plazo cerrado el ' + fdate(z.plazo), excl: z.excl ? z.excl.split('').map((k) => ex[k]).join(' ') : '' };
 }
 function openZone(i, push) {
   if (i == null || !S.zs[i]) return;
@@ -1003,7 +1004,7 @@ function csvOf(list, name) {
 }
 
 /* Provincia: lista primero, mapa de apoyo debajo */
-const zItem = (z) => { const hot = z.plazo && z.plazo >= today(); return `<li>${zA(z, `<span><strong>${esc(z.titulo)}</strong></span><span class="tag ${tagCls(z)}">${FC[z.fase]}${hot ? ' · ' + daysTo(z.plazo) + (daysTo(z.plazo) === 1 ? ' día' : ' días') : ''}</span>`, 'zrow')}</li>`; };
+const zItem = (z) => { const hot = z.plazo && z.plazo >= today(); return `<li>${zA(z, `<span><strong>${esc(z.titulo)}</strong></span><span class="tag ${tagCls(z)}">${FC[z.fase]}${hot ? ' · ' + quedan(daysTo(z.plazo)).toLowerCase() : ''}</span>`, 'zrow')}</li>`; };
 let provShown = 10;
 function renderProvPanel() {
   const id = S.prov, t = today(), b = byP[id];
