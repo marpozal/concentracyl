@@ -19,21 +19,29 @@ jobs:
     name: Descargar datos y guardar historial
     runs-on: ubuntu-latest
     permissions:
-      contents: write        # solo para guardar data/zonas.json y data/cambios.json
+      contents: write        # solo para guardar los datos, el historial y el cruce de municipios
+    outputs:
+      cruce: ${{ steps.cruce.outcome }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
       - name: Descargar y preparar los datos del portal
         run: python3 scripts/actualizar.py
 
+      # Enlaza también las zonas nuevas. Si falla, la web sale con el cruce anterior.
+      - name: Cruzar las zonas con sus municipios
+        id: cruce
+        continue-on-error: true
+        run: python3 scripts/cruce_diario.py
+
       - name: Guardar los datos y el historial si han cambiado
         run: |
-          if git diff --quiet -- data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
+          if git diff --quiet -- data/ fuentes/ngmep/informe.md && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
             echo "Sin cambios en los datos."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/zonas.json
+            git add data/zonas.json data/vinculos.json fuentes/ngmep/informe.md
             [ -f data/cambios.json ] && git add data/cambios.json
             git commit -m "Datos del portal actualizados"
             git push
@@ -68,3 +76,13 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e  # v4
+
+  avisar:
+    name: Avisar si falló el cruce de municipios
+    needs: [datos, publicar]
+    if: needs.datos.outputs.cruce == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::El cruce de municipios ha fallado. La web se ha publicado con el cruce anterior."
+          exit 1
