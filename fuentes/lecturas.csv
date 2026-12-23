@@ -944,15 +944,10 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034720196,"Asturianos, Entrepeñas, Lagarejos, Cerezal",49017,49017000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034434692,Barrio de San Felices y Quintanilla de Ríofresno,09373,09373000800,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,42211000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,42211000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,49224000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,49224000200,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034705134,"Trefacio, Cerdillo, Murias y Villarino",49224,49224000400,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034663840,Villarmentero y Castronuevo de Esgueva,47224,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034663840,Villarmentero y Castronuevo de Esgueva,47044,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034534844,SANTIBAÑEZ DE ECLA-SAN ANDRES del Aº,34170,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034534844,SANTIBAÑEZ DE ECLA-SAN ANDRES del Aº,34170,34170000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034436030,TORRECITORES Y PINEDILLO,09032,09032000400,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
@@ -1671,3 +1666,91 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034645106,ZAYAS DE TORRE,42103,42103000600,oficial,,https://bocyl.jcyl.es/html/2023/12/21/html/BOCYL-D-21122023-27.do,2023-12-21,el título de la disposición sitúa la zona en Langa de Duero,
 1207034489820,LUYEGO II,24091,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1980-25600,1980-11-24,el perímetro es el de su término,El decreto es anterior a la división en Luyego I y Luyego II
 1207034489730,LUYEGO I,24091,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1980-25600,1980-11-24,el perímetro es el de su término,El decreto es anterior a la división en Luyego I y Luyego II
+1207034630997,BARCEBALEJO,42043,42043000300,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro es el de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034631267,VALDELUBIEL,42043,42043001300,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro es el de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034628927,UCERO,42189,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro es el de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034629017,VALDEMALUQUE,42194,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro incluye parte de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034629377,VALDELINARES,42194,42194000400,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro incluye parte de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034631177,SOTOS DEL BURGO,42194,42194000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-9378,1963-04-27,el perímetro incluye parte de su término,El decreto divide la vega del río Ucero en seis zonas
+1207034642225,ALMALUEZ,42018,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5188,1967-03-13,el perímetro es el de su término,
+1207034403886,"BARRIOS DE BUREBA, LOS",09043,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-12128,1966-07-22,el perímetro es el de su término,
+1207034407389,Abajas,09001,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1970-53091,1970-12-01,el perímetro es el de su término,El decreto incluye el anejo de Bárcena de Bureba
+1207034630097,CARRASCOSA DE ARRIBA,42120,42120000100,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-30907,1968-01-15,el perímetro es el de su término,
+1207034364851,CABEZAS DEL POZO,05043,,oficial,,https://www.boe.es/gazeta/dias/1959/10/16/pdfs/BOE-1959-248.pdf,1959-10-16,el perímetro es el de su término,La orden que fija la unidad mínima de cultivo repite el perímetro del decreto
+1207034388449,MAHAMUD,09198,,oficial,,https://www.boe.es/gazeta/dias/1958/12/20/pdfs/BOE-1958-304.pdf,1958-12-20,el perímetro es el de su término,La orden que fija la unidad mínima de cultivo repite el perímetro del decreto
+1207034622970,ALCOZAR II (SECANO),42103,42103000100,oficial,,https://www.boe.es/gazeta/dias/1959/05/15/pdfs/BOE-1959-116.pdf,1959-05-15,el perímetro es el de su término,"La orden que fija la unidad mínima de cultivo repite el perímetro del decreto, para secano y regadío"
+1207034663840,Villarmentero y Castronuevo de Esgueva,47224,,oficial,,https://www.boe.es/gazeta/dias/1958/05/07/pdfs/BOE-1958-109.pdf,1958-05-07,el perímetro incluye su término,
+1207034663840,Villarmentero y Castronuevo de Esgueva,47044,,oficial,,https://www.boe.es/gazeta/dias/1958/05/07/pdfs/BOE-1958-109.pdf,1958-05-07,el perímetro incluye su término,
+1207034697698,CALZADILLA-OLLEROS DE TERA,49032,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-40123,1969-06-03,el perímetro incluye su término,
+1207034697698,CALZADILLA-OLLEROS DE TERA,49032,49032000200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1969-40123,1969-06-03,el perímetro incluye su término,
+1207034695436,CAMARZANA DE TERA,49033,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1967-5189,1967-03-13,el perímetro incluye parte de su término,"El decreto excluye San Juanico, Cabañas de Tera y Santa Marta de Tera"
+1207034695166,PAJARES DE LA LAMPREANA,49141,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-19434,1966-11-30,el perímetro incluye su término,
+1207034695166,PAJARES DE LA LAMPREANA,49155,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-19434,1966-11-30,el perímetro incluye parte de su término,
+1207034657923,Matute de la Sierra,42019,42019001000,oficial,parte,https://bocyl.jcyl.es/html/1990/10/22/html/BOCYL-D-22101990-11.do,1990-10-22,el perímetro incluye parte de su término,
+1207034443456,Alfoz de Quintanadueñas - Primer sector,09907,,oficial,parte,https://bocyl.jcyl.es/html/2001/07/25/html/BOCYL-D-25072001-14.do,2001-07-25,el perímetro incluye parte de su término,El perímetro del decreto es el de todo el municipio; la zona se tramita por sectores
+1207034443366,Alfoz de Quintanadueñas - Segundo Sector (Marmellar de Arriba),09907,,oficial,parte,https://bocyl.jcyl.es/html/2001/07/25/html/BOCYL-D-25072001-14.do,2001-07-25,el perímetro incluye parte de su término,El perímetro del decreto es el de todo el municipio; la zona se tramita por sectores
+1207034443366,Alfoz de Quintanadueñas - Segundo Sector (Marmellar de Arriba),09907,09907000200,oficial,parte,https://bocyl.jcyl.es/html/2001/07/25/html/BOCYL-D-25072001-14.do,2001-07-25,el perímetro incluye parte de su término,El perímetro del decreto es el de todo el municipio; la zona se tramita por sectores
+1207034570792,Dehesa de Ledesma (Ledesma),37170,,oficial,parte,https://bocyl.jcyl.es/html/1990/05/29/html/BOCYL-D-29051990-13.do,1990-05-29,el perímetro incluye parte de su término,
+1207034571286,Sancho Pedro del Hoyo (Horcajo Medianero),37162,,oficial,parte,https://bocyl.jcyl.es/html/1990/05/29/html/BOCYL-D-29051990-12.do,1990-05-29,el perímetro incluye parte de su término,
+1285470589964,Las Fraguas II (Soria) - Iniciativa Privada,42095,42095000400,oficial,parte,https://bocyl.jcyl.es/html/2026/03/02/html/BOCYL-D-02032026-41-27.do,2026-03-02,el perímetro incluye parte de su término,
+1285277632883,Valle de Tobalina III (iniciativa privada),09412,09412001600,oficial,parte,https://bocyl.jcyl.es/html/2025/03/31/html/BOCYL-D-31032025-34.do,2025-03-31,el perímetro incluye parte de su término,
+1285277632883,Valle de Tobalina III (iniciativa privada),09412,09412001900,oficial,parte,https://bocyl.jcyl.es/html/2025/03/31/html/BOCYL-D-31032025-34.do,2025-03-31,el perímetro incluye parte de su término,
+1285277632883,Valle de Tobalina III (iniciativa privada),09412,09412003100,oficial,parte,https://bocyl.jcyl.es/html/2025/03/31/html/BOCYL-D-31032025-34.do,2025-03-31,el perímetro incluye parte de su término,
+1207034566113,CALVARRASA-PELABRAVO,37240,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-20487,1977-08-25,el perímetro incluye parte de su término,
+1207034566113,CALVARRASA-PELABRAVO,37069,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-20485,1977-08-25,el perímetro incluye parte de su término,
+1207034569374,Cespedosa de Agadones (Herguijuela de C.R.),37157,37157000100,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1982-23523,1982-09-16,el perímetro es el de su término,
+1207034651530,MONTAVES,42209,42209000600,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1975-16608,1975-08-04,el perímetro incluye parte de su término,
+1207034563231,PELAYOS,37242,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1974-35735,1974-03-18,el perímetro incluye parte de su término,El decreto excluye siete fincas
+1207034682960,ROTURAS,47137,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1972-42645,1972-06-28,el perímetro es el de su término,
+1207034368894,SALVADIOS,05198,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1963-13740,1963-06-18,el perímetro es el de su término,
+1207034628657,SOTO DE SAN ESTEBAN,42162,42162001500,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1965-18930,1965-10-20,el perímetro es el de su término,
+1207034656519,Tardelcuende - Cascajosa,42181,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-22310,1977-09-10,el perímetro incluye su término,
+1207034656519,Tardelcuende - Cascajosa,42181,42181000100,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-22310,1977-09-10,el perímetro incluye su término,
+1207034658373,Magaña,42107,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1983-19278,1983-07-11,el perímetro es el de su término,"El decreto declara juntas Magaña y Pobar, con su anejo de Villarraso"
+1207034657563,POBAR,42107,42107000200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1983-19278,1983-07-11,el perímetro es el de su término,"El decreto declara juntas Magaña y Pobar, con su anejo de Villarraso"
+1207034654580,VILLARRASO,42107,42107000300,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1983-19278,1983-07-11,el perímetro es el de su término,"El decreto declara juntas Magaña y Pobar, con su anejo de Villarraso"
+1207034580611,Olleros (Carrascal del Obispo),37088,37088000300,oficial,parte,https://bocyl.jcyl.es/html/2006/05/03/html/BOCYL-D-03052006-26.do,2006-05-03,el título de la disposición sitúa la zona en Carrascal del Obispo,
+1207034721837,Matellanes,49172,49172000300,oficial,parte,https://bocyl.jcyl.es/html/2006/05/24/html/BOCYL-D-24052006-26.do,2006-05-24,el título de la disposición sitúa la zona en Rabanales,
+1207034444938,La Veguecilla,09325,09325000200,oficial,parte,https://bocyl.jcyl.es/html/2006/05/24/html/BOCYL-D-24052006-24.do,2006-05-24,el título de la disposición sitúa la zona en Royuela de Río Franco,
+1207034378706,Duruelo (Blascomillán) y Montechico (Mancera de Arriba),05033,,oficial,parte,https://bocyl.jcyl.es/html/2012/06/06/html/BOCYL-D-06062012-22.do,2012-06-06,el título de la disposición sitúa la zona en Blascomillán y Mancera de Arriba,
+1207034378706,Duruelo (Blascomillán) y Montechico (Mancera de Arriba),05118,,oficial,parte,https://bocyl.jcyl.es/html/2012/06/06/html/BOCYL-D-06062012-22.do,2012-06-06,el título de la disposición sitúa la zona en Blascomillán y Mancera de Arriba,
+1207034415934,SUZANA-MONTAÑANA-GUINICIO,09219,09219001600,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1975-15008,1975-07-14,el perímetro incluye parte de su término,
+1207034415934,SUZANA-MONTAÑANA-GUINICIO,09219,09219001200,nombre,,,,,El decreto leído no nombra este lugar; sale del nombre de la zona
+1207034415934,SUZANA-MONTAÑANA-GUINICIO,09219,09219000800,nombre,,,,,El decreto leído no nombra este lugar; sale del nombre de la zona
+1207034527149,"PUEBLA DE VALDAVIA,LA",34140,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1968-30933,1968-01-15,el perímetro es el de su término,
+1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1966-17458,1966-10-10,el perímetro es el de su término,
+1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,42211000200,nombre,,,,,El decreto leído no nombra este lugar; sale del nombre de la zona
+1207034637692,LOS VILLARES DE SORIA - LA RUBIA - PINILLLA DE CARADUEÑA,42211,42211000100,nombre,,,,,El decreto leído no nombra este lugar; sale del nombre de la zona
+1207034644206,TALVEILA - CANTALUCIA,42178,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-39903,1973-05-30,el perímetro incluye parte de su término,
+1207034644206,TALVEILA - CANTALUCIA,42178,42178000100,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1973-39903,1973-05-30,el perímetro incluye parte de su término,
+1207034640695,BORDEJE,42068,42068000100,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/20/pdfs/BOE-1957-239.pdf,1957-09-20,el perímetro incluye parte de su término,El decreto divide la zona de Coscurita en cinco subzonas
+1207034621687,NEGUILLAS,42068,42068000400,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/20/pdfs/BOE-1957-239.pdf,1957-09-20,el perímetro incluye parte de su término,El decreto divide la zona de Coscurita en cinco subzonas
+1207034655697,VILLALBA,42068,42068000500,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/20/pdfs/BOE-1957-239.pdf,1957-09-20,el perímetro incluye parte de su término,El decreto divide la zona de Coscurita en cinco subzonas
+1207034621365,CENTENERA DEL CAMPO,42068,42068000200,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/20/pdfs/BOE-1957-239.pdf,1957-09-20,el perímetro incluye parte de su término,El decreto divide la zona de Coscurita en cinco subzonas
+1207034621365,CENTENERA DEL CAMPO,42123,,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/20/pdfs/BOE-1957-239.pdf,1957-09-20,el perímetro incluye parte de su término,El decreto divide la zona de Coscurita en cinco subzonas
+1207034620797,LODARES DEL MONTE,42020,42020000700,oficial,parte,https://www.boe.es/gazeta/dias/1957/07/19/pdfs/BOE-1957-185.pdf,1957-07-19,el perímetro incluye parte de su término,El decreto divide la zona de Cobertelada en cinco subzonas
+1207034620707,BALLUNCAR,42020,42020000300,oficial,parte,https://www.boe.es/gazeta/dias/1957/07/19/pdfs/BOE-1957-185.pdf,1957-07-19,el perímetro incluye parte de su término,El decreto divide la zona de Cobertelada en cinco subzonas
+1207034621083,ALMANTIGA,42020,42020000100,oficial,parte,https://www.boe.es/gazeta/dias/1957/07/19/pdfs/BOE-1957-185.pdf,1957-07-19,el perímetro incluye parte de su término,El decreto divide la zona de Cobertelada en cinco subzonas
+1207034657203,COVARRUBIAS,42020,42020000500,oficial,parte,https://www.boe.es/gazeta/dias/1957/07/19/pdfs/BOE-1957-185.pdf,1957-07-19,el perímetro incluye parte de su término,El decreto divide la zona de Cobertelada en cinco subzonas
+1207034663117,ADALIA,47001,,oficial,,https://www.boe.es/gazeta/dias/1954/12/21/pdfs/BOE-1954-355.pdf,1954-12-21,el perímetro es el de su término,
+1207034365211,BARROMAN,05023,,oficial,,https://www.boe.es/gazeta/dias/1956/11/13/pdfs/BOE-1956-318.pdf,1956-11-13,el perímetro es el de su término,
+1207034365121,CANTIVEROS,05048,,oficial,,https://www.boe.es/gazeta/dias/1958/08/14/pdfs/BOE-1958-194.pdf,1958-08-14,el perímetro es el de su término,
+1207034366021,FONTIVEROS,05074,,oficial,,https://www.boe.es/gazeta/dias/1959/06/29/pdfs/BOE-1959-154.pdf,1959-06-29,el perímetro es el de su término,
+1207034664871,MATAPOZUELOS,47082,,oficial,,https://www.boe.es/gazeta/dias/1959/05/16/pdfs/BOE-1959-117.pdf,1959-05-16,el perímetro es el de su término,
+1207034554048,"Maya, La (Regadío)",37188,,oficial,parte,https://www.boe.es/gazeta/dias/1956/05/09/pdfs/BOE-1956-130.pdf,1956-05-09,el perímetro incluye parte de su término,
+1207034664617,MEDINA DE RIOSECO,47086,,oficial,parte,https://www.boe.es/gazeta/dias/1957/11/19/pdfs/BOE-1957-290.pdf,1957-11-19,el perímetro incluye parte de su término,
+1207034547447,Miranda de Azán,37192,,oficial,parte,https://www.boe.es/gazeta/dias/1958/12/11/pdfs/BOE-1958-296.pdf,1958-12-11,el perímetro incluye parte de su término,
+1207034663300,"MUDARRA,LA",47099,,oficial,,https://www.boe.es/gazeta/dias/1955/02/23/pdfs/BOE-1955-54.pdf,1955-02-23,el perímetro es el de su término,
+1207034600599,NAVA DE LA ASUNCION (Secano),40138,,oficial,parte,https://www.boe.es/gazeta/dias/1958/04/02/pdfs/BOE-1958-79.pdf,1958-04-02,el perímetro incluye parte de su término,
+1207034547177,POVEDA DE LAS CINTAS,37256,,oficial,,https://www.boe.es/gazeta/dias/1955/05/27/pdfs/BOE-1955-147.pdf,1955-05-27,el perímetro es el de su término,
+1207034367284,SANCHIDRIAN,05204,,oficial,parte,https://www.boe.es/gazeta/dias/1959/06/29/pdfs/BOE-1959-154.pdf,1959-06-29,el perímetro incluye parte de su término,
+1207034624156,VELILLA DE SAN ESTEBAN (VEGA),42162,42162001800,oficial,parte,https://www.boe.es/gazeta/dias/1957/09/19/pdfs/BOE-1957-238.pdf,1957-09-19,el perímetro incluye parte de su término,
+1207034621777,YELO,42219,,oficial,parte,https://www.boe.es/gazeta/dias/1958/05/07/pdfs/BOE-1958-109.pdf,1958-05-07,el perímetro incluye parte de su término,
+1207034590505,Coca,40057,,oficial,parte,https://www.boe.es/gazeta/dias/1959/08/11/pdfs/BOE-1959-191.pdf,1959-08-11,el perímetro incluye parte de su término,
+1207034690562,SANZOLES,49210,,oficial,parte,https://www.boe.es/gazeta/dias/1957/11/19/pdfs/BOE-1957-290.pdf,1957-11-19,el perímetro incluye parte de su término,
+1207034621597,ALIUD - ALBOCABE,42016,,oficial,,https://www.boe.es/gazeta/dias/1957/10/11/pdfs/BOE-1957-257.pdf,1957-10-11,el perímetro es el de su término,
+1207034550420,Cantaracillo,37083,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-12788,1962-06-15,el perímetro es el de su término,"El decreto declara juntas Peñaranda de Bracamonte, Cantaracillo, Aldeaseca de la Frontera, Paradinas de San Juan y Rágama"
+1207034550240,ALDEASECA DE LA FRONTERA,37022,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-12788,1962-06-15,el perímetro es el de su término,"El decreto declara juntas Peñaranda de Bracamonte, Cantaracillo, Aldeaseca de la Frontera, Paradinas de San Juan y Rágama"
+1207034550330,PARADINAS DE SAN JUAN,37232,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-12788,1962-06-15,el perímetro es el de su término,"El decreto declara juntas Peñaranda de Bracamonte, Cantaracillo, Aldeaseca de la Frontera, Paradinas de San Juan y Rágama"
+1207034552590,Ragama,37265,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-12788,1962-06-15,el perímetro es el de su término,"El decreto declara juntas Peñaranda de Bracamonte, Cantaracillo, Aldeaseca de la Frontera, Paradinas de San Juan y Rágama"
+1284373313384,Hornillos de Eresma,47074,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-17616,1962-08-13,el perímetro es el de su término,

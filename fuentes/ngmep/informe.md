@@ -5,11 +5,11 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 | Resultado | Zonas | % |
 | --- | --- | --- |
 | Vinculadas | 3171 | 99.3 |
-|   de ellas, por fuente oficial | 2579 | 80.8 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 967 | 30.3 |
+|   de ellas, por fuente oficial | 2652 | 83.1 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1040 | 32.6 |
 |     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 248 | 7.8 |
+|   de ellas, con más de un municipio | 251 | 7.9 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
 | Sin vincular | 19 | 0.6 |
@@ -186,7 +186,6 @@ El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene.
 | La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
 | Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique | León | Castrotierra | Castrotierra de Valmadrigal |
 | Zona regable de la margen izquierda del Porma-Sectores II y III | León | Zona regable de la margen izquierda del Porma | Santibáñez de Porma, Santa Olaja de Porma |
-| CALVARRASA-PELABRAVO | Salamanca | CALVARRASA | Calvarrasa de Abajo, Calvarrasa de Arriba |
 | Monte Viejo y Coto Minero | Salamanca | Monte Viejo | Castillejo de Martín Viejo |
 | Canal de Ines-Dem 2. Aldea de San Esteban y Soto de San Esteban | Soria | Canal de Ines | Inés |
 | Canal de Ines-Demarcación 1. Atauta- San Esteban de Gormaz | Soria | Canal de Ines | Inés |
@@ -203,7 +202,6 @@ Se deja lo deducido del nombre: el decreto leído no es fiable para esta zona.
 | CUBILLEJO | Burgos | solo nombres leídos con OCR aproximado | https://www.boe.es/boe/dias/1982/06/15/pdfs/A16218-16218.pdf |
 | CEREZALES DEL CONDADO | León | solo nombres leídos con OCR aproximado | https://bocyl.jcyl.es/html/2006/11/16/html/BOCYL-D-16112006-62.do |
 | Peralejos de Abajo II | Salamanca | el decreto no nombra el municipio que da nombre a la zona: Vitigudino | https://bocyl.jcyl.es/html/2002/09/19/html/BOCYL-D-19092002-12.do |
-| Las Fraguas II (Soria) - Iniciativa Privada | Soria | solo nombres leídos con OCR aproximado | https://transparencia.jcyl.es/concentracionparcelaria/soria/las_fraguas_2_privada/etp/Fragua2_ETP_MEM_1_Memoria.pdf |
 | SANTIBAÑEZ DE TERA-MONTE | Zamora | solo nombres leídos con OCR aproximado | https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-6272 |
 
 ## Decretos a revisar
