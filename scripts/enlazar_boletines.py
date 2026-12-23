@@ -88,8 +88,10 @@ def main():
             continue
         for r in csv.DictReader(open(f, encoding="utf-8")):
             t = re.sub(r"\s+", " ", sin_tildes(r["titulo"]))
-            # Las notificaciones a particulares nombran a personas: no se enlazan.
-            if re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. |\b(a|de) \[persona\]", t):
+            # Lo que nombra a personas (notificaciones, recursos, revisiones, adjudicaciones)
+            # no se enlaza: no da información general de la zona (Alberto, 23-12-2026).
+            if (re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. ", t)
+                    or "[persona]" in r["titulo"] or quitar_nombres(r["titulo"]) != r["titulo"]):
                 personas += 1
                 continue
             for nombre, p in ZONA.findall(t):
@@ -103,7 +105,7 @@ def main():
                     if (zid, r["id"]) in vistos:
                         continue
                     vistos.add((zid, r["id"]))
-                    out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], quitar_nombres(r["titulo"]), r["pdf"]])
+                    out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
     for v in out.values():
         v.sort(key=lambda x: x[1])
     json.dump({"nota": "Disposiciones del BOE (1953-1983) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",

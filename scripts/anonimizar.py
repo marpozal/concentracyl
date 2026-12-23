@@ -14,7 +14,9 @@ NOMBRE = _P + r"(?:\s+(?:(?:de|del|de\s+la|de\s+los|de\s+las|y|i)\s+)?" + _P + r
 HONOR = r"(?:\b(?:D\.ª?|Dª|Dña\.?|Dñª|Sr\.|Sra\.|Sres\.|Excmo\.|Excma\.|Ilmo\.|Ilma\.)|\b(?:don|doña)\b|(?<![Dd]e\s)\b(?:Don|Doña|DON|DOÑA)\b)"
 CON_HONOR = re.compile(HONOR + r"\s*" + NOMBRE)
 # «El Ministro de Agricultura, Nombre Apellido» / «La Consejera, …» (firmas).
-CARGO = re.compile(r"(?i:\b(?:el|la)\s+)?(?:(?:Ministr|Consejer|Director|Directora|Secretari|Subsecretari|Jefe|Jefa|Presidente|Presidenta|Alcalde|Alcaldesa|Delegad|Ingenier|Gerente|Interventor|Notari|Registrador|Instructor)\w*)([^.;\n]{0,80}?),\s*" + NOMBRE)
+# Palabras de organismos que siguen a una coma y no son nombres («…de Agricultura, Ganadería y Montes»).
+_ORGANISMO = r"(?!(?:Ganader|Agricultur|Montes|Desarrollo|Medio|Pesca|Alimentaci|Fomento|Hacienda|Econom|Industria|Comercio|Turismo|Presidencia|Administraci|Cultura|Educaci|Sanidad|Bienestar|Familia|Empleo|Interior|Justicia|Obras|Transportes|Vivienda|Ordenaci|Infraestructura|Estructuras|Reforma|Producci|Calidad|Sostenibilidad|Prevenci|Pol[ií]tica|Mejora|Regad|Riego|Servicio|Secci[oó]n|Direcci[oó]n|Consejer[ií]a|Junta|Castilla|Le[oó]n|Comunidad|Diputaci|Ayuntamiento)\w*)"
+CARGO = re.compile(r"(?i:\b(?:el|la)\s+)?(?:\b(?:Ministr[oa]|Consejer[oa]|Director[a]?|Secretari[oa]|Subsecretari[oa]|Jef[ea]|President[ea]|Alcalde(?:sa)?|Delegad[oa]|Ingenier[oa]|Gerente|Interventor[a]?|Notari[oa]|Registrador[a]?|Instructor[a]?)\b)([^.;\n]{0,80}?),\s*" + _ORGANISMO + NOMBRE)
 JEFES = re.compile(r"(?i)\b(?:francisco\s+franco|juan\s+carlos(?:\s+r\.?)?|felipe\s+r\.?)\b")
 FIRMAS = re.compile(r"(?i)propietari\w*\s+\d|\bn\.?\s*º\s+finca|\brelaci[oó]n\s+de\s+(?:propietari|titulares|interesad)|\bas[ií]\s+lo\s+(?:dispongo|acuerdo|mando)|\bdado\s+en\s+(?:madrid|valladolid|le[oó]n|burgos)|\bpor\s+(?:delegaci[oó]n|orden)\s*,?\s*el\b")
 
@@ -28,12 +30,14 @@ def quitar_nombres(t):
     t = CARGO.sub(lambda m: m.group(0)[:m.start(1) - m.start(0)] + m.group(1) + ", [persona]", t)
     t = JEFES.sub("[persona]", t)
     # «El Ministro de Agricultura. NOMBRE APELLIDO» (sin coma, con ruido del OCR).
-    t = re.sub(r"(\b(?:Ministr|Consejer|Director|Secretari|Subsecretari|Jefe|Presidente|Alcalde|Delegad)\w*(?:\s+(?:de|del|la|el|y)?\s*[A-ZÁÉÍÓÚÑa-záéíóúñ]\S*){0,4}?)"
+    t = re.sub(r"(\b(?:Ministr[oa]|Consejer[oa]|Director[a]?|Secretari[oa]|Subsecretari[oa]|Jef[ea]|President[ea]|Alcalde(?:sa)?|Delegad[oa])\b(?:\s+(?:de|del|la|el|y)?\s*[A-ZÁÉÍÓÚÑa-záéíóúñ]\S*){0,4}?)"
                r"[^A-ZÁÉÍÓÚÑ\n]{0,15}?\s*((?:[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ'’\\-]{2,}[\s.,]*){2,5})", r"\1 [persona] ", t)
     # «Ministro de Agricultura, Nombre Apellido-Apellido» con el OCR roto.
     t = re.sub(r"(\bMinistr\w*\s+de\s+Agricultur\w*)[\s,.:;]{1,4}(?:a\s*\.\s*)?(?:[A-ZÁÉÍÓÚÑ][\wÁÉÍÓÚáéíóúñÑ'’-]+\s*){2,4}", r"\1, [persona] ", t)
     # Lo que queda del nombre en mayúsculas tras la firma («[persona], NOMBRE APELLIDO»).
     t = re.sub(r"(\[persona\])[\s.,:;]+(?:[A-ZÁÉÍÓÚÜÑ]{2,}(?:-[A-ZÁÉÍÓÚÜÑ]{2,})?[\s.,]*){1,6}", r"\1 ", t)
+    # Apellidos que quedan sueltos tras un nombre largo («[persona] Apellido Apellido»).
+    t = re.sub(r"\[persona\](?:\s+(?:de\s+|del\s+|y\s+)?[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ'’-]+){1,4}", "[persona]", t)
     t = re.sub(r"(?:\[persona\][\s,.]*){2,}", "[persona] ", t)
     return t
 
