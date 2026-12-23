@@ -297,8 +297,8 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <section class="wrap sec" id="municipios">
   <div class="shead"><h2>Mapa de municipios</h2><div><label class="lbl" for="mmProv">Provincia</label><select id="mmProv"><option value="">Castilla y León</option></select></div></div>
-  <p style="margin:6px 0 0;color:var(--mute)">Cada municipio, según cómo se sabe que le afectan sus zonas. Pasa el ratón para ver el dato y púlsalo para abrir su ficha. Toca un color de la leyenda para resaltar solo esos municipios.</p>
-  <div class="card mmcard"><div class="mmwrap" id="mmWrap"><div class="mmctl" role="group" aria-label="Zoom del mapa"><button type="button" id="mmIn" aria-label="Ampliar" title="Ampliar">+</button><button type="button" id="mmOut" aria-label="Reducir" title="Reducir">−</button><button type="button" id="mmReset" aria-label="Ver el mapa entero" title="Ver el mapa entero">⟲</button><button type="button" id="mmFs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><span id="mmPct" aria-live="polite">100 %</span></div><div class="mmhint" id="mmHint" hidden></div><div class="mm" id="mm" tabindex="0" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas. Teclas: más y menos para ampliar, flechas para moverse, cero para volver."><p class="cap" id="mmMsg">Cargando el mapa…</p></div></div>
+  <p style="margin:6px 0 0;color:var(--mute)">Cada municipio, según cómo se sabe que le afectan sus zonas. Pasa el ratón para ver el dato y púlsalo para abrir su ficha. Amplía con la rueda del ratón, pellizcando en el móvil o con los botones, y arrastra para moverte. Toca un color de la leyenda para resaltar solo esos municipios.</p>
+  <div class="card mmcard"><div class="mmwrap" id="mmWrap"><div class="mmctl" role="group" aria-label="Zoom del mapa"><button type="button" id="mmIn" aria-label="Ampliar" title="Ampliar">+</button><button type="button" id="mmOut" aria-label="Reducir" title="Reducir">−</button><button type="button" id="mmReset" aria-label="Ver el mapa entero" title="Ver el mapa entero">⟲</button><button type="button" id="mmFs" aria-label="Pantalla completa" title="Pantalla completa">⛶</button><span id="mmPct" aria-live="polite">100 %</span></div><div class="mm" id="mm" tabindex="0" aria-label="Mapa de los municipios de Castilla y León según cómo se ha confirmado qué zonas les afectan. Para consultar un municipio concreto, usa el buscador de zonas. Teclas: más y menos para ampliar, flechas para moverse, cero para volver."><p class="cap" id="mmMsg">Cargando el mapa…</p></div></div>
   <div class="mmleg" id="mmLeg" role="group" aria-label="Resaltar municipios"></div>
   <p class="cap" id="mmNote" style="margin:8px 0 0"></p></div>
 </section>
@@ -431,7 +431,6 @@ button,input,select{font:inherit;color:inherit}
 .mm .mu,.mm .pb,.mm .mh{vector-effect:non-scaling-stroke;fill-rule:evenodd}.mm .pb{stroke-width:1.3}.mm .mh{stroke-width:2}.mm .mu{stroke-width:.4}.mm .mu.com{stroke-width:.8}
 .mmctl{position:absolute;top:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:4px;align-items:center}.mmctl button{width:36px;height:36px;font:600 18px/1 inherit;background:#FBF8F0;color:var(--ink);border:1px solid #CFC5AA;border-radius:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.mmctl button:disabled{opacity:.4;cursor:default}.mmctl button:focus-visible{outline:2px solid var(--ink)}
 #mmPct{font-size:11px;color:var(--mute);background:rgba(251,248,240,.85);padding:1px 4px;border-radius:3px}
-.mmhint{position:absolute;inset:auto 0 12px;margin:auto;width:max-content;max-width:90%;z-index:5;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 12px;border-radius:4px;pointer-events:none}
 .mmwrap.fs{position:fixed;inset:0;z-index:2500;background:#FBF8F0;padding:8px}.mmwrap.fs .mm{width:100%;height:100%;max-height:none;aspect-ratio:auto}html.mmfsOn{overflow:hidden}
 .mmleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mmleg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;background:none;border:1px solid #D8CFB8;border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .mmleg button[aria-pressed="true"]{border-color:var(--ink);background:#F3EEE2}.mmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}.mmleg b{font-weight:600}
@@ -1008,13 +1007,20 @@ function mmFs(on) {
   requestAnimationFrame(() => mmSet(MMV));
 }
 function mmInitZoom() {
-  const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false, hintT = 0;
-  const hint = (t) => { const h = $('mmHint'); h.textContent = t; h.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => (h.hidden = true), 1400); };
+  const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false;
   $('mmIn').onclick = () => mmZoomAt(1.6); $('mmOut').onclick = () => mmZoomAt(1 / 1.6); $('mmReset').onclick = () => mmSet({ ...MMB }); $('mmFs').onclick = () => mmFs();
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fs')) mmFs(false); });
+  // La rueda amplía sin Ctrl, salvo si la página venía desplazándose al llegar
+  // al mapa (hasta que la rueda pare un momento) o si se aleja con el mapa entero.
+  let pagMov = 0, ruedaMapa = 0;
+  window.addEventListener('scroll', () => { if (Date.now() - ruedaMapa > 300) pagMov = Date.now(); }, { passive: true });
   mm.addEventListener('wheel', (e) => {
-    if (!(e.ctrlKey || e.metaKey || wrap.classList.contains('fs'))) { hint(/Mac/.test(navigator.platform) ? 'Usa ⌘ + rueda para ampliar el mapa' : 'Usa Ctrl + rueda para ampliar el mapa'); return; }
-    e.preventDefault(); const p = mmPt(e.clientX, e.clientY); mmZoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), p.x, p.y);
+    const fs = wrap.classList.contains('fs'), ahora = Date.now();
+    if (!fs && !(e.ctrlKey || e.metaKey)) {
+      if (ahora - pagMov < 350) { pagMov = ahora; return; }
+      if (e.deltaY > 0 && !wrap.classList.contains('zoomed')) { if (ahora - ruedaMapa < 350) { e.preventDefault(); ruedaMapa = ahora; } return; }
+    }
+    e.preventDefault(); ruedaMapa = ahora; const p = mmPt(e.clientX, e.clientY); mmZoomAt(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0025)), p.x, p.y);
   }, { passive: false });
   mm.addEventListener('pointerdown', (e) => {
     P.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
