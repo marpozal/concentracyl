@@ -9,6 +9,7 @@ nombre: probable, no comprobado.
 import csv, difflib, glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vincular import limpiar, norm  # noqa: E402
+from anonimizar import quitar_nombres  # noqa: E402  (ningún nombre de persona en la web)
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PROV = {"avila": "05", "burgos": "09", "leon": "24", "palencia": "34", "salamanca": "37",
@@ -88,7 +89,7 @@ def main():
         for r in csv.DictReader(open(f, encoding="utf-8")):
             t = re.sub(r"\s+", " ", sin_tildes(r["titulo"]))
             # Las notificaciones a particulares nombran a personas: no se enlazan.
-            if re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. ", t):
+            if re.match(r"notificacion", t) or re.search(r"\b(a|de) (d|dna|don|dona)\. |\b(a|de) \[persona\]", t):
                 personas += 1
                 continue
             for nombre, p in ZONA.findall(t):
@@ -102,7 +103,7 @@ def main():
                     if (zid, r["id"]) in vistos:
                         continue
                     vistos.add((zid, r["id"]))
-                    out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
+                    out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], quitar_nombres(r["titulo"]), r["pdf"]])
     for v in out.values():
         v.sort(key=lambda x: x[1])
     json.dump({"nota": "Disposiciones del BOE (1953-1983) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",

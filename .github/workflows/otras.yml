@@ -26,6 +26,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/anonimizar.py  # ningún nombre de persona en el repositorio
           git add fuentes/decretos/otras*
           git commit -m "Otras disposiciones: municipios" || exit 0
           git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME"

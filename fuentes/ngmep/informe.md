@@ -8,7 +8,7 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 |   de ellas, por decreto (oficial) | 1831 | 57.4 |
 |     de ellas, a revisar | 114 | 3.6 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 136 | 4.3 |
+|   de ellas, con más de un municipio | 137 | 4.3 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 5 | 0.2 |
 | Sin vincular | 206 | 6.5 |
@@ -46,11 +46,10 @@ Lugares que el decreto nombra como vecinos («al Sur, término de X») o como pa
 | FUENTEPINILLA | Soria | Osona | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
 | FUENTEPINILLA | Soria | Valderrueda | «ho nombre Dicho perímetro quedará en definitiva modificado en los caso […]» |
 | GORMAZ | Soria | Recuerda | «término municipal de Gormaz, exceptuando del mismo la parte comprendida entre la margen izquiellda del río Duero y la línea divisoria de los términos municipales de Recuerda y Gormaz» |
-| NIEVA DE CALDERUELA | Soria | Ágreda | «de Nieva. Dicho perímetro quedará, en definitiva, modificado de acuerd […]» |
-| NIEVA DE CALDERUELA | Soria | Suellacabras | «de Nieva. Dicho perímetro quedará, en definitiva, modificado de acuerd […]» |
+| NIEVA DE CALDERUELA | Soria | Ágreda | «a 27 km de Calderuela» |
 | SAN PEDRO MANRIQUE | Soria | Las Fuentes de San Pedro | «rique, Matasejun, Taniñe (con excepción de su anejo de Las Fuentes de San Pedro) y Sarnago» |
 | RUEDA | Valladolid | Foncastín | «l ténnino municipal ne Rueda, excepto su anejo de Foncastin. Dicbo p1» |
-| VELASCALVARO | Valladolid | El Molar | «o nombre. Dicho perímetro quedará en definitiva modificado en los caso […]» |
+| VELASCALVARO | Valladolid | El Molar | «a 58 km de Velascálvaro» |
 | Villamarciel | Valladolid | Simancas | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Mig» |
 | Villamarciel | Valladolid | San Miguel del Pino | «a la entidad de VUlamarciel y delimitada por la ca^ rretera de Valladolid a Salamanca y loB términos municipales de Gerla, Simancas y San Miguel del Pino y el río» |
 | Fresno de Sayago | Zamora | Mogátar | «unicipal de Fresno de Sayago (excepto el anejo de Mogátar), con los» |
