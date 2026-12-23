@@ -431,7 +431,7 @@ button,input,select{font:inherit;color:inherit}
 .mm .mu,.mm .pb,.mm .mh{vector-effect:non-scaling-stroke;fill-rule:evenodd}.mm .pb{stroke-width:1.3}.mm .mh{stroke-width:2}.mm .mu{stroke-width:.4}.mm .mu.com{stroke-width:.8}
 .mmctl{position:absolute;top:8px;right:8px;z-index:5;display:flex;flex-direction:column;gap:4px;align-items:center}.mmctl button{width:36px;height:36px;font:600 18px/1 inherit;background:#FBF8F0;color:var(--ink);border:1px solid #CFC5AA;border-radius:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.12)}.mmctl button:disabled{opacity:.4;cursor:default}.mmctl button:focus-visible{outline:2px solid var(--ink)}
 #mmPct{font-size:11px;color:var(--mute);background:rgba(251,248,240,.85);padding:1px 4px;border-radius:3px}
-.mmwrap.fs{position:fixed;inset:0;z-index:2500;background:#FBF8F0;padding:8px}.mmwrap.fs .mm{width:100%;height:100%;max-height:none;aspect-ratio:auto}html.mmfsOn{overflow:hidden}
+.mmwrap.fs{position:fixed;inset:0;z-index:950;background:#FBF8F0;padding:8px}.mmwrap.fs .mm{width:100%;height:100%;max-height:none;aspect-ratio:auto}html.mmfsOn{overflow:hidden}
 .mmleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mmleg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;background:none;border:1px solid #D8CFB8;border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .mmleg button[aria-pressed="true"]{border-color:var(--ink);background:#F3EEE2}.mmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}.mmleg b{font-weight:600}
 .niv{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
@@ -1009,7 +1009,8 @@ function mmFs(on) {
 function mmInitZoom() {
   const mm = $('mm'), wrap = $('mmWrap'), P = new Map(); let drag = null, moved = false;
   $('mmIn').onclick = () => mmZoomAt(1.6); $('mmOut').onclick = () => mmZoomAt(1 / 1.6); $('mmReset').onclick = () => mmSet({ ...MMB }); $('mmFs').onclick = () => mmFs();
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fs')) mmFs(false); });
+  // Escape cierra primero la ficha o la comparación abiertas encima del mapa y, después, la pantalla completa
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && wrap.classList.contains('fs') && !$('drawer').classList.contains('open') && $('modal').hidden) mmFs(false); }, true);
   // La rueda amplía sin Ctrl, salvo si la página venía desplazándose al llegar
   // al mapa (hasta que la rueda pare un momento) o si se aleja con el mapa entero.
   let pagMov = 0, ruedaMapa = 0;
