@@ -425,7 +425,7 @@ button,input,select{font:inherit;color:inherit}
 .sg .sgr{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}.sg .sgr strong{color:var(--ink);font-size:15px}
 .sugg a.sg.best{background:#EEF1DF}
 .mm{position:relative;aspect-ratio:640/510;max-height:78vh;margin:0 auto}.mm svg{position:absolute;inset:0;width:100%;height:100%}
-.mm .mu{stroke:#fff;stroke-width:.25;cursor:pointer;transition:opacity .2s}.mm .mu.off{opacity:.18}.mm .mu.com.off{opacity:.5}.mm .mu.nz{cursor:default}
+.mm .mu{stroke:#fff;stroke-width:.25;cursor:pointer;transition:opacity .2s}.mm .mu.off{opacity:.18}.mm .mu.com{stroke:#2F4C80;stroke-width:.6}.mm .mu.com.off{opacity:.5}.mm .mu.nz{cursor:default}
 .mm .pb{fill:none;stroke:#2B2A26;stroke-width:.9;stroke-linejoin:round;pointer-events:none}.mm .mh{fill:none;stroke:var(--ink);stroke-width:1.4;pointer-events:none}
 .mmleg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.mmleg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;background:none;border:1px solid #D8CFB8;border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--ink)}
 .mmleg button[aria-pressed="true"]{border-color:var(--ink);background:#F3EEE2}.mmleg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.15)}.mmleg b{font-weight:600}
@@ -949,7 +949,7 @@ function initMunMap() {
 }
 function renderMunMap() {
   const g = MM.g;
-  $('mm').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}" role="img"><defs><pattern id="mmCom" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#E9E2CF"></rect><line x1="0" y1="0" x2="0" y2="3" stroke="#BDB49C" stroke-width="1"></line></pattern></defs><g class="mf">${MM.mun.map((m) => `<path class="mu${MM.cl[m.id] === 'sin' ? ' nz' : MM.cl[m.id] === 'com' ? ' nz com' : ''}" d="${m.d}" fill="${MM.cl[m.id] === 'com' ? 'url(#mmCom)' : MMC[MM.cl[m.id]][1]}" data-m="${m.id}"></path>`).join('')}</g>${g.provincias.map((p) => `<path class="pb" d="${p.d}"></path>`).join('')}<path class="mh" d=""></path></svg>`;
+  $('mm').innerHTML = `<svg viewBox="0 0 ${g.w} ${g.h}" role="img"><defs><pattern id="mmCom" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#A9BCE0"></rect><line x1="0" y1="0" x2="0" y2="3" stroke="#2F4C80" stroke-width="1.4"></line></pattern></defs><g class="mf">${MM.mun.map((m) => `<path class="mu${MM.cl[m.id] === 'sin' ? ' nz' : MM.cl[m.id] === 'com' ? ' nz com' : ''}" d="${m.d}" fill="${MM.cl[m.id] === 'com' ? 'url(#mmCom)' : MMC[MM.cl[m.id]][1]}" data-m="${m.id}"></path>`).join('')}</g>${g.provincias.map((p) => `<path class="pb" d="${p.d}"></path>`).join('')}<path class="mh" d=""></path></svg>`;
   const svg = $('mm').querySelector('svg'), mh = svg.querySelector('.mh'), tip = $('ctip');
   svg.addEventListener('pointermove', (e) => { if (tip.hidden) return; const w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px'; tip.style.top = (e.clientY - h - 12 < 8 ? e.clientY + 18 : e.clientY - h - 12) + 'px'; });
   svg.addEventListener('mouseover', (e) => {
@@ -965,10 +965,10 @@ function renderMunMap() {
   svg.addEventListener('mouseleave', () => { tip.hidden = true; mh.setAttribute('d', ''); });
   svg.addEventListener('click', (e) => { const p = e.target.closest('[data-m]'); if (p && LUGK['m' + p.dataset.m]) { tip.hidden = true; openLugar('m' + p.dataset.m, true); } });
   const n = {}; Object.values(MM.cl).forEach((c) => (n[c] = (n[c] || 0) + 1)); 
-  $('mmLeg').innerHTML = Object.entries(MMC).map(([k, [t, col, d]]) => `<button type="button" data-c="${k}" aria-pressed="${mmSel === k}" title="${esc(d)}"><i style="background:${col}"></i>${esc(t)} <b>${fmt(n[k] || 0)}</b></button>`).join('') + `<span class="cap" style="align-self:center"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:repeating-linear-gradient(45deg,#E9E2CF 0 2px,#BDB49C 2px 3px)"></i> Territorios compartidos entre municipios (${fmt(n.com || 0)}), fuera del recuento</span>`;
+  $('mmLeg').innerHTML = Object.entries(MMC).map(([k, [t, col, d]]) => `<button type="button" data-c="${k}" aria-pressed="${mmSel === k}" title="${esc(d)}"><i style="background:${col}"></i>${esc(t)} <b>${fmt(n[k] || 0)}</b></button>`).join('') + `<span class="cap" style="align-self:center"><i style="display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;background:repeating-linear-gradient(45deg,#A9BCE0 0 2px,#2F4C80 2px 3.5px)"></i> Territorios compartidos entre municipios (${fmt(n.com || 0)}), fuera del recuento</span>`;
   $('mmLeg').onclick = (e) => { const b = e.target.closest('[data-c]'); if (!b) return; mmSel = mmSel === b.dataset.c ? '' : b.dataset.c; mmPaint(); };
   const tot = Object.keys(REVM).length;
-  $('mmNote').innerHTML = `«Confirmados»: todas sus zonas aparecen en el BOE, el BOCyL o los planos. «En parte»: alguna zona solo se ha deducido del nombre. «Deducidos»: ninguna está confirmada todavía. ${tot ? fmt(tot) + ' municipios tienen alguna zona pendiente de comprobar porque las fuentes no coinciden. ' : ''}Los territorios compartidos entre varios municipios (rayados) no son municipios y no se cuentan. Límites municipales: IGN, Unidades Administrativas (CC BY 4.0).`;
+  $('mmNote').innerHTML = `«Confirmados»: todas sus zonas aparecen en el BOE, el BOCyL o los planos. «En parte»: alguna zona solo se ha deducido del nombre. «Deducidos»: ninguna está confirmada todavía. ${tot ? fmt(tot) + ' municipios tienen alguna zona pendiente de comprobar porque las fuentes no coinciden. ' : ''}Los territorios compartidos entre varios municipios (rayados en azul) no son municipios y no se cuentan. Límites municipales: IGN, Unidades Administrativas (CC BY 4.0).`;
   mmZoom();
 }
 function mmPaint() {
