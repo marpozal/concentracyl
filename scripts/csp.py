@@ -22,7 +22,7 @@ if not scripts:
 huellas = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'"
                    for s in scripts)
 politica = ("default-src 'self'; script-src " + huellas + "; style-src 'self' 'unsafe-inline'; "
-            "img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; "
+            "img-src 'self' data: https://www.ign.es; font-src 'self'; connect-src 'self'; object-src 'none'; "
             "base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
 meta = '<meta http-equiv="Content-Security-Policy" content="' + politica + '">'
 if 'http-equiv="Content-Security-Policy"' in html:

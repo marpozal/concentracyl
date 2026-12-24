@@ -7,6 +7,7 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 - `index.html`: la web entera (diseño, buscador, mapa, fichas, estadísticas).
 - `data/zonas.json`: las zonas, generado por `scripts/actualizar.py`. No lo edites a mano.
 - `data/provincias-dibujo.json`: el mapa de provincias, hecho con los límites municipales de la Junta de Castilla y León (CC BY 4.0).
+- Fondos «Satélite» y «Topográfico» del mapa de municipios: imágenes del Instituto Geográfico Nacional (PNOA y MTN), que el navegador pide a www.ign.es solo si se eligen esas vistas.
 - `data/vinculos.json`: qué municipios y entidades afectan a cada zona, generado por `scripts/vincular.py`. Nivel «oficial» si lo dice una fuente oficial leída (BOE, BOCyL, memorias de la Junta) y «nombre» si solo se deduce del nombre de la zona. Se rehace cada día con `scripts/cruce_diario.py`, que enlaza las zonas nuevas; si algo falla, la web conserva el cruce anterior y GitHub avisa por correo.
 - `data/boletines.json`: disposiciones del BOE (1960-1983) y del BOCyL (1983-2026) de cada zona, emparejadas por el nombre de la zona en su título (sin comprobar). Se genera con `scripts/enlazar_boletines.py` a partir de `fuentes/boletines/*.csv`, que descarga `scripts/boletines.py` (rama buscador/5-boe). No incluye las notificaciones a particulares.
 - `fuentes/revisiones.csv`: vínculos revisados a mano (nivel «plano» u «oficial», con su fuente y quién los revisó). Prevalecen sobre todo lo demás.
