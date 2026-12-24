@@ -61,12 +61,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034492881,PRIARANZA-SANTALLA-VILLALIBRE,24119,24119000300,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034492881,PRIARANZA-SANTALLA-VILLALIBRE,24119,24119000400,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034492881,PRIARANZA-SANTALLA-VILLALIBRE,24119,24119000500,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034497533,Payuelos 04. Sta Cristina-Villamoratiel,24153,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034497533,Payuelos 04. Sta Cristina-Villamoratiel,24217,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034497713,Payuelos 06. Bercianos-Gordaliza,24018,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034497713,Payuelos 06. Bercianos-Gordaliza,24077,,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034498996,Payuelos 11.2. Villapadierna,24063,24063000900,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
-1207034500928,Payuelos 11.4. Sahechores,24063,24063000600,nombre,,,,el decreto nombra el lugar; la duda era solo de lectura del texto escaneado,
 1207034483450,REPRESA-VILLAMAYOR (Secano),24201,24201000500,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-23708,1977-09-26,"Represa y Villamayor, de Vegas del Condado",
 1207034483450,REPRESA-VILLAMAYOR (Secano),24201,24201001200,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1977-23708,1977-09-26,"Represa y Villamayor, de Vegas del Condado",
 1207034483540,SAN CIPRIANO-VILLAF-SECOS (Secano),24201,24201000600,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1976-6530,1976-03-26,"San Cipriano, Villafruela y Secos, de Vegas del Condado",
@@ -384,8 +378,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034499644,Zona Regable Páramo Bajo Demarcación 1,24088,,oficial,,https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20paramo%20bajo%20demarcaci%C3%B3n%204/PARBAJD_BDF_MEM_001.pdf,2010-06-16,"bases definitivas anunciadas en La Antigua, Laguna de Negrillos y Zotes del Páramo; Roperuelos, por el título de BOCYL-D-26122018-31","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1207034499644,Zona Regable Páramo Bajo Demarcación 1,24230,,oficial,,https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20paramo%20bajo%20demarcaci%C3%B3n%204/PARBAJD_BDF_MEM_001.pdf,2010-06-16,"bases definitivas anunciadas en La Antigua, Laguna de Negrillos y Zotes del Páramo; Roperuelos, por el título de BOCYL-D-26122018-31","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1207034499644,Zona Regable Páramo Bajo Demarcación 1,24136,,oficial,,https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20paramo%20bajo%20demarcaci%C3%B3n%204/PARBAJD_BDF_MEM_001.pdf,2010-06-16,"bases definitivas anunciadas en La Antigua, Laguna de Negrillos y Zotes del Páramo; Roperuelos, por el título de BOCYL-D-26122018-31","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
-1207034500094,Zona Regable Páramo Bajo Demarcación 2,24212,,oficial,parte,https://transparencia.jcyl.es/concentracionparcelaria/leon/zona%20regable%20paramo%20bajo%20demarcacion%205/P%C3%A1ramB5_BDF_MEM_001.pdf,2015-01-07,"el término municipal de Villamañán, incluido en la Demarcación 2","Lista parcial. Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
-1207034501198,Zona Regable Páramo Bajo Demarcación 3,24087,,oficial,parte,https://bocyl.jcyl.es/html/2012/09/28/html/BOCYL-D-28092012-64.do,2012-09-28,municipio que cita el título de la disposición,"Lista parcial. Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1207034496782,Zona Regable Páramo Bajo Demarcación 4,24053,24053000100,oficial,,https://bocyl.jcyl.es/html/2007/11/28/html/BOCYL-D-28112007-42.do,2007-11-28,"Cebrones del Río, y Roperuelos, Moscas y Valcabado del Páramo, del término de Roperuelos del Páramo","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1207034496782,Zona Regable Páramo Bajo Demarcación 4,24136,24136000200,oficial,,https://bocyl.jcyl.es/html/2007/11/28/html/BOCYL-D-28112007-42.do,2007-11-28,"Cebrones del Río, y Roperuelos, Moscas y Valcabado del Páramo, del término de Roperuelos del Páramo","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1207034496782,Zona Regable Páramo Bajo Demarcación 4,24136,24136000100,oficial,,https://bocyl.jcyl.es/html/2007/11/28/html/BOCYL-D-28112007-42.do,2007-11-28,"Cebrones del Río, y Roperuelos, Moscas y Valcabado del Páramo, del término de Roperuelos del Páramo","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
@@ -397,7 +389,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1270554826060,Zona Regable Páramo Bajo Demarcación 7,24088,24088000100,oficial,,https://bocyl.jcyl.es/html/2010/04/05/html/BOCYL-D-05042010-17.do,2010-04-05,"Cabañeros, Conforcos y Laguna de Negrillos, del término de Laguna de Negrillos","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1270554826060,Zona Regable Páramo Bajo Demarcación 7,24088,24088000200,oficial,,https://bocyl.jcyl.es/html/2010/04/05/html/BOCYL-D-05042010-17.do,2010-04-05,"Cabañeros, Conforcos y Laguna de Negrillos, del término de Laguna de Negrillos","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
 1270554826060,Zona Regable Páramo Bajo Demarcación 7,24088,24088000300,oficial,,https://bocyl.jcyl.es/html/2010/04/05/html/BOCYL-D-05042010-17.do,2010-04-05,"Cabañeros, Conforcos y Laguna de Negrillos, del término de Laguna de Negrillos","Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona"
-1207034501469,Zona Regable Páramo Bajo Demarcación 8,,,,,,,,"Antes se usaba el decreto de «Páramo Bajo - Secano», que es otra zona; no hay ninguna fuente accesible que diga sus municipios"
 1284770365719,Los Oteros II (actualmente incluida en Los Oteros),24058,,oficial,,https://bocyl.jcyl.es/html/2019/04/22/html/BOCYL-D-22042019-18.do,2019-04-22,"los ayuntamientos que pidieron la zona: Corbillos, Gusendos, Izagre, Matanza (una dehesa), Santas Martas, Valencia de Don Juan, Valverde Enrique, Villamoratiel y Mayorga",
 1284770365719,Los Oteros II (actualmente incluida en Los Oteros),24081,,oficial,,https://bocyl.jcyl.es/html/2019/04/22/html/BOCYL-D-22042019-18.do,2019-04-22,"los ayuntamientos que pidieron la zona: Corbillos, Gusendos, Izagre, Matanza (una dehesa), Santas Martas, Valencia de Don Juan, Valverde Enrique, Villamoratiel y Mayorga",
 1284770365719,Los Oteros II (actualmente incluida en Los Oteros),24084,,oficial,,https://bocyl.jcyl.es/html/2019/04/22/html/BOCYL-D-22042019-18.do,2019-04-22,"los ayuntamientos que pidieron la zona: Corbillos, Gusendos, Izagre, Matanza (una dehesa), Santas Martas, Valencia de Don Juan, Valverde Enrique, Villamoratiel y Mayorga",
@@ -840,8 +831,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034489460,SANTOVENIA DE LA VALDONCINA-VALVERDE,24189,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034496602,Valencia-Villafer,24188,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034496602,Valencia-Villafer,24221,24221000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034497983,Payuelos 09. Joarilla-Izagre,24086,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034497983,Payuelos 09. Joarilla-Izagre,24084,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034717956,Pobladura II-Torre del Valle-Paladinos-San Román del Valle,49159,,nombre,,,,,El título del boletín no la nombra; sale del nombre de la zona
 1207034717956,Pobladura II-Torre del Valle-Paladinos-San Román del Valle,49220,,oficial,,https://bocyl.jcyl.es/html/1988/04/26/html/BOCYL-D-26041988-2.do,1988-04-26,zona de Torre del Valle-Paladinos-San Román del Valle (título),Antes faltaba parte de los lugares que nombra la fuente
 1207034717956,Pobladura II-Torre del Valle-Paladinos-San Román del Valle,49220,49220000100,oficial,,https://bocyl.jcyl.es/html/1988/04/26/html/BOCYL-D-26041988-2.do,1988-04-26,zona de Torre del Valle-Paladinos-San Román del Valle (título),Antes faltaba parte de los lugares que nombra la fuente
@@ -946,8 +935,6 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034534844,SANTIBAÑEZ DE ECLA-SAN ANDRES del Aº,34170,34170000100,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034436030,TORRECITORES Y PINEDILLO,09032,09032000400,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034436030,TORRECITORES Y PINEDILLO,09032,09032000300,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034497232,Payuelos 01. Valdepolo-Mansilla,24180,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
-1207034497232,Payuelos 01. Valdepolo-Mansilla,24094,,nombre,,,,,El título de la zona nombra estos lugares; sin fuente oficial leída
 1207034366111,FLORES DE AVILA,05073,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1961-1581,1961-01-28,el perímetro es el de su término,
 1207034366291,LANGA,05109,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1961-11078,1961-06-09,el perímetro es el de su término,
 1207034366651,BERCIAL DE ZAPARDIEL,05026,,oficial,,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1962-25981,1962-12-01,el perímetro es el de su término,
@@ -1859,3 +1846,79 @@ zona,titulo,codmun,entidad,nivel,alcance,fuente,fecha,lectura,nota
 1207034534934,VILLOTA DEL PARAMO,34245,34245000200,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-2403,1984-01-30,el perímetro incluye parte de su término,
 1207034534934,VILLOTA DEL PARAMO,34136,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-2403,1984-01-30,el perímetro incluye parte de su término,
 1207034607312,El Temeroso de Otero,40160,,oficial,parte,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1984-21177,1984-09-14,el perímetro incluye parte de su término,
+1207034497232,Payuelos 01. Valdepolo-Mansilla,24180,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497232,Payuelos 01. Valdepolo-Mansilla,24094,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497322,Payuelos 02. Santas Martas,24160,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497412,Payuelos 03. El Burgo Ranero,24024,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497533,Payuelos 04. Sta Cristina-Villamoratiel,24153,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497533,Payuelos 04. Sta Cristina-Villamoratiel,24217,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497623,Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique,24050,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497623,Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique,24191,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497623,Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique,24190,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497713,Payuelos 06. Bercianos-Gordaliza,24018,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497713,Payuelos 06. Bercianos-Gordaliza,24077,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497803,Payuelos 07. Cea-Sta Mª del Monte-Villamol,24051,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497803,Payuelos 07. Cea-Sta Mª del Monte-Villamol,24156,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497803,Payuelos 07. Cea-Sta Mª del Monte-Villamol,24215,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497803,Payuelos 07. Cea-Sta Mª del Monte-Villamol,24226,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497803,Payuelos 07. Cea-Sta Mª del Monte-Villamol,24213,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497893,Payuelos 08. Calzada del Coto-Sahagún,24031,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497893,Payuelos 08. Calzada del Coto-Sahagún,24139,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034497983,Payuelos 09. Joarilla-Izagre,24086,,oficial,,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye su término,
+1207034497983,Payuelos 09. Joarilla-Izagre,24084,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034686770,Payuelos 10. Mayorga-Melgar,47089,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034686770,Payuelos 10. Mayorga-Melgar,47088,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034686770,Payuelos 10. Mayorga-Melgar,47091,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034686770,Payuelos 10. Mayorga-Melgar,47140,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034686770,Payuelos 10. Mayorga-Melgar,47084,,oficial,parte,https://bocyl.jcyl.es/html/1999/05/03/html/BOCYL-D-03051999-11.do,1999-05-03,el perímetro incluye parte de su término,
+1207034498996,Payuelos 11.2. Villapadierna,24063,24063000900,oficial,parte,https://bocyl.jcyl.es/html/2001/09/13/html/BOCYL-D-13092001-5.do,2001-09-13,el perímetro incluye parte de su término,
+1207034500928,Payuelos 11.4. Sahechores,24063,24063000600,oficial,parte,https://bocyl.jcyl.es/html/2004/12/27/html/BOCYL-D-27122004-16.do,2004-12-27,el perímetro incluye parte de su término,
+1274433056767,Canal de Almazán Demarcación 1,42204,42204000400,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1274433056767,Canal de Almazán Demarcación 1,42204,42204000500,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1274433056767,Canal de Almazán Demarcación 1,42204,42204000100,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1270037575282,Canal de Almazán Demarcación 2,42020,,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284197999865,Canal de Almazán Demarcación 3,42068,42068000500,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284197999865,Canal de Almazán Demarcación 3,42068,42068000300,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284197999865,Canal de Almazán Demarcación 3,42068,42068000100,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284197999865,Canal de Almazán Demarcación 3,42083,42083000200,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1265096562761,Canal de Almazán Demarcación 4,42020,42020000100,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1265096562761,Canal de Almazán Demarcación 4,42020,42020000500,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284143498999,Canal de Almazán Demarcación 5,42030,42030000100,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284143498999,Canal de Almazán Demarcación 5,42030,42030000200,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1284143498999,Canal de Almazán Demarcación 5,42111,42111000200,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1265096311321,Canal de Almazán Demarcación 6,42200,42200000300,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,
+1272896883140,Canal de Almazán Demarcación 7,42200,42200000200,oficial,parte,https://bocyl.jcyl.es/html/2009/02/16/html/BOCYL-D-16022009-23.do,2009-02-16,el perímetro incluye parte de su término,"La resolución nombra también Fuentetovar, que no está en el nomenclátor"
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24113,,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24149,,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24207,,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24168,,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24212,24212000400,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24212,24212000500,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24212,24212010100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24187,24187000700,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24017,24017000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24017,24017000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24087,24087000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24087,24087000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24087,24087000400,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034500094,Zona Regable Páramo Bajo Demarcación 2,24230,24230000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24176,24176000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24127,24127000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24087,24087000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24087,24087000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24087,24087000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24087,24087000400,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24230,24230000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24230,24230000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501198,Zona Regable Páramo Bajo Demarcación 3,24230,24230000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24150,,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24017,24017000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24017,24017000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24017,24017000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000200,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000300,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000500,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000600,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24187,24187000700,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
+1207034501469,Zona Regable Páramo Bajo Demarcación 8,24212,24212010100,oficial,parte,https://bocyl.jcyl.es/html/2007/11/09/html/BOCYL-D-09112007-18.do,2007-11-09,el perímetro incluye parte de su término,
