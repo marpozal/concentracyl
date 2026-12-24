@@ -4,7 +4,7 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 
 ## Qué hay en la carpeta
 
-- `index.html`: la web entera (diseño, buscador, mapa, fichas, estadísticas).
+- `index.html`: la web entera, en cuatro vistas de las que solo se ve una cada vez: **Mapa** (buscador, filtros, lista o ficha, y mapa o tabla), **Plazos**, **Cifras** y **Metodología**.
 - `data/zonas.json`: las zonas, generado por `scripts/actualizar.py`. No lo edites a mano.
 - `data/provincias-dibujo.json`: el mapa de provincias, hecho con los límites municipales de la Junta de Castilla y León (CC BY 4.0).
 - Fondos «Satélite» y «Topográfico» del mapa de municipios: imágenes del Instituto Geográfico Nacional (PNOA y MTN), que el navegador pide a www.ign.es solo si se eligen esas vistas.
@@ -16,6 +16,12 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 - `fuentes/ngmep/`: entidades de población de Castilla y León sacadas del Nomenclátor Geográfico de Municipios y Entidades de Población (NGMEP) del IGN, más el informe del último cruce. No se publica en la web.
 - `fonts/`: las tipografías, alojadas aquí para no depender de servidores de terceros.
 - `.github/workflows/publicar.yml`: cada día a las 6:37 (hora de Madrid en invierno) descarga los datos del portal, guarda los cambios y publica la web. También se ejecuta al subir cambios.
+
+## Direcciones
+
+- Vistas: `#mapa` (la de entrada), `#plazos`, `#cifras`, `#cifras-fase`, `#metodologia` y `#limites`. Siguen valiendo las antiguas `#buscar`, `#municipios` (abre el mapa de municipios) y `#recientes`.
+- Fichas: `#zona-ID`, `#lugar-mINE` (municipio) y `#lugar-eID` (pueblo). Balsas de Riego CyL enlaza a ellas: no se pueden cambiar.
+- Filtros: van en la dirección, así que cualquier búsqueda se puede guardar o compartir. Por ejemplo, `?provincia=09&fase=6`. Son `buscar`, `provincia` (código INE), `fase` (0 a 9), `estado` (`curso` o `fin`), `plazo=abierto`, `ha` y `anio` (`mínimo-máximo`), `orden` (`nombre`, `fecha` o `sup`) y `ver=tabla`.
 
 ## Puesta en marcha (una vez)
 
@@ -30,7 +36,7 @@ Si el portal cambia sus campos o devuelve datos raros, la actualización se para
 
 ## Privacidad
 
-Sin cookies ni analítica, y sin cargar nada de servidores de terceros: todo se sirve desde la propia web.
+Sin cookies ni analítica. Todo se sirve desde la propia web, salvo las imágenes de Satélite y Topográfico, que el navegador pide al Instituto Geográfico Nacional solo si se eligen.
 Actualizado
 Publicación 14/12/2026
 Datos comprobados el 14/12/2026
