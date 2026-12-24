@@ -4,15 +4,15 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 3182 | 99.7 |
-|   de ellas, por fuente oficial | 2758 | 86.4 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1146 | 35.9 |
+| Vinculadas | 3184 | 99.7 |
+|   de ellas, por fuente oficial | 2760 | 86.5 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1148 | 36.0 |
 |     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 264 | 8.3 |
+|   de ellas, con más de un municipio | 265 | 8.3 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 1 | 0.0 |
-| Sin vincular | 9 | 0.3 |
+| Sin vincular | 7 | 0.2 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/) y lecturas una a una (fuentes/lecturas.csv). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -234,8 +234,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona regable del Río Adaja - 1ª fase | Ávila |
 | Las riberas del Cea y Valderaduey | León |
 | ZONA REGABLE C. VALDERADUEY | León |
-| Zona Regable Páramo Alto Demarcación 3 | León |
 | Zona regable del río Valdavia | Palencia |
 | La Irbienza | Segovia |
 | SOTILLOS DE CARACENA | Soria |
-| Zona Regable Páramo Bajo Demarcación 6 | Zamora |
