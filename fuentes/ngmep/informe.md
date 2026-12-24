@@ -4,15 +4,15 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 3171 | 99.3 |
-|   de ellas, por fuente oficial | 2652 | 83.1 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1040 | 32.6 |
+| Vinculadas | 3174 | 99.4 |
+|   de ellas, por fuente oficial | 2738 | 85.8 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1126 | 35.3 |
 |     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 251 | 7.9 |
+|   de ellas, con más de un municipio | 258 | 8.1 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
-| Ambiguas (nombre repetido en la provincia) | 2 | 0.1 |
-| Sin vincular | 19 | 0.6 |
+| Ambiguas (nombre repetido en la provincia) | 1 | 0.0 |
+| Sin vincular | 17 | 0.5 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/) y lecturas una a una (fuentes/lecturas.csv). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -171,7 +171,6 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Valdelagua del Cerro | Soria | oficial | 560 | 485 |
 | Amusquillo II | Valladolid | nombre | 1963 | 1591 |
 | MORALEJA DEL VINO | Zamora | nombre | 4793 | 1949 |
-| VILLANUEVA DEL CAMPO | Zamora | nombre | 4665 | 4009 |
 
 ## Pueblos del título sin enlazar
 
@@ -180,7 +179,6 @@ El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene.
 | Zona | Provincia | Parte del título | Pueblos cercanos |
 | --- | --- | --- | --- |
 | Duruelo (Blascomillán) y Montechico (Mancera de Arriba) | Ávila | Duruelo | El Convento de Duruelo |
-| ALDEA DEL PUENTE LA-VILLAMOND. | León | VILLAMOND. | Villamondrín de Rueda |
 | CAMPONARAYA-LAS CHANAS | León | LAS CHANAS | La Chana |
 | Canal de Villadangos - Canal de Velilla de la Reina | León | Canal de Villadangos | Villadangos del Páramo |
 | La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
@@ -217,7 +215,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Zona | Provincia | Candidatos |
 | --- | --- | --- |
 | CERECEDA | Burgos | «cereceda»: Cereceda (Oña), Cereceda (Valle de Mena) |
-| Barrio de San Pedro | Palencia | «barrio de san pedro»: Barrio de San Pedro (Aguilar de Campoo), Barrio de San Pedro (Alar del Rey) |
 
 ## Vinculadas con alguna parte ambigua
 
@@ -239,7 +236,6 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | --- | --- |
 | DEHESA DE ZURRAQUIN | Ávila |
 | Zona regable del Río Adaja - 1ª fase | Ávila |
-| AYNOSA, LA | Burgos |
 | Las riberas del Cea y Valderaduey | León |
 | ZONA REGABLE C. VALDERADUEY | León |
 | Zona Regable Páramo Alto Demarcación 3 | León |
@@ -253,6 +249,5 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Canal de Almazán Demarcación 5 | Soria |
 | Canal de Almazán Demarcación 6 | Soria |
 | Canal de Almazán Demarcación 7 | Soria |
-| REBOLLOSA DE LOS ESCUDEROS | Soria |
 | SOTILLOS DE CARACENA | Soria |
 | Zona Regable Páramo Bajo Demarcación 6 | Zamora |
