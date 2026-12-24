@@ -4,15 +4,15 @@ Fuente: NGMEP del IGN (BD_Municipios-Entidades, edición 2026-03), cruce por nom
 
 | Resultado | Zonas | % |
 | --- | --- | --- |
-| Vinculadas | 3174 | 99.4 |
-|   de ellas, por fuente oficial | 2738 | 85.8 |
-|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1126 | 35.3 |
+| Vinculadas | 3182 | 99.7 |
+|   de ellas, por fuente oficial | 2758 | 86.4 |
+|     de ellas, leídas una a una (fuentes/lecturas.csv) | 1146 | 35.9 |
 |     de ellas, a revisar | 1 | 0.0 |
 |   de ellas, revisadas a mano | 3 | 0.1 |
-|   de ellas, con más de un municipio | 258 | 8.1 |
+|   de ellas, con más de un municipio | 264 | 8.3 |
 |   de ellas, con alguna parte ambigua | 0 | 0.0 |
 | Ambiguas (nombre repetido en la provincia) | 1 | 0.0 |
-| Sin vincular | 17 | 0.5 |
+| Sin vincular | 9 | 0.3 |
 
 Nivel «oficial»: decretos del BOE/BOCyL (fuentes/decretos/) y lecturas una a una (fuentes/lecturas.csv). «plano»: revisadas a mano (fuentes/revisiones.csv). El resto, «nombre»: deducido, sin confirmar.
 
@@ -163,8 +163,6 @@ Ocupan más superficie que todos sus municipios juntos: probablemente falta algu
 | Margen Izquierda del Porma (Sectores III y IV) | León | oficial | 4194 | 2477 |
 | Zona Regable Páramo Alto Demarcación 1 | León | oficial | 5666 | 3841 |
 | Zona Regable Páramo Alto Demarcación 2 | León | oficial | 5736 | 3284 |
-| Zona Regable Páramo Bajo Demarcación 2 | León | oficial | 7641 | 5780 |
-| Zona Regable Páramo Bajo Demarcación 3 | León | oficial | 4989 | 3841 |
 | MAZUECOS DE VALDEGINATE | Palencia | oficial | 2285 | 1856 |
 | Martiago | Salamanca | oficial | 6290 | 4736 |
 | ALDEALCORVO | Segovia | oficial | 1128 | 608 |
@@ -182,13 +180,11 @@ El título nombra algo que coincide con un pueblo cercano y la zona no lo tiene.
 | CAMPONARAYA-LAS CHANAS | León | LAS CHANAS | La Chana |
 | Canal de Villadangos - Canal de Velilla de la Reina | León | Canal de Villadangos | Villadangos del Páramo |
 | La Ercina-San Bartolomé | León | San Bartolomé | San Bartolomé de Rueda |
-| Payuelos 05. Castrotierra-Vallecillo-Valverde Enrique | León | Castrotierra | Castrotierra de Valmadrigal |
 | Zona regable de la margen izquierda del Porma-Sectores II y III | León | Zona regable de la margen izquierda del Porma | Santibáñez de Porma, Santa Olaja de Porma |
 | Monte Viejo y Coto Minero | Salamanca | Monte Viejo | Castillejo de Martín Viejo |
 | Canal de Ines-Dem 2. Aldea de San Esteban y Soto de San Esteban | Soria | Canal de Ines | Inés |
 | Canal de Ines-Demarcación 1. Atauta- San Esteban de Gormaz | Soria | Canal de Ines | Inés |
 | El Salcedo y La Veguilla | Soria | El Salcedo | Santa Cruz de la Salceda |
-| Payuelos 10. Mayorga-Melgar | Valladolid | Melgar | Melgar de Abajo, Melgar de Arriba |
 | PIZUELO,EL-CASTRO-LA ZAMORANA | Zamora | CASTRO | Piedrahita de Castro, San Cebrián de Castro, Castronuevo |
 
 ## Decretos no usados
@@ -239,15 +235,7 @@ Se publica lo que dice el decreto; esto es lo que no cuadra con lo anterior o se
 | Las riberas del Cea y Valderaduey | León |
 | ZONA REGABLE C. VALDERADUEY | León |
 | Zona Regable Páramo Alto Demarcación 3 | León |
-| Zona Regable Páramo Bajo Demarcación 8 | León |
 | Zona regable del río Valdavia | Palencia |
 | La Irbienza | Segovia |
-| Canal de Almazán Demarcación 1 | Soria |
-| Canal de Almazán Demarcación 2 | Soria |
-| Canal de Almazán Demarcación 3 | Soria |
-| Canal de Almazán Demarcación 4 | Soria |
-| Canal de Almazán Demarcación 5 | Soria |
-| Canal de Almazán Demarcación 6 | Soria |
-| Canal de Almazán Demarcación 7 | Soria |
 | SOTILLOS DE CARACENA | Soria |
 | Zona Regable Páramo Bajo Demarcación 6 | Zamora |
