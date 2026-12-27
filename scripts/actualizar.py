@@ -43,7 +43,7 @@ def fallo(msg):
 
 
 CAMBIOS = os.path.join(os.path.dirname(__file__), "..", "data", "cambios.json")
-VIGILAR = ["titulo", "fase", "doc", "plazo", "sup", "prop", "parc", "fincas"]
+VIGILAR = ["titulo", "fase", "fecha", "doc", "plazo", "sup", "prop", "parc", "fincas"]
 
 
 def registrar_cambios(viejo, nuevo):

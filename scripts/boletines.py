@@ -178,37 +178,45 @@ def texto_html(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
 
+def sumario_bocyl(raw, d):
+    """Disposiciones de concentración parcelaria del sumario del día d y cuántas
+    disposiciones trae en total. (None, 0) si ese día no hay boletín."""
+    try:
+        h = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        h = raw.decode("latin-1")
+    if "Sumario BOCYL" not in h:
+        return None, 0
+    filas, total, org = [], 0, ""
+    for m in PARRAFO.finditer(h.split('<div id="resultados">', 1)[-1]):
+        if m.group("tit") is None:  # cabecera de organismo (puede venir vacía)
+            org = texto_html(m.group("org") or "") or org
+            continue
+        total += 1
+        tit = texto_html(m.group("tit"))
+        if not es_cp(tit):
+            continue
+        ul = re.sub(r"<!--.*?-->", "", m.group("ul"), flags=re.S)
+        pdf = re.search(r"href='([^']+\.pdf)'", ul)
+        htm = re.search(r"href='([^']+\.do)'", ul)
+        ident = re.search(r"(BOCYL-D-[\d-]+)", ul)
+        filas.append({"boletin": "BOCyL", "fecha": d.isoformat(), "id": ident.group(1) if ident else "",
+                      "organismo": org, "titulo": tit, "pdf": pdf.group(1) if pdf else "",
+                      "html": urllib.parse.urljoin("https://bocyl.jcyl.es/", htm.group(1)) if htm else ""})
+    return filas, total
+
+
 def bocyl(desde, hasta):
     filas, vacios = [], 0
     nombre = f"bocyl-{desde}-{hasta}.csv"
     for d in reintentando(dias(desde, hasta, laborables=True), BOCYL_SUM):
         raw = leer(BOCYL_SUM.format(d))
         time.sleep(PAUSA)
-        if not raw:
+        nuevas = sumario_bocyl(raw, d)[0] if raw else None
+        if nuevas is None:
             vacios += 1
             continue
-        try:
-            h = raw.decode("utf-8")
-        except UnicodeDecodeError:
-            h = raw.decode("latin-1")
-        if "Sumario BOCYL" not in h:
-            vacios += 1
-            continue
-        org = ""
-        for m in PARRAFO.finditer(h.split('<div id="resultados">', 1)[-1]):
-            if m.group("tit") is None:  # cabecera de organismo (puede venir vacía)
-                org = texto_html(m.group("org") or "") or org
-                continue
-            tit = texto_html(m.group("tit"))
-            if not es_cp(tit):
-                continue
-            ul = re.sub(r"<!--.*?-->", "", m.group("ul"), flags=re.S)
-            pdf = re.search(r"href='([^']+\.pdf)'", ul)
-            htm = re.search(r"href='([^']+\.do)'", ul)
-            ident = re.search(r"(BOCYL-D-[\d-]+)", ul)
-            filas.append({"boletin": "BOCyL", "fecha": d.isoformat(), "id": ident.group(1) if ident else "",
-                          "organismo": org, "titulo": tit, "pdf": pdf.group(1) if pdf else "",
-                          "html": urllib.parse.urljoin("https://bocyl.jcyl.es/", htm.group(1)) if htm else ""})
+        filas.extend(nuevas)
         if d.month == 1 and d.day <= 7 and d.weekday() == 0:
             print(f"BOCyL {d.year}: {len(filas)} disposiciones hasta ahora", flush=True)
             guardar(nombre, filas)

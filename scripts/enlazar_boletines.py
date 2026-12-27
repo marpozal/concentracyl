@@ -16,6 +16,8 @@ RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 PROV = {"avila": "05", "burgos": "09", "leon": "24", "palencia": "34", "salamanca": "37",
         "segovia": "40", "soria": "42", "valladolid": "47", "zamora": "49"}
 ZONA = re.compile(r"zona (?:de concentracion parcelaria )?(?:de |del |denominada )?(.+?)\s*\((?:[^()]*[,\-] ?)?(" + "|".join(PROV) + r")\)")
+# Títulos que no dicen «zona»: «concentración parcelaria de Villardeciervos (Zamora)»
+SIN_ZONA = re.compile(r"concentracion parcelaria del? (?!(?:la |las )?zonas? )([^,;:()]{2,70}?)\s*\((" + "|".join(PROV) + r")\)")
 
 
 def sin_tildes(s):
@@ -82,12 +84,13 @@ def citas_gazeta(d, c):
 def main():
     d = json.load(open(os.path.join(RAIZ, "data", "zonas.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(d["cols"])}
-    exacto, limpio, sin_articulo, nums = {}, {}, {}, {}
+    exacto, limpio, sin_articulo, nums, nombres = {}, {}, {}, {}, {}
     for z in d["zonas"]:
         p, t = z[c["prov"]], z[c["titulo"]]
         exacto.setdefault((p, norm(re.sub(r"\((?:" + "|".join(PROV) + r")\)", "", sin_tildes(t)))), []).append(z[c["id"]])
         limpio.setdefault((p, limpiar(t)), []).append(z[c["id"]])
         nums[z[c["id"]]] = numeros(t)
+        nombres[z[c["id"]]] = clave(t)
         sin_articulo.setdefault((p, clave(t), str(numeros(t))), []).append(z[c["id"]])
     out, vistos, personas, dudosos = {}, set(), 0, 0
     gazeta = citas_gazeta(d, c)
@@ -104,7 +107,11 @@ def main():
                     or "[persona]" in r["titulo"] or quitar_nombres(r["titulo"]) != r["titulo"]):
                 personas += 1
                 continue
-            for nombre, p in ZONA.findall(t):
+            hallados = ZONA.findall(t)
+            estricto = not hallados  # sin la palabra «zona» solo vale si el nombre y el número son los mismos
+            if estricto and "licencia" not in t:
+                hallados = SIN_ZONA.findall(t)
+            for nombre, p in hallados:
                 ids = exacto.get((PROV[p], norm(nombre)))
                 if not ids:
                     ids = limpio.get((PROV[p], limpiar(nombre))) or sin_articulo.get((PROV[p], clave(nombre), str(numeros(nombre)))) or []
@@ -113,6 +120,8 @@ def main():
                     if len(ids) > 1:  # «Zazuar - Regadío» podría ser Zazuar, Zazuar II o III: no se adivina
                         dudosos += 1
                         continue
+                if estricto:
+                    ids = [i for i in ids if numeros(nombre) == nums[i] and clave(nombre) == nombres[i]]
                 for zid in ids:
                     if (zid, r["id"]) in vistos:
                         continue
@@ -120,7 +129,7 @@ def main():
                     out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
     for v in out.values():
         v.sort(key=lambda x: x[1])
-    json.dump({"nota": "Disposiciones del BOE (1953-1983) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",
+    json.dump({"nota": "Disposiciones del BOE (1953-1988) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",
                "cols": ["boletin", "fecha", "id", "titulo", "pdf"], "zonas": out},
               open(os.path.join(RAIZ, "data", "boletines.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Zonas con enlaces: {len(out)} · enlaces: {sum(len(v) for v in out.values())} · "

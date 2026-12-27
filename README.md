@@ -9,13 +9,14 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 - `data/provincias-dibujo.json`: el mapa de provincias, hecho con los límites municipales de la Junta de Castilla y León (CC BY 4.0).
 - Fondos «Satélite» y «Topográfico» del mapa de municipios: imágenes del Instituto Geográfico Nacional (PNOA y MTN), que el navegador pide a www.ign.es solo si se eligen esas vistas.
 - `data/vinculos.json`: qué municipios y entidades afectan a cada zona, generado por `scripts/vincular.py`. Nivel «oficial» si lo dice una fuente oficial leída (BOE, BOCyL, memorias de la Junta) y «nombre» si solo se deduce del nombre de la zona. Se rehace cada día con `scripts/cruce_diario.py`, que enlaza las zonas nuevas; si algo falla, la web conserva el cruce anterior y GitHub avisa por correo.
-- `data/boletines.json`: disposiciones del BOE (1960-1983) y del BOCyL (1983-2026) de cada zona, emparejadas por el nombre de la zona en su título (sin comprobar). Se genera con `scripts/enlazar_boletines.py` a partir de `fuentes/boletines/*.csv`, que descarga `scripts/boletines.py` (rama buscador/5-boe). No incluye las notificaciones a particulares.
+- `data/boletines.json`: disposiciones del BOE (1953-1988) y del BOCyL (desde 1983) de cada zona, emparejadas por el nombre de la zona en su título (sin comprobar). Se genera con `scripts/enlazar_boletines.py` a partir de `fuentes/boletines/*.csv`, que descarga `scripts/boletines.py` (rama buscador/5-boe). No incluye las notificaciones a particulares.
+- `data/bocyl.json`: hasta qué BOCyL se ha leído. Cada día `scripts/bocyl_diario.py` lee los sumarios nuevos, los guarda en `fuentes/boletines/bocyl-diario.csv` sin las disposiciones que nombran a personas y rehace los enlaces. Si un día falla, la web sale con los anteriores, GitHub avisa por correo y se reintenta al día siguiente.
 - `fuentes/revisiones.csv`: vínculos revisados a mano (nivel «plano» u «oficial», con su fuente y quién los revisó). Prevalecen sobre todo lo demás.
 - `fuentes/lecturas.csv`: zonas dudosas o sin municipio que se han leído una a una en su decreto, con lo que dice la fuente y su referencia. Prevalecen sobre el cruce automático y ceden ante `revisiones.csv`. Una zona con el municipio vacío queda sin vincular a propósito. Al ejecutar `scripts/vincular.py` sale un aviso si el título de una zona nombra un pueblo cercano que no tiene enlazado; la lista está en `fuentes/ngmep/informe.md`.
 - `scripts/anonimizar.py`: quita los nombres de persona de todo lo que se guarda en `fuentes/`. Los flujos lo ejecutan antes de guardar.
 - `fuentes/ngmep/`: entidades de población de Castilla y León sacadas del Nomenclátor Geográfico de Municipios y Entidades de Población (NGMEP) del IGN, más el informe del último cruce. No se publica en la web.
 - `fonts/`: las tipografías, alojadas aquí para no depender de servidores de terceros.
-- `.github/workflows/publicar.yml`: cada día a las 6:37 (hora de Madrid en invierno) descarga los datos del portal, guarda los cambios y publica la web. También se ejecuta al subir cambios.
+- `.github/workflows/publicar.yml`: una vez al día (programado a las 5:37 UTC, aunque GitHub suele lanzarlo horas más tarde) descarga los datos del portal, guarda los cambios y publica la web. También se ejecuta al subir cambios.
 
 ## Direcciones
 
