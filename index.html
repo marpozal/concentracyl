@@ -176,6 +176,10 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
 .venc ul{list-style:none;margin:12px 0 0;padding:0}
 .venc a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:12px 0;border-top:1px solid var(--soft);color:var(--ink);text-decoration:none;font-size:15px}
 .venc a:hover{text-decoration:underline}.venc small{color:var(--mute);font-size:13px}.venc a>span{overflow-wrap:anywhere;font-weight:600}
+.nov{margin:18px 0 0;padding:0;list-style:none}.nov>li{border-top:1px solid var(--soft);padding:12px 0}.nov h4{font:600 14px 'Source Sans 3',sans-serif;color:var(--mute);margin:20px 0 6px}.nov>li:first-child h4{margin-top:0}
+.nov small{font-size:13px;color:var(--mute)}.nov ul,.camb{margin:4px 0 0;padding:0;list-style:none;font-size:15px}.nov ul li,.camb li{padding:2px 0}.nov s,.camb s{color:var(--mute)}
+.rg{display:flex;align-items:flex-end;gap:3px;height:92px;margin:12px 0 0;border-bottom:1px solid var(--line)}.rg i{flex:1;background:var(--olive2);min-height:1px;border-radius:2px 2px 0 0}.rg i:last-child{background:var(--olive)}.rg i:hover{background:var(--amber)}.rg i.nd{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,transparent 3px 6px)}
+.rgx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
 .recent{list-style:none;margin:12px 0 0;padding:0}.recent li{border-top:1px solid var(--soft)}
 .recent a{display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;color:var(--ink);text-decoration:none}
 .recent a:hover strong{text-decoration:underline}.recent time{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -378,11 +382,20 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
 </section>
 
 <section class="v" id="v-plazos" hidden><div class="wrap sec">
+  <nav class="subn" aria-label="Secciones de este apartado"><a href="#plazos" aria-current="page">Plazos</a><a href="#novedades">Novedades</a></nav>
   <h2>Plazos abiertos</h2>
   <p class="cap" style="margin:6px 0 0">Zonas donde hoy se pueden presentar alegaciones o recursos, según el portal. Confírmalo siempre en la ficha oficial.</p>
   <div class="plist" id="plist"><p>Cargando…</p></div>
   <div class="pl2"><div class="venc" id="venc"></div>
   <div><h3>Actualizadas recientemente</h3><p class="cap" id="recNote" style="margin:0"></p><ul class="recent" id="recent"></ul><div class="more" id="recMore" hidden><button type="button" class="btn" id="recBtn">Ver más</button></div></div></div>
+</div></section>
+
+<section class="v" id="v-novedades" hidden><div class="wrap sec">
+  <nav class="subn" aria-label="Secciones de este apartado"><a href="#plazos">Plazos</a><a href="#novedades" aria-current="page">Novedades</a></nav>
+  <h2>Novedades</h2>
+  <p class="cap" style="margin:6px 0 24px">Lo que cambia en el portal de la Junta y lo que se publica en el BOCyL sobre estas zonas.</p>
+  <div class="pl2"><div><h3>Cambios en los datos de las zonas</h3><p class="cap" id="novN" style="margin:0"></p><ul class="nov" id="nov"><li>Cargando…</li></ul><div class="more" id="novMore" hidden><button type="button" class="btn" id="novBtn">Ver más</button></div></div>
+  <div><h3>Últimas disposiciones en el BOCyL</h3><p class="cap" id="novBN" style="margin:0"></p><ul class="bl" id="novB"><li>Cargando…</li></ul></div></div>
 </div></section>
 
 <section class="v" id="v-cifras" hidden><div class="wrap sec">
@@ -411,6 +424,8 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
     </div>
     <div class="card ancha scroll" tabindex="0" role="region" aria-label="Tabla por provincia"><h3>Todas las cifras por provincia</h3><p class="sub">Pulsa una cabecera para ordenar y una provincia para ver sus zonas.</p>
       <table class="t" id="ptabT"><thead><tr id="pthead"></tr></thead><tbody id="ptab"></tbody></table></div>
+    <div class="card scroll" tabindex="0" role="region" aria-label="Regadío por provincia"><h3>El regadío, por provincia</h3><p class="sub">Todo el regadío de cada provincia, esté o no en zonas concentradas.</p><div id="regT"><p>Cargando…</p></div><p class="note">Fuente: <a href="https://analisis.datosabiertos.jcyl.es/explore/dataset/superficies-de-cultivos-municipales/" target="_blank" rel="noopener">superficies de cultivos municipales</a>, Junta de Castilla y León (CC BY 4.0). «Cultivo regado»: parte de las tierras de cultivo que está en regadío. No se da la variación por años porque algunos municipios saltan de golpe, seguramente por revisiones de la estadística, y bastan para falsear el total de una provincia.</p></div>
+    <div class="card"><h3>Concentraciones en curso donde más se riega</h3><p class="sub">Los diez municipios con más regadío que tienen alguna zona en curso. No significa que la zona sea de regadío.</p><ul class="zl" id="regL"></ul></div>
   </div>
 </div></section>
 
@@ -435,7 +450,8 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
         <li>Una vez al día se descarga el conjunto completo desde la API del portal. La hora varía; la fecha de la última comprobación sale debajo de la lista de zonas.</li>
         <li>También a diario se leen los sumarios nuevos del BOCyL, para enlazar cada disposición con su zona. La ficha dice hasta qué boletín se ha leído.</li>
         <li>Antes de publicar se comprueba que llegan más de 2.500 zonas, que están todos los campos y que provincias, fases y documentos tienen valores conocidos. Si algo falla, no se publica y se mantienen los datos del día anterior.</li>
-        <li>Desde el 14/12/2026 se guarda cada día qué ha cambiado respecto al anterior (fase, fecha, plazo, cifras, zonas nuevas o retiradas). El portal solo ofrece la foto del día.</li>
+        <li>Cada día se guarda qué ha cambiado respecto al anterior (fase, fecha, plazo, cifras, zonas nuevas o retiradas) y se enseña en <a href="#novedades">Novedades</a>. El portal solo ofrece la foto del día.</li>
+        <li>El regadío de cada municipio sale de otro conjunto de la Junta, <a href="https://analisis.datosabiertos.jcyl.es/explore/dataset/superficies-de-cultivos-municipales/" target="_blank" rel="noopener">«Superficies de cultivos municipales»</a>, y se cruza por el código INE. Se vuelve a leer cuando el portal lo modifica.</li>
       </ul>
       <h3>Cómo se presentan</h3>
       <ul>
@@ -470,7 +486,8 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
     <ul style="margin-top:14px">
       <li>Los datos del portal no traen el municipio ni el perímetro de cada zona. El mapa marca municipios enteros, aunque la zona ocupe solo una parte, y las relaciones «deducidas» del nombre están sin confirmar. De unas pocas zonas no se conoce ningún municipio: salen en la lista, no en el mapa.</li>
       <li id="exclLi">No se suman en los totales las zonas con datos que parecen erróneos o que están incluidas en otra zona.</li>
-      <li>Cada zona trae solo su fase actual y una fecha. La web guarda los cambios desde el 14/12/2026; antes de esa fecha no hay historial.</li>
+      <li>Cada zona trae solo su fase actual y una fecha. La web guarda los cambios desde el 10/12/2026; antes de esa fecha no hay historial.</li>
+      <li>Cuánto se riega dentro de cada zona: el regadío se publica por municipio entero.</li>
       <li>Los plazos son los que publica el portal. Confírmalos siempre en la ficha oficial de la zona.</li>
       <li>Las explicaciones de cada fase son orientativas y no sustituyen a la información oficial.</li>
       <li>La superficie se muestra en hectáreas, como entendemos que la publica el portal.</li>
@@ -574,8 +591,8 @@ Promise.all([fetch('data/zonas.json').then((r) => r.json()), fetch('data/provinc
    y los filtros en la consulta (?provincia=09&fase=6). history.state guarda, en cada entrada,
    v: la vista que hay debajo de la ficha · n: cuántas fichas se han abierto encima de ella ·
    d: 1 si la primera ficha venía de un enlace (no hay lista a la que volver) · y: desplazamiento */
-const VIS = { mapa: '', plazos: 'Plazos', cifras: 'Cifras por provincia', 'cifras-fase': 'Cifras por fase y fecha', metodologia: 'Metodología', limites: 'Lo que esta web no sabe' };
-const PEST = { 'cifras-fase': 'cifras', limites: 'metodologia' };
+const VIS = { mapa: '', plazos: 'Plazos', novedades: 'Novedades', cifras: 'Cifras por provincia', 'cifras-fase': 'Cifras por fase y fecha', metodologia: 'Metodología', limites: 'Lo que esta web no sabe' };
+const PEST = { novedades: 'plazos', 'cifras-fase': 'cifras', limites: 'metodologia' };
 const ANTES = { buscar: 'mapa', municipios: 'mapa', recientes: 'plazos' }; // direcciones de la web de una sola página
 const ANCHO = matchMedia('(min-width:901px),(min-width:600px) and (max-height:520px)');
 let vista = 'mapa', titFicha = '', tGuarda = 0, tY = 0, volviendo = false;
@@ -585,8 +602,10 @@ const titula = () => { document.title = [titFicha || VIS[vista], 'Concentra CyL'
 function muestra(v, y) {
   vista = v; document.body.dataset.v = v; for (const k in VIS) $('v-' + k).hidden = k !== v;
   $('tabs').querySelectorAll('a').forEach((a) => { if (a.hash === '#' + (PEST[v] || v)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('ctip').hidden = true; titula(); acomoda(); scrollTo(0, y || 0);
+  $('ctip').hidden = true; titula(); acomoda(); if (S.geo) alEntrar(); scrollTo(0, y || 0);
 }
+// Lo que solo se descarga al abrir su vista
+function alEntrar() { if (vista === 'novedades') renderNovedades(); if (vista === 'cifras') renderRegadio(); }
 function ponModo(m) { // a la derecha, mapa o tabla; en el móvil, mapa o lista (o la tabla)
   S.modo = m; $('v-mapa').dataset.m = m;
   $('modo').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === m)));
@@ -752,6 +771,8 @@ function initControls() {
   new IntersectionObserver((es) => { if (es[0].isIntersecting) mas(); }).observe($('lsMore'));
   $('ls').addEventListener('pointerover', (e) => { const a = e.pointerType === 'mouse' && e.target.closest('a'); if (a && MM && MM.g && CAPA === 'mun') $('mm').querySelector('.mh').setAttribute('d', dDe(codsDe(byId[a.dataset.zid]))); });
   $('ls').addEventListener('pointerleave', () => { if (MM && MM.g) $('mm').querySelector('.mh').setAttribute('d', ''); });
+  $('novBtn').addEventListener('click', () => { novShown += 60; renderNovedades(); });
+  bindTips($('drawer'));
   $('recBtn').addEventListener('click', () => { S.recShown += 16; renderRecent(); });
   $('csv').addEventListener('click', downloadCSV);
   $('shade').addEventListener('click', cerrar);
@@ -777,7 +798,7 @@ function initControls() {
   ['funnel', 'ind', 'bars', 'grid', 'line', 'ptab'].forEach((id) => bindTips($(id)));
 }
 
-function renderAll() { pinta(); renderKPIs(); renderPlazos(); renderRecent(); renderStats(); renderCmpBar(); }
+function renderAll() { pinta(); renderKPIs(); renderPlazos(); renderRecent(); renderStats(); renderCmpBar(); alEntrar(); }
 // Todo lo que depende de los filtros
 function pinta() { renderList(); renderAct(); renderProvPanel(); renderMetrics(); renderMap(); mmPaint(); if (S.modo === 'tabla') renderTable(); }
 function renderMetrics() {
@@ -822,9 +843,75 @@ function renderRecent() {
   const from = daysAgo(30); let list = S.zs.filter((z) => z.act && z.act >= from), note = 'Zonas que el portal ha modificado en los últimos 30 días. El portal no dice qué cambió.';
   if (!list.length) { list = S.zs.slice(); note = 'Últimas zonas modificadas en el portal. El portal no dice qué cambió.'; }
   list = list.sort((a, b) => (a.act > b.act ? -1 : a.act < b.act ? 1 : a.titulo.localeCompare(b.titulo)));
-  $('recNote').textContent = note;
+  $('recNote').innerHTML = note + ' Lo que ha detectado esta web está en <a href="#novedades">Novedades</a>.';
   $('recent').innerHTML = list.slice(0, S.recShown).map((z) => `<li>${zA(z, `<time datetime="${esc(z.act)}">${fdate(z.act)}</time><span><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])}</small></span><span class="tag ${tagCls(z)}">${FC[z.fase]}</span>`, '')}</li>`).join('');
   $('recMore').hidden = list.length <= S.recShown;
+}
+/* Novedades: data/cambios.json, que rellena scripts/actualizar.py al comparar cada día con el anterior */
+let CAMB = null, cambP = null, novShown = 30;
+function cargarCambios() {
+  if (!cambP) cambP = fetch('data/cambios.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((c) => { CAMB = c; }).catch(() => { CAMB = null; cambP = null; });
+  return cambP;
+}
+const CAMN = { titulo: 'Nombre', fase: 'Fase', fecha: 'Fecha de aprobación', doc: 'Documento', plazo: 'Fin de plazo', sup: 'Superficie', prop: 'Propietarios', parc: 'Parcelas', fincas: 'Fincas' };
+function cambioHtml(c) {
+  if (c.t === 'nueva') return 'Zona nueva en el portal';
+  if (c.t === 'retirada') return 'El portal ya no la publica';
+  const v = (x) => (x == null || x === '' ? 'sin dato' : c.t === 'fase' ? FC[x] : c.t === 'doc' ? DOCS[x] : c.t === 'fecha' || c.t === 'plazo' ? fdate(x) : c.t === 'sup' ? fmt(x) + ' ha' : c.t === 'titulo' ? x : fmt(x));
+  return `${CAMN[c.t] || esc(c.t)}: <s>${esc(v(c.de))}</s> → <strong>${esc(v(c.a))}</strong>`;
+}
+function renderNovedades() {
+  cargarCambios().then(() => {
+    if (!CAMB) { $('novN').textContent = ''; $('nov').innerHTML = '<li>No se ha podido cargar el historial. Prueba a recargar la página.</li>'; return; }
+    const g = new Map(); CAMB.cambios.forEach((c) => { const k = c.f + c.id; if (!g.has(k)) g.set(k, { f: c.f, id: c.id, l: [] }); g.get(k).l.push(c); });
+    const a = [...g.values()].sort((x, y) => (x.f > y.f ? -1 : x.f < y.f ? 1 : 0)); let dia = '';
+    $('novN').textContent = `Se compara el portal con el día anterior desde el ${fdate(CAMB.desde)}. La fecha es la del día en que esta web detectó el cambio, que puede ser un avance de la zona o la corrección de un dato.`;
+    $('nov').innerHTML = a.slice(0, novShown).map((x) => { const z = S.zs[byId[x.id]], q = x.l.find((c) => c.t === 'retirada'), h = x.f !== dia ? `<h4>${fdate(dia = x.f)}</h4>` : '';
+      return `<li>${h}${z ? zA(z) + ` <small>${esc(S.pn[z.prov])}</small>${x.l.some((c) => c.t === 'fase') ? ' <span class="tag cur">Cambia de fase</span>' : ''}` : `<strong>${esc(nice(String(q ? q.de : 'Zona ' + x.id)))}</strong>`}<ul>${x.l.map((c) => `<li>${cambioHtml(c)}</li>`).join('')}</ul></li>`; }).join('') || '<li>Todavía no ha cambiado nada.</li>';
+    $('novMore').hidden = a.length <= novShown;
+  });
+  cargarBoletines().then(() => {
+    const m = new Map(); Object.entries(BOL).forEach(([id, l]) => { const z = S.zs[byId[id]]; if (z) l.forEach((b) => { if (b[0] !== 'BOCyL') return; const k = b[1] + b[2] + b[3]; if (!m.has(k)) m.set(k, { b, z: [] }); m.get(k).z.push(z); }); });
+    const a = [...m.values()].sort((x, y) => (x.b[1] > y.b[1] ? -1 : 1)).slice(0, 12);
+    $('novBN').textContent = a.length ? `Emparejadas con cada zona por su nombre, sin comprobar.${BOCH ? ` BOCyL leído hasta el ${fdate(BOCH)}.` : ''}` : '';
+    $('novB').innerHTML = a.map(({ b, z }) => `<li><div><a href="${esc(bolUrl(b))}" target="_blank" rel="noopener"><strong>${fdate(b[1])}</strong> · ${esc(b[3])}</a><small>${z.length === 1 ? 'Zona' : 'Zonas'}: ${z.slice(0, 5).map((x) => `<a href="#zona-${esc(x.id)}">${esc(x.titulo)}</a>`).join(', ')}${z.length > 5 ? ' y ' + (z.length - 5) + ' más' : ''}</small></div></li>`).join('') || '<li>No se han podido cargar los boletines.</li>';
+  });
+}
+
+/* Regadío por municipio (data/regadio.json, de scripts/regadio.py) */
+const REGF = 'https://analisis.datosabiertos.jcyl.es/explore/dataset/superficies-de-cultivos-municipales/';
+let REG = null, regP = null;
+function cargarRegadio() {
+  if (!regP) regP = fetch('data/regadio.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { REG = d; }).catch(() => { REG = null; regP = null; });
+  return regP;
+}
+function regHtml(cod, nombre) {
+  const m = REG && REG.municipios[cod]; if (!m) return '';
+  const [s, rep, cult] = m, A = REG.anios, u = A.length - 1, mx = Math.max(...s, 1), hoy = s[u], p = s.findIndex((v) => v != null), tit = '<h3 style="font-size:18px;margin:0 0 4px">Regadío en el municipio</h3>';
+  const pie = `<p class="cap" style="margin:8px 0 0">Todo el término municipal, no solo las zonas concentradas. Fuente: <a href="${REGF}" target="_blank" rel="noopener">superficies de cultivos municipales</a>, Junta de Castilla y León (CC BY 4.0). El último año publicado es ${A[u]}.</p>`;
+  if (!s.some((v) => v)) return `${tit}<p style="margin:0">La Junta no registra regadío en ${esc(nombre)} entre ${A[0]} y ${A[u]}.</p>${pie}`;
+  // Un salto brusco de un año a otro suele venir de cómo se hizo la estadística, no del campo
+  const salto = s.map((v, i) => i && v != null && s[i - 1] != null && Math.abs(v - s[i - 1]) >= 100 && Math.abs(v - s[i - 1]) >= .4 * Math.max(v, s[i - 1]) ? A[i] : 0).filter(Boolean);
+  const partes = [[rep[0], 'tierras de cultivo'], [rep[1], 'prados'], [rep[2], 'arbolado'], [rep[3], 'otras superficies']].filter((x) => x[0]);
+  return `${tit}<p style="margin:0;font-size:17px"><strong>${fmt(hoy)} ha</strong> en ${A[u]}${cult && rep[0] ? `. Se riega el ${fmtD(rep[0] / cult * 100, rep[0] / cult < .1 ? 1 : 0)} % de sus tierras de cultivo` : ''}.${!salto.length && s[p] !== hoy ? ` En ${A[p]} eran ${fmt(s[p])} ha.` : ''}</p>
+    <div class="rg" role="img" aria-label="Hectáreas de regadío de ${esc(nombre)} por año, de ${A[0]} a ${A[u]}. La tabla de debajo las detalla.">${s.map((v, i) => `<i${v == null ? ' class="nd"' : ''} style="height:${v == null ? 100 : v / mx * 100}%" data-tip="${A[i]}: ${v == null ? 'sin dato' : fmt(v) + ' ha'}"></i>`).join('')}</div><div class="rgx"><span>${A[0]}</span><span>${A[u]}</span></div>
+    ${salto.length ? `<p class="cap" style="margin:6px 0 0"><strong>Ojo:</strong> la cifra da un salto brusco en ${salto.length > 1 ? salto.slice(0, -1).join(', ') + ' y ' + salto.at(-1) : salto[0]}. Puede deberse a una revisión de la estadística y no a un cambio real.</p>` : ''}
+    ${partes.length > 1 ? `<p class="cap" style="margin:6px 0 0">En ${A[u]}: ${partes.map(([v, t]) => fmt(v) + ' ha de ' + t).join(', ')}.</p>` : ''}
+    <details class="noprint"><summary>Ver las cifras de cada año</summary><table class="t"><thead><tr><th>Año</th><th class="num">Regadío (ha)</th></tr></thead><tbody>${s.map((v, i) => `<tr><td>${A[i]}</td><td class="num">${v == null ? 'Sin dato' : fmt(v)}</td></tr>`).join('')}</tbody></table></details>${pie}`;
+}
+function ponRegadio(cod, nombre) { // en la ficha de municipio
+  const t = location.hash; cargarRegadio().then(() => { const el = $('lReg'); if (el && location.hash === t) el.innerHTML = regHtml(cod, nombre); });
+}
+function renderRegadio() { // en «Cifras»
+  Promise.all([cargarRegadio(), cargarLugares()]).then(() => {
+    if (!REG) { $('regT').innerHTML = '<p>No se han podido cargar los datos de regadío. Prueba a recargar la página.</p>'; return; }
+    const A = REG.anios, u = A.length - 1, P = {}, tot = [0, 0, 0];
+    Object.entries(REG.municipios).forEach(([c, [s, rep, cult]]) => { const v = [s[u] || 0, rep[0], cult || 0], q = (P[c.slice(0, 2)] = P[c.slice(0, 2)] || [0, 0, 0]); v.forEach((x, i) => { q[i] += x; tot[i] += x; }); });
+    const fila = (n, [b, r, c]) => `<tr><th scope="row" style="font-weight:400;color:var(--ink);font-size:15px">${n}</th><td class="num">${fmt(b)}</td><td class="num">${fmtD(r / c * 100, 1)} %</td></tr>`;
+    $('regT').innerHTML = `<table class="t"><thead><tr><th>Provincia</th><th class="num">Hectáreas en ${A[u]}</th><th class="num">Cultivo regado</th></tr></thead><tbody>${Object.entries(P).sort((x, y) => y[1][0] - x[1][0]).map(([id, v]) => fila(esc(S.pn[id]), v)).join('')}${fila('<strong>Castilla y León</strong>', tot)}</tbody></table>`;
+    const l = LUG.filter((x) => x.tipo === 'm' && REG.municipios[x.codmun]).map((x) => ({ x, ha: REG.municipios[x.codmun][0][u] || 0, n: x.zs.filter((q) => S.zs[q.i].fase < 9).length })).filter((q) => q.n && q.ha).sort((a, b) => b.ha - a.ha);
+    $('regL').innerHTML = l.slice(0, 10).map(({ x, ha, n }) => `<li><a class="zrow" href="#lugar-${esc(x.k)}"><span><strong>${esc(x.nombre)}</strong> <small style="color:var(--mute)">${esc(S.pn[x.prov])} · ${n} en curso</small></span><span>${fmt(ha)} ha</span></a></li>`).join('');
+  });
 }
 function renderEstados() {
   $('estados').innerHTML = [['todas', 'Todas'], ['curso', 'En curso'], ['fin', 'Finalizadas']].map(([k, l]) => `<button class="chip" type="button" data-e="${k}" aria-pressed="${S.estado === k}">${l}</button>`).join('') + `<button class="chip" type="button" data-pl aria-pressed="${S.plazo}">Con plazo abierto</button>`;
@@ -981,6 +1068,7 @@ function openZone(i) {
       <p style="margin:10px 0 0;font-size:15px;color:#4A463B">${FTXT[z.fase]}</p></div>
     ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>` : ''}
     <div id="zLug"></div>
+    <div id="zCam"></div>
     <div id="zBol" class="noprint"></div>
     <a class="off big" href="${esc(z.link)}" target="_blank" rel="noopener"><span>Ver documentos y planos en la ficha oficial de la Junta ↗</span><small>Memorias, bases, proyecto, planos y anuncios publicados por la Junta</small></a>
     <div class="facts"><div><small>Superficie</small><b>${fmt(z.sup)} ha</b></div><div><small>Propietarios</small><b>${fmt(z.prop)}</b></div><div><small>Parcelas aportadas</small><b>${fmt(z.parc)}</b></div><div><small>Fincas resultantes</small><b>${fmt(z.fincas)}</b></div></div>
@@ -991,6 +1079,8 @@ function openZone(i) {
     <button class="btn noprint" type="button" id="dPrint" style="justify-content:center">Imprimir o guardar en PDF</button>
     <p class="cap noprint" style="margin:0">Fuente: Junta de Castilla y León · Datos abiertos (CC BY 4.0). Consulta: ${fdate(today())}.</p></div>`);
   const sigue = () => abierta() && location.hash === '#zona-' + z.id;
+  cargarCambios().then(() => { const el = $('zCam'); if (!el || !sigue() || !CAMB) return; const l = CAMB.cambios.filter((c) => String(c.id) === String(z.id)).reverse(); let dia = '';
+    if (l.length) el.innerHTML = `<h3 style="font-size:18px;margin:0">Qué ha cambiado en el portal</h3><ul class="camb">${l.map((c) => `<li>${c.f !== dia ? `<small style="color:var(--mute)">Detectado el ${fdate(dia = c.f)}</small><br>` : ''}${cambioHtml(c)}</li>`).join('')}</ul>`; });
   cargarBoletines().then(() => { const el = $('zBol'); if (!el || !sigue()) return;
     el.innerHTML = bolHtml((BOL[z.id] || []).slice().reverse(), 'En el BOE y el BOCyL', false); });
   cargarLugares().then(() => { const el = $('zLug'); if (!el || !sigue()) return; const ls = ZL[z.i] || [], cods = codsDe(z.i);
@@ -1066,7 +1156,7 @@ function openLugar(k) {
   if (!l) { // municipio sin ninguna zona: Balsas de Riego CyL también enlaza a estos
     const t = location.hash; if (k[0] !== 'm') { oculta(); return; }
     initMunMap().then(() => { if (location.hash !== t) return; const m = MM && MM.mun && MM.mun.find((x) => 'm' + x.id === k); if (!m || k.startsWith('m53')) { oculta(); return; }
-      abrir(m.nombre, `<div class="dz"><div><span class="kind mun">Municipio</span><h2 class="dtit">${esc(m.nombre)}</h2></div><p style="margin:0">No nos consta ninguna zona de concentración parcelaria en este municipio. Puede haber alguna que el portal no relacione con él.</p><div id="lMapa"></div></div>`);
+      abrir(m.nombre, `<div class="dz"><div><span class="kind mun">Municipio</span><h2 class="dtit">${esc(m.nombre)}</h2></div><p style="margin:0">No nos consta ninguna zona de concentración parcelaria en este municipio. Puede haber alguna que el portal no relacione con él.</p><div id="lMapa"></div><div id="lReg"></div></div>`); ponRegadio(m.id, m.nombre);
       const mk = { cods: [m.id], prov: m.id.slice(0, 2), txt: `Marcado el municipio de ${m.nombre}.` }; botonMapa($('lMapa'), mk, '#lugar-' + k); marcar(mk); });
     return;
   }
@@ -1090,12 +1180,13 @@ function openLugar(k) {
       const as = Object.values(ANT).filter((a) => a.codmun === l.codmun); return as.length ? as.map((a) => `<p class="cap" style="margin:0"><strong>${esc(a.nombre)}</strong> ${antTxt(a, l.nombre)}</p>`).join('') : ''; })()}
     <div id="lMapa" class="noprint"></div>
     <div>${cuerpo}</div>
+    <div id="lReg"></div>
     <div id="lBol"></div>
     ${mun ? `<a class="off" href="#lugar-${esc(mun.k)}"><span>Ver todas las zonas del municipio de ${esc(mun.nombre)}</span></a>` : ''}
     <p class="leg"><span><span class="niv oficial">Oficial</span> BOE o BOCyL</span><span><span class="niv plano">Plano</span> planos de la Junta</span><span><span class="niv nombre">Deducido</span> por el nombre, sin confirmar</span></p>
     <p class="cap" style="margin:0">Superficie: la que publica la Junta para cada zona entera, aunque solo una parte esté en este ${l.tipo === 'm' ? 'municipio' : 'pueblo'}. Municipios y pueblos: Nomenclátor Geográfico de Municipios y Entidades de Población (IGN). Zonas: Junta de Castilla y León, datos abiertos (CC BY 4.0).</p></div>`);
   const mk = { cods: [l.codmun], prov: l.prov, txt: l.tipo === 'm' ? `Marcado el municipio de ${l.nombre}.` : `Marcado el municipio de ${l.municipio}, al que pertenece ${l.nombre}.` };
-  botonMapa($('lMapa'), mk, '#lugar-' + k); marcar(mk);
+  botonMapa($('lMapa'), mk, '#lugar-' + k); marcar(mk); if (l.tipo === 'm') ponRegadio(l.codmun, l.nombre);
   cargarBoletines().then(() => { const el = $('lBol'); if (!el || location.hash !== '#lugar-' + k) return;
     const items = []; zs.forEach((x) => (BOL[x.z.id] || []).forEach((b) => items.push(Object.assign(b.slice(), { z: x.z.titulo }))));
     items.sort((a, b) => (a[1] > b[1] ? -1 : 1)); el.innerHTML = bolHtml(items, 'Sus zonas en el BOE y el BOCyL', true); });
