@@ -293,6 +293,8 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
   .mmq p{right:auto;left:0}.tw{padding:0 12px 20px}
   .pl2,.cols{grid-template-columns:minmax(0,1fr)}
 }
+/* Móvil muy estrecho o con la pantalla ampliada: el nombre y el enlace caben en una sola fila */
+@media (max-width:359.98px){.brand{padding-left:10px;font-size:18px;gap:7px}.brand .logo{width:31px;height:25px}.her{padding-right:10px;font-size:12.5px}.tabs a{padding:4px 8px 0;font-size:15px}}
 @media (min-width:600px) and (max-width:900.98px) and (max-height:520px){
   :root{--hh:48px;--izq:330px}.top{gap:10px;padding:0 12px}.brand{font-size:19px;gap:8px}.brand .logo{width:32px;height:26px}.tabs a{font-size:15px;padding:4px 8px 0}.her{font-size:13px}
 }
@@ -430,9 +432,10 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
       <p class="lead">La fase, la superficie, los plazos y las demás cifras de cada zona salen de un único conjunto de datos abiertos de la Junta, «Concentración Parcelaria». Ese conjunto no dice a qué municipios afecta cada zona: esa relación la hace esta web con el BOE, el BOCyL y los planos o, si no hay otra cosa, con el nombre de la zona.</p>
       <h3>Cómo se actualizan los datos</h3>
       <ul>
-        <li>Cada día a las 6:37 se descarga el conjunto completo desde la API del portal.</li>
+        <li>Una vez al día se descarga el conjunto completo desde la API del portal. La hora varía; la fecha de la última comprobación sale debajo de la lista de zonas.</li>
+        <li>También a diario se leen los sumarios nuevos del BOCyL, para enlazar cada disposición con su zona. La ficha dice hasta qué boletín se ha leído.</li>
         <li>Antes de publicar se comprueba que llegan más de 2.500 zonas, que están todos los campos y que provincias, fases y documentos tienen valores conocidos. Si algo falla, no se publica y se mantienen los datos del día anterior.</li>
-        <li>Desde el 14/12/2026 se guarda cada día qué ha cambiado respecto al anterior (fase, plazo, cifras, zonas nuevas o retiradas). El portal solo ofrece la foto del día.</li>
+        <li>Desde el 14/12/2026 se guarda cada día qué ha cambiado respecto al anterior (fase, fecha, plazo, cifras, zonas nuevas o retiradas). El portal solo ofrece la foto del día.</li>
       </ul>
       <h3>Cómo se presentan</h3>
       <ul>
@@ -536,7 +539,7 @@ const today = () => iso(new Date());
 const daysAgo = (n) => { const t = new Date(); t.setDate(t.getDate() - n); return iso(t); };
 const daysTo = (s) => Math.round((new Date(s + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 86400000);
 const quedan = (d) => (d <= 0 ? 'Acaba hoy' : d === 1 ? 'Queda 1 día' : 'Quedan ' + d + ' días');
-const since = (s) => { const d = -daysTo(s); if (d < 1) return 'hoy'; if (d < 45) return 'hace ' + d + (d === 1 ? ' día' : ' días'); const m = Math.round(d / 30.44); if (m < 24) return 'hace ' + m + ' meses'; const y = Math.floor(m / 12), r = m % 12; return 'hace ' + y + ' años' + (r ? ' y ' + r + (r === 1 ? ' mes' : ' meses') : ''); };
+const since = (s) => { const d = -daysTo(s); if (d < 1) return 'hoy'; if (d < 45) return 'hace ' + d + (d === 1 ? ' día' : ' días'); const m = Math.round(d / 30.44); if (m < 24) return 'hace ' + m + (m === 1 ? ' mes' : ' meses'); const y = Math.floor(m / 12), r = m % 12; return 'hace ' + y + ' años' + (r ? ' y ' + r + (r === 1 ? ' mes' : ' meses') : ''); };
 const privada = (z) => /iniciativa privada/i.test(z.titulo);
 const tagCls = (z) => (z.fase === 9 ? 'fin' : z.plazo && z.plazo >= today() ? 'hot' : 'cur');
 const zA = (z, inner, cls) => `<a class="${cls === undefined ? 'zlink' : cls}" href="#zona-${esc(z.id)}" data-zid="${esc(z.id)}">${inner == null ? esc(z.titulo) : inner}</a>`;
@@ -666,7 +669,7 @@ function aggregate() {
   IND.forEach((ind) => { indCyL[ind.k] = calc(S.zs, ind); Object.keys(S.pn).forEach((id) => { (indP[id] = indP[id] || {})[ind.k] = calc(S.zs.filter((z) => z.prov === id), ind); }); });
 }
 function zoneInd(z, ind) { if (/[sd]/.test(z.excl)) return null; const x = ind.num(z), y = ind.den(z); if (x == null || !y || ((ind.k === 'red' || ind.k === 'parcFinca') && !z.fincas)) return null; return (x / y) * (ind.pct ? 100 : 1); }
-const nameMatch = (n, q) => !q || n.includes(q);
+const nameMatch = (n, q) => q.split(/\s+/).every((w) => n.includes(w)); // todas las palabras, en cualquier orden
 function filtered(sinProv) {
   const q = norm(S.q.trim()), t = today();
   const supOn = S.supMin > 0 || S.supMax < 35000, yOn = S.yMin > 1950 || S.yMax < AHORA; // con un filtro activo, las zonas sin ese dato no salen
@@ -837,10 +840,10 @@ function renderList() {
   $('rt').innerHTML = list.length ? `<b>${fmt(list.length)}</b> ${list.length === 1 ? 'zona' : 'zonas'}<br>${cur ? fmt(cur) + ' en curso' : list.length === 1 ? 'Finalizada' : 'Todas finalizadas'}${sin ? ` · ${fmt(sin)} sin municipio` : ''}` : '<b>Ninguna zona</b>';
   const q = norm(S.q.trim()); let lug = '';
   if (q.length > 1) {
-    const all = (LUG || []).filter((l) => l.n.includes(q) && (!S.prov || l.prov === S.prov));
+    const all = [...(LUG || []), ...SINZ].filter((l) => nameMatch(l.n, q) && (!S.prov || l.prov === S.prov));
     const ls = all.sort((a, b) => ((b.n === q) - (a.n === q)) || (b.n.startsWith(q) - a.n.startsWith(q)) || ((a.tipo === 'e') - (b.tipo === 'e')) || (b.zs.length - a.zs.length) || a.n.localeCompare(b.n)).slice(0, 5);
     lug = !LUG ? '<p class="gh"><span>Cargando municipios y pueblos…</span></p>' : ls.length ? `<p class="gh"><span>Municipios y pueblos</span><span>${all.length > ls.length ? ls.length + ' de ' + fmt(all.length) : all.length}</span></p><ul class="res">${ls.map((l) => { const c = l.zs.filter((x) => S.zs[x.i].fase < 9).length;
-      return `<li><a class="it lug" href="#lugar-${esc(l.k)}"${l.n === q ? ' data-igual="1"' : ''}><span class="kind ${l.tipo === 'm' ? 'mun' : 'ent'}">${l.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><strong>${esc(l.nombre)}</strong><span class="tag cur">${l.zs.length} ${l.zs.length === 1 ? 'zona' : 'zonas'}</span><small>${l.tipo === 'm' ? esc(S.pn[l.prov]) : 'Municipio de ' + esc(l.municipio) + ' · ' + esc(S.pn[l.prov])}${c ? ` · ${c} en curso` : ''}</small></a></li>`; }).join('')}</ul>` : '';
+      return `<li><a class="it lug" href="#lugar-${esc(l.k)}"${l.n === q ? ' data-igual="1"' : ''}><span class="kind ${l.tipo === 'm' ? 'mun' : 'ent'}">${l.tipo === 'm' ? 'Municipio' : 'Pueblo'}</span><strong>${esc(l.nombre)}</strong><span class="tag ${l.zs.length ? 'cur' : 'fin'}">${l.zs.length || 'Sin'} ${l.zs.length === 1 ? 'zona' : 'zonas'}</span><small>${l.tipo === 'm' ? esc(S.pn[l.prov]) : 'Municipio de ' + esc(l.municipio) + ' · ' + esc(S.pn[l.prov])}${c ? ` · ${c} en curso` : ''}</small></a></li>`; }).join('')}</ul>` : '';
   }
   $('ira').innerHTML = lug;
   $('lsH').hidden = !lug || !list.length; $('lsH').innerHTML = `<span>Zonas con ese nombre</span><span>${fmt(list.length)}</span>`;
@@ -1013,23 +1016,24 @@ function portalHtml(z) {
   return `<div><h3 style="font-size:18px;margin:0 0 4px">Datos del portal de datos abiertos</h3><p class="cap" style="margin:0 0 6px">Todos los campos que publica la Junta para esta zona, tal cual.</p><table class="t pd"><tbody>${rows.map(([k, x]) => `<tr><th scope="row">${k}</th><td>${x}</td></tr>`).join('')}</tbody></table></div>`;
 }
 /* Municipios y pueblos (data/vinculos.json): qué zonas afectan a cada uno */
-let LUG = null, LUGK = {}, ZL = {}, lugP = null, BOL = null, bolP = null;
+let LUG = null, LUGK = {}, ZL = {}, lugP = null, BOL = null, BOCH = '', bolP = null;
 function cargarBoletines() {
-  if (!bolP) bolP = fetch('data/boletines.json').then((r) => r.json()).then((v) => { BOL = v.zonas; }).catch(() => { BOL = {}; });
+  if (!bolP) bolP = Promise.all([fetch('data/boletines.json').then((r) => r.json()), fetch('data/bocyl.json').then((r) => r.json()).catch(() => ({}))]).then(([v, h]) => { BOL = v.zonas; if (/^\d{4}-\d{2}-\d{2}$/.test(h.hasta)) BOCH = h.hasta; }).catch(() => { BOL = {}; });
   return bolP;
 }
 const bolUrl = (x) => (!x[2] ? x[4] : x[0] === 'BOE' ? 'https://www.boe.es/diario_boe/txt.php?id=' + encodeURIComponent(x[2]) : 'https://bocyl.jcyl.es/html/' + x[1].slice(0, 4) + '/' + x[1].slice(5, 7) + '/' + x[1].slice(8, 10) + '/html/' + encodeURIComponent(x[2]) + '.do');
 function bolHtml(items, titulo, conZona) {
-  if (!items.length) return `<h3 style="font-size:18px;margin:0">${titulo}</h3><p class="cap" style="margin:4px 0 0">No hemos encontrado ninguna disposición con el nombre de ${conZona ? 'estas zonas' : 'esta zona'} en el BOE (1960-1983) ni en el BOCyL (1983-2026).</p>`;
+  const leido = BOCH ? ` BOCyL leído hasta el ${fdate(BOCH)}.` : '';
+  if (!items.length) return `<h3 style="font-size:18px;margin:0">${titulo}</h3><p class="cap" style="margin:4px 0 0">No hemos encontrado ninguna disposición con el nombre de ${conZona ? 'estas zonas' : 'esta zona'} en el BOE (1953-1988) ni en el BOCyL (desde 1983).${leido}</p>`;
   const li = (x) => `<li><a href="${esc(bolUrl(x))}" target="_blank" rel="noopener"><span class="kind bol">${x[0]}</span> <span><strong>${fdate(x[1])}</strong> · ${esc(x[3])}</span>${conZona ? `<small>Zona: ${esc(x.z)}</small>` : ''}</a>${x[4] ? `<a class="pdf" href="${esc(x[4])}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</li>`;
   const prim = items.slice(0, 12), resto = items.slice(12);
   return `<h3 style="font-size:18px;margin:0">${titulo} <span style="font:13px 'Source Sans 3',sans-serif;color:var(--mute)">(${items.length})</span></h3>
     <ul class="bl">${prim.map(li).join('')}</ul>${resto.length ? `<details><summary>Ver las ${resto.length} restantes</summary><ul class="bl">${resto.map(li).join('')}</ul></details>` : ''}
-    <p class="cap" style="margin:6px 0 0">Encontradas porque el título de la disposición nombra la zona: comprueba que se refiere a ${conZona ? 'la zona indicada' : 'esta zona'}. No se enlazan las notificaciones a particulares.</p>`;
+    <p class="cap" style="margin:6px 0 0">Encontradas porque el título de la disposición nombra la zona: comprueba que se refiere a ${conZona ? 'la zona indicada' : 'esta zona'}. No se enlazan las notificaciones a particulares.${leido}</p>`;
 }
 const NIVC = { oficial: 'Oficial', plano: 'Plano', nombre: 'Deducido' };
 const NIVEL = { oficial: 'Confirmada en el BOE o el BOCyL', plano: 'Comprobada en los planos de la Junta', nombre: 'Deducida del nombre de la zona, sin confirmar' };
-let ANT = {};
+let ANT = {}, SINZ = []; // SINZ: municipios sin zonas; solo los usa el buscador
 /* Pueblo que un decreto cita como «término municipal de X»: fue municipio propio. */
 const antiguo = (codmun, nombre) => Object.entries(ANT).find(([, a]) => a.codmun === codmun && norm(a.nombre) === norm(nombre));
 const antTxt = (a, mun) => `fue municipio propio: el ${esc(a.boletin)} del ${fdate(a.fecha)} lo nombra como «${esc(a.texto)}». Hoy es un pueblo del municipio de ${esc(mun)}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Ver el ${esc(a.boletin)} ↗</a>`;
@@ -1052,6 +1056,7 @@ function cargarLugares() {
       });
     });
     ANT = v.antiguos || {};
+    SINZ = (v.sinZonas || []).map(([c, nombre]) => ({ k: 'm' + c, nombre, n: norm(nombre), tipo: 'm', codmun: c, municipio: nombre, prov: c.slice(0, 2), zs: [] }));
     LUG = Object.values(LUGK);
   }).catch(() => { LUG = []; });
   return lugP;
@@ -1344,7 +1349,7 @@ function printInforme(id) {
   const pl = curso.filter((z) => z.plazo && z.plazo >= t);
   const r = (v, d) => (v == null || !isFinite(v) ? '—' : fmtD(v, d));
   $('informe').innerHTML = `<h1>Concentración parcelaria en ${esc(S.pn[id])}</h1>
-    <div>${esc($('stamp').textContent)} · Informe generado el ${fdate(t)}</div>
+    <div>${$('stamp').innerHTML.replace('<br>', ' · ')} · Informe generado el ${fdate(t)}</div>
     <div class="ik"><div><b>${fmt(b.n)}</b>zonas</div><div><b>${fmt(b.curso)}</b>en curso</div><div><b>${fmt(b.fin)}</b>finalizadas</div><div><b>${pl.length}</b>con plazo abierto</div>
       <div><b>${fmt(Math.round(b.sup))}</b>hectáreas</div><div><b>${fmt(b.prop)}</b>propietarios</div><div><b>${fmt(b.parc)}</b>parcelas aportadas</div><div><b>${fmt(b.fincas)}</b>fincas resultantes</div></div>
     <h2>Zonas por fase</h2><table><thead><tr><th>Fase</th><th class="num">Zonas</th></tr></thead><tbody>${FC.map((l, k) => `<tr><td>${k + 1}. ${l}</td><td class="num">${fmt(b.ph[k])}</td></tr>`).join('')}</tbody></table>

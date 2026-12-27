@@ -725,6 +725,8 @@ def main():
         "niveles": ["oficial", "plano", "nombre"],
         "zonas": vinculos,
         "antiguos": antiguos,
+        # municipios sin ninguna zona: el buscador también los encuentra
+        "sinZonas": sorted([c, n] for c, n in municipios.items() if c not in {x["codmun"] for v in vinculos.values() for x in v}),
     }
     with open(SALIDA, "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, separators=(",", ":"))
