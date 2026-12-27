@@ -424,7 +424,7 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
     </div>
     <div class="card ancha scroll" tabindex="0" role="region" aria-label="Tabla por provincia"><h3>Todas las cifras por provincia</h3><p class="sub">Pulsa una cabecera para ordenar y una provincia para ver sus zonas.</p>
       <table class="t" id="ptabT"><thead><tr id="pthead"></tr></thead><tbody id="ptab"></tbody></table></div>
-    <div class="card scroll" tabindex="0" role="region" aria-label="Regadío por provincia"><h3>El regadío, por provincia</h3><p class="sub">Todo el regadío de cada provincia, esté o no en zonas concentradas.</p><div id="regT"><p>Cargando…</p></div><p class="note">Fuente: <a href="https://analisis.datosabiertos.jcyl.es/explore/dataset/superficies-de-cultivos-municipales/" target="_blank" rel="noopener">superficies de cultivos municipales</a>, Junta de Castilla y León (CC BY 4.0). «Cultivo regado»: parte de las tierras de cultivo que está en regadío. Entre 2011 y 2017 algunos municipios dan saltos bruscos que pueden ser revisiones de la estadística: la variación es orientativa.</p></div>
+    <div class="card scroll" tabindex="0" role="region" aria-label="Regadío por provincia"><h3>El regadío, por provincia</h3><p class="sub">Todo el regadío de cada provincia, esté o no en zonas concentradas.</p><div id="regT"><p>Cargando…</p></div><p class="note">Fuente: <a href="https://analisis.datosabiertos.jcyl.es/explore/dataset/superficies-de-cultivos-municipales/" target="_blank" rel="noopener">superficies de cultivos municipales</a>, Junta de Castilla y León (CC BY 4.0). «Cultivo regado»: parte de las tierras de cultivo que está en regadío. No se da la variación por años porque algunos municipios saltan de golpe, seguramente por revisiones de la estadística, y bastan para falsear el total de una provincia.</p></div>
     <div class="card"><h3>Concentraciones en curso donde más se riega</h3><p class="sub">Los diez municipios con más regadío que tienen alguna zona en curso. No significa que la zona sea de regadío.</p><ul class="zl" id="regL"></ul></div>
   </div>
 </div></section>
@@ -853,7 +853,7 @@ function cargarCambios() {
   if (!cambP) cambP = fetch('data/cambios.json').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((c) => { CAMB = c; }).catch(() => { CAMB = null; cambP = null; });
   return cambP;
 }
-const CAMN = { titulo: 'Nombre', fase: 'Fase', fecha: 'Fecha', doc: 'Documento', plazo: 'Fin de plazo', sup: 'Superficie', prop: 'Propietarios', parc: 'Parcelas', fincas: 'Fincas' };
+const CAMN = { titulo: 'Nombre', fase: 'Fase', fecha: 'Fecha de aprobación', doc: 'Documento', plazo: 'Fin de plazo', sup: 'Superficie', prop: 'Propietarios', parc: 'Parcelas', fincas: 'Fincas' };
 function cambioHtml(c) {
   if (c.t === 'nueva') return 'Zona nueva en el portal';
   if (c.t === 'retirada') return 'El portal ya no la publica';
@@ -865,9 +865,9 @@ function renderNovedades() {
     if (!CAMB) { $('novN').textContent = ''; $('nov').innerHTML = '<li>No se ha podido cargar el historial. Prueba a recargar la página.</li>'; return; }
     const g = new Map(); CAMB.cambios.forEach((c) => { const k = c.f + c.id; if (!g.has(k)) g.set(k, { f: c.f, id: c.id, l: [] }); g.get(k).l.push(c); });
     const a = [...g.values()].sort((x, y) => (x.f > y.f ? -1 : x.f < y.f ? 1 : 0)); let dia = '';
-    $('novN').textContent = `Se compara el portal con el día anterior desde el ${fdate(CAMB.desde)}. La fecha es la del día en que esta web detectó el cambio.`;
+    $('novN').textContent = `Se compara el portal con el día anterior desde el ${fdate(CAMB.desde)}. La fecha es la del día en que esta web detectó el cambio, que puede ser un avance de la zona o la corrección de un dato.`;
     $('nov').innerHTML = a.slice(0, novShown).map((x) => { const z = S.zs[byId[x.id]], q = x.l.find((c) => c.t === 'retirada'), h = x.f !== dia ? `<h4>${fdate(dia = x.f)}</h4>` : '';
-      return `<li>${h}${z ? zA(z) + ` <small>${esc(S.pn[z.prov])}</small>` : `<strong>${esc(nice(String(q ? q.de : 'Zona ' + x.id)))}</strong>`}<ul>${x.l.map((c) => `<li>${cambioHtml(c)}</li>`).join('')}</ul></li>`; }).join('') || '<li>Todavía no ha cambiado nada.</li>';
+      return `<li>${h}${z ? zA(z) + ` <small>${esc(S.pn[z.prov])}</small>${x.l.some((c) => c.t === 'fase') ? ' <span class="tag cur">Cambia de fase</span>' : ''}` : `<strong>${esc(nice(String(q ? q.de : 'Zona ' + x.id)))}</strong>`}<ul>${x.l.map((c) => `<li>${cambioHtml(c)}</li>`).join('')}</ul></li>`; }).join('') || '<li>Todavía no ha cambiado nada.</li>';
     $('novMore').hidden = a.length <= novShown;
   });
   cargarBoletines().then(() => {
@@ -893,7 +893,7 @@ function regHtml(cod, nombre) {
   // Un salto brusco de un año a otro suele venir de cómo se hizo la estadística, no del campo
   const salto = s.map((v, i) => i && v != null && s[i - 1] != null && Math.abs(v - s[i - 1]) >= 100 && Math.abs(v - s[i - 1]) >= .4 * Math.max(v, s[i - 1]) ? A[i] : 0).filter(Boolean);
   const partes = [[rep[0], 'tierras de cultivo'], [rep[1], 'prados'], [rep[2], 'arbolado'], [rep[3], 'otras superficies']].filter((x) => x[0]);
-  return `${tit}<p style="margin:0;font-size:17px"><strong>${fmt(hoy)} ha</strong> en ${A[u]}${cult && rep[0] ? `. Se riega el ${fmtD(rep[0] / cult * 100, rep[0] / cult < .1 ? 1 : 0)} % de sus tierras de cultivo` : ''}.${s[p] !== hoy ? ` En ${A[p]} eran ${fmt(s[p])} ha.` : ''}</p>
+  return `${tit}<p style="margin:0;font-size:17px"><strong>${fmt(hoy)} ha</strong> en ${A[u]}${cult && rep[0] ? `. Se riega el ${fmtD(rep[0] / cult * 100, rep[0] / cult < .1 ? 1 : 0)} % de sus tierras de cultivo` : ''}.${!salto.length && s[p] !== hoy ? ` En ${A[p]} eran ${fmt(s[p])} ha.` : ''}</p>
     <div class="rg" role="img" aria-label="Hectáreas de regadío de ${esc(nombre)} por año, de ${A[0]} a ${A[u]}. La tabla de debajo las detalla.">${s.map((v, i) => `<i${v == null ? ' class="nd"' : ''} style="height:${v == null ? 100 : v / mx * 100}%" data-tip="${A[i]}: ${v == null ? 'sin dato' : fmt(v) + ' ha'}"></i>`).join('')}</div><div class="rgx"><span>${A[0]}</span><span>${A[u]}</span></div>
     ${salto.length ? `<p class="cap" style="margin:6px 0 0"><strong>Ojo:</strong> la cifra da un salto brusco en ${salto.length > 1 ? salto.slice(0, -1).join(', ') + ' y ' + salto.at(-1) : salto[0]}. Puede deberse a una revisión de la estadística y no a un cambio real.</p>` : ''}
     ${partes.length > 1 ? `<p class="cap" style="margin:6px 0 0">En ${A[u]}: ${partes.map(([v, t]) => fmt(v) + ' ha de ' + t).join(', ')}.</p>` : ''}
@@ -905,10 +905,10 @@ function ponRegadio(cod, nombre) { // en la ficha de municipio
 function renderRegadio() { // en «Cifras»
   Promise.all([cargarRegadio(), cargarLugares()]).then(() => {
     if (!REG) { $('regT').innerHTML = '<p>No se han podido cargar los datos de regadío. Prueba a recargar la página.</p>'; return; }
-    const A = REG.anios, u = A.length - 1, P = {}, tot = [0, 0, 0, 0];
-    Object.entries(REG.municipios).forEach(([c, [s, rep, cult]]) => { const v = [s[0] || 0, s[u] || 0, rep[0], cult || 0], q = (P[c.slice(0, 2)] = P[c.slice(0, 2)] || [0, 0, 0, 0]); v.forEach((x, i) => { q[i] += x; tot[i] += x; }); });
-    const fila = (n, [a, b, r, c]) => { const d = (b / a - 1) * 100; return `<tr><th scope="row" style="font-weight:400;color:var(--ink);font-size:15px">${n}</th><td class="num">${fmt(b)}</td><td class="num">${d > 0 ? '+' : d < 0 ? '−' : ''}${fmtD(Math.abs(d), 1)} %</td><td class="num">${fmtD(r / c * 100, 1)} %</td></tr>`; };
-    $('regT').innerHTML = `<table class="t"><thead><tr><th>Provincia</th><th class="num">Hectáreas en ${A[u]}</th><th class="num">Desde ${A[0]}</th><th class="num">Cultivo regado</th></tr></thead><tbody>${Object.entries(P).sort((x, y) => y[1][1] - x[1][1]).map(([id, v]) => fila(esc(S.pn[id]), v)).join('')}${fila('<strong>Castilla y León</strong>', tot)}</tbody></table>`;
+    const A = REG.anios, u = A.length - 1, P = {}, tot = [0, 0, 0];
+    Object.entries(REG.municipios).forEach(([c, [s, rep, cult]]) => { const v = [s[u] || 0, rep[0], cult || 0], q = (P[c.slice(0, 2)] = P[c.slice(0, 2)] || [0, 0, 0]); v.forEach((x, i) => { q[i] += x; tot[i] += x; }); });
+    const fila = (n, [b, r, c]) => `<tr><th scope="row" style="font-weight:400;color:var(--ink);font-size:15px">${n}</th><td class="num">${fmt(b)}</td><td class="num">${fmtD(r / c * 100, 1)} %</td></tr>`;
+    $('regT').innerHTML = `<table class="t"><thead><tr><th>Provincia</th><th class="num">Hectáreas en ${A[u]}</th><th class="num">Cultivo regado</th></tr></thead><tbody>${Object.entries(P).sort((x, y) => y[1][0] - x[1][0]).map(([id, v]) => fila(esc(S.pn[id]), v)).join('')}${fila('<strong>Castilla y León</strong>', tot)}</tbody></table>`;
     const l = LUG.filter((x) => x.tipo === 'm' && REG.municipios[x.codmun]).map((x) => ({ x, ha: REG.municipios[x.codmun][0][u] || 0, n: x.zs.filter((q) => S.zs[q.i].fase < 9).length })).filter((q) => q.n && q.ha).sort((a, b) => b.ha - a.ha);
     $('regL').innerHTML = l.slice(0, 10).map(({ x, ha, n }) => `<li><a class="zrow" href="#lugar-${esc(x.k)}"><span><strong>${esc(x.nombre)}</strong> <small style="color:var(--mute)">${esc(S.pn[x.prov])} · ${n} en curso</small></span><span>${fmt(ha)} ha</span></a></li>`).join('');
   });
