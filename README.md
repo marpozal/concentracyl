@@ -13,7 +13,6 @@ Web de las zonas de concentración parcelaria de Castilla y León con los datos 
 - `data/bocyl.json`: hasta qué BOCyL se ha leído. Cada día `scripts/bocyl_diario.py` lee los sumarios nuevos, los guarda en `fuentes/boletines/bocyl-diario.csv` sin las disposiciones que nombran a personas y rehace los enlaces. Si un día falla, la web sale con los anteriores, GitHub avisa por correo y se reintenta al día siguiente.
 - `data/cambios.json`: qué ha cambiado cada día en el portal. Lo rellena `scripts/actualizar.py` y se ve en «Novedades».
 - `data/regadio.json`: hectáreas de regadío de cada municipio y año, generado por `scripts/regadio.py`. Lo lee también Balsas de Riego CyL: no cambies su nombre ni su formato.
-- `data/plazos.ics`: calendario con los plazos. No está en el repositorio: lo genera `scripts/calendario.py` al publicar.
 - `fuentes/revisiones.csv`: vínculos revisados a mano (nivel «plano» u «oficial», con su fuente y quién los revisó). Prevalecen sobre todo lo demás.
 - `fuentes/lecturas.csv`: zonas dudosas o sin municipio que se han leído una a una en su decreto, con lo que dice la fuente y su referencia. Prevalecen sobre el cruce automático y ceden ante `revisiones.csv`. Una zona con el municipio vacío queda sin vincular a propósito. Al ejecutar `scripts/vincular.py` sale un aviso si el título de una zona nombra un pueblo cercano que no tiene enlazado; la lista está en `fuentes/ngmep/informe.md`.
 - `scripts/anonimizar.py`: quita los nombres de persona de todo lo que se guarda en `fuentes/`. Los flujos lo ejecutan antes de guardar.

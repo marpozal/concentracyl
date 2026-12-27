@@ -176,8 +176,6 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
 .venc ul{list-style:none;margin:12px 0 0;padding:0}
 .venc a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:12px 0;border-top:1px solid var(--soft);color:var(--ink);text-decoration:none;font-size:15px}
 .venc a:hover{text-decoration:underline}.venc small{color:var(--mute);font-size:13px}.venc a>span{overflow-wrap:anywhere;font-weight:600}
-.pc{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.pc .pcard{width:100%;flex:1}
-.sus{border-top:1px solid var(--soft);padding-top:14px;margin:-14px 0 36px}.sus p{margin:0 0 10px;max-width:75ch}.sus div{display:flex;flex-wrap:wrap;gap:8px}
 .nov{margin:18px 0 0;padding:0;list-style:none}.nov>li{border-top:1px solid var(--soft);padding:12px 0}.nov h4{font:600 14px 'Source Sans 3',sans-serif;color:var(--mute);margin:20px 0 6px}.nov>li:first-child h4{margin-top:0}
 .nov small{font-size:13px;color:var(--mute)}.nov ul,.camb{margin:4px 0 0;padding:0;list-style:none;font-size:15px}.nov ul li,.camb li{padding:2px 0}.nov s,.camb s{color:var(--mute)}
 .rg{display:flex;align-items:flex-end;gap:3px;height:92px;margin:12px 0 0;border-bottom:1px solid var(--line)}.rg i{flex:1;background:var(--olive2);min-height:1px;border-radius:2px 2px 0 0}.rg i:last-child{background:var(--olive)}.rg i:hover{background:var(--amber)}.rg i.nd{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,transparent 3px 6px)}
@@ -388,7 +386,6 @@ body[data-v=mapa]{overflow:hidden}body[data-v=mapa] .pie{display:none}
   <h2>Plazos abiertos</h2>
   <p class="cap" style="margin:6px 0 0">Zonas donde hoy se pueden presentar alegaciones o recursos, según el portal. Confírmalo siempre en la ficha oficial.</p>
   <div class="plist" id="plist"><p>Cargando…</p></div>
-  <div class="sus" id="sus"><p><strong>Todos los plazos en tu calendario.</strong> Al suscribirte, los plazos nuevos o cambiados llegan solos, con un aviso tres días antes si tu calendario lo admite. Si el botón no hace nada, copia la dirección y pégala en «añadir calendario por URL».</p><div><a class="btn" id="susA" href="#plazos">Suscribirme</a><button class="btn" type="button" id="susC">Copiar la dirección</button></div></div>
   <div class="pl2"><div class="venc" id="venc"></div>
   <div><h3>Actualizadas recientemente</h3><p class="cap" id="recNote" style="margin:0"></p><ul class="recent" id="recent"></ul><div class="more" id="recMore" hidden><button type="button" class="btn" id="recBtn">Ver más</button></div></div></div>
 </div></section>
@@ -775,9 +772,6 @@ function initControls() {
   $('ls').addEventListener('pointerover', (e) => { const a = e.pointerType === 'mouse' && e.target.closest('a'); if (a && MM && MM.g && CAPA === 'mun') $('mm').querySelector('.mh').setAttribute('d', dDe(codsDe(byId[a.dataset.zid]))); });
   $('ls').addEventListener('pointerleave', () => { if (MM && MM.g) $('mm').querySelector('.mh').setAttribute('d', ''); });
   $('novBtn').addEventListener('click', () => { novShown += 60; renderNovedades(); });
-  document.addEventListener('click', (e) => { const b = e.target.closest('[data-cal]'); if (b) alCalendario(b.dataset.cal); });
-  const cal = new URL('data/plazos.ics', location.href.split(/[?#]/)[0]).href; $('susA').href = cal.replace(/^https?:/, 'webcal:');
-  $('susC').addEventListener('click', () => { const b = $('susC'), ok = () => { b.textContent = 'Copiada'; setTimeout(() => (b.textContent = 'Copiar la dirección'), 2500); }, no = () => { b.outerHTML = `<input readonly aria-label="Dirección del calendario" value="${esc(cal)}" style="flex:1;min-width:min(420px,100%);min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;font:inherit">`; $('sus').querySelector('input').select(); }; navigator.clipboard ? navigator.clipboard.writeText(cal).then(ok, no) : no(); });
   bindTips($('drawer'));
   $('recBtn').addEventListener('click', () => { S.recShown += 16; renderRecent(); });
   $('csv').addEventListener('click', downloadCSV);
@@ -839,7 +833,7 @@ function renderPlazos() {
   $('plist').innerHTML = ps.length ? ps.map((z) => { const d = daysTo(z.plazo);
     const cd = d <= 0 ? `<span class="cd urg hoy" aria-label="El plazo de esta zona acaba hoy"><small>Acaba</small><b>hoy</b></span>`
       : `<span class="cd${d <= 3 ? ' urg' : ''}" aria-label="Quedan ${d} ${d === 1 ? 'día' : 'días'} de plazo"><small>${d === 1 ? 'Queda' : 'Quedan'}</small><b>${d}</b><small>${d === 1 ? 'día' : 'días'}</small></span>`;
-    return `<div class="pc">${zA(z, `${cd}<span class="tx"><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])} · ${FC[z.fase]}</small><span class="pz">Plazo para <em>${DOCS[z.doc].toLowerCase()}</em><br>hasta el ${fdate(z.plazo)}</span></span>`, 'pcard')}${calBtn(z)}</div>`; }).join('')
+    return zA(z, `${cd}<span class="tx"><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])} · ${FC[z.fase]}</small><span class="pz">Plazo para <em>${DOCS[z.doc].toLowerCase()}</em><br>hasta el ${fdate(z.plazo)}</span></span>`, 'pcard'); }).join('')
     : '<p style="margin:0">Hoy no hay ningún plazo abierto según el portal.</p>';
   const t = today(), from = daysAgo(30);
   const v = S.zs.filter((z) => z.plazo && z.plazo < t && z.plazo >= from).sort((a, b) => (a.plazo > b.plazo ? -1 : 1));
@@ -853,23 +847,6 @@ function renderRecent() {
   $('recent').innerHTML = list.slice(0, S.recShown).map((z) => `<li>${zA(z, `<time datetime="${esc(z.act)}">${fdate(z.act)}</time><span><strong>${esc(z.titulo)}</strong><small>${esc(S.pn[z.prov])}</small></span><span class="tag ${tagCls(z)}">${FC[z.fase]}</span>`, '')}</li>`).join('');
   $('recMore').hidden = list.length <= S.recShown;
 }
-/* Plazos al calendario: uno suelto (.ics hecho aquí) o todos, con data/plazos.ics, que se genera al publicar */
-const calBtn = (z) => `<button class="lnk" type="button" data-cal="${esc(z.id)}" aria-label="Añadir al calendario el plazo de ${esc(z.titulo)}">Añadir al calendario</button>`;
-function icsDe(z) {
-  const t = (s) => s.replace(/[\\;,]/g, '\\$&').replace(/\n/g, '\\n'), f = (s) => s.replace(/-/g, ''), sig = new Date(z.plazo + 'T12:00:00'); sig.setDate(sig.getDate() + 1);
-  const url = location.origin + location.pathname + '#zona-' + z.id, enc = new TextEncoder();
-  const pliega = (l) => { const p = []; let a = ''; for (const c of l) { if (enc.encode(a + c).length > (p.length ? 74 : 75)) { p.push(a); a = ''; } a += c; } return [...p, a].join('\r\n '); };
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Concentra CyL//Plazos//ES', 'BEGIN:VEVENT', `UID:zona-${z.id}-${z.plazo}@concentracyl`, `DTSTAMP:${f(new Date().toISOString().slice(0, 19)).replace(/:/g, '')}Z`,
-    `DTSTART;VALUE=DATE:${f(z.plazo)}`, `DTEND;VALUE=DATE:${f(iso(sig))}`, `SUMMARY:${t(`Acaba el plazo (${DOCS[z.doc].toLowerCase()}): ${z.titulo}`)}`,
-    `DESCRIPTION:${t(`Fase: ${FC[z.fase]}.\nÚltimo día según el portal de datos abiertos de la Junta. Confírmalo en la ficha oficial.\n${url}`)}`, `URL:${url}`, 'TRANSP:TRANSPARENT',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${t('Quedan 3 días: ' + z.titulo)}`, 'TRIGGER:-P3D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].map(pliega).join('\r\n');
-}
-function alCalendario(id) {
-  const z = S.zs[byId[id]]; if (!z || !z.plazo) return;
-  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([icsDe(z)], { type: 'text/calendar;charset=utf-8' }));
-  a.href = u; a.download = 'plazo-' + z.n.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
-}
-
 /* Novedades: data/cambios.json, que rellena scripts/actualizar.py al comparar cada día con el anterior */
 let CAMB = null, cambP = null, novShown = 30;
 function cargarCambios() {
@@ -1089,7 +1066,7 @@ function openZone(i) {
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:14px"><strong>Fase ${z.fase + 1} de 10 · ${FC[z.fase]}</strong><span style="color:var(--mute)">${fdate(z.fecha)}</span></div>
       ${z.fase < 9 && z.y >= 1950 ? `<p class="since">En esta fase desde ${since(z.fecha)}, según la fecha del portal.</p>` : ''}
       <p style="margin:10px 0 0;font-size:15px;color:#4A463B">${FTXT[z.fase]}</p></div>
-    ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div><div class="noprint">${calBtn(z)}</div></div>` : ''}
+    ${f.d != null && f.d >= 0 ? `<div class="box"><div style="font-size:13px;color:var(--mute)">Plazo abierto: se puede presentar</div><div class="serif" style="font-size:22px;margin-top:2px">${DOCS[z.doc]}</div><div style="font-size:14px;margin-top:4px">${f.plazoTxt}</div></div>` : ''}
     <div id="zLug"></div>
     <div id="zCam"></div>
     <div id="zBol" class="noprint"></div>
