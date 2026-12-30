@@ -4,8 +4,10 @@
 Empareja por el nombre de la zona que da el título de cada disposición,
 «zona de X (Provincia)», con el título de la zona en el portal. Primero por
 nombre exacto; si no hay, sin «II», «secano», etc.; y si tampoco, sin el artículo
-(«ANTIGUA,LA» es «La Antigua»). Es un emparejamiento por
-nombre: probable, no comprobado.
+(«ANTIGUA,LA» es «La Antigua»). Las zonas de varios pueblos, que el portal suele
+abreviar («Báscones-Revilla-Collazos-Olea»), y los títulos con otra redacción se
+emparejan pueblo a pueblo, si las fechas son de la misma época. Es un
+emparejamiento por nombre: probable, no comprobado.
 """
 import csv, difflib, glob, json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +20,14 @@ PROV = {"avila": "05", "burgos": "09", "leon": "24", "palencia": "34", "salamanc
 ZONA = re.compile(r"zona (?:de concentracion parcelaria )?(?:de |del |denominada )?(.+?)\s*\((?:[^()]*[,\-] ?)?(" + "|".join(PROV) + r")\)")
 # Títulos que no dicen «zona»: «concentración parcelaria de Villardeciervos (Zamora)»
 SIN_ZONA = re.compile(r"concentracion parcelaria del? (?!(?:la |las )?zonas? )([^,;:()]{2,70}?)\s*\((" + "|".join(PROV) + r")\)")
+
+# Emparejamiento pueblo a pueblo: dónde empieza y dónde puede acabar la lista de nombres en el título
+INICIO = re.compile(r"\b(?:zonas?|parcelaria|modernizacion del regadio),? (?:de concentracion parcelaria )?(?:(?:de|del|denominada) |(?=regable ))[«\"]?")
+FIN = re.compile(r"\s*\(|[«»\"]|\. |,? (?:promovid|en (?:el|los) termino|en la provincia|en (?:" + "|".join(PROV) + r")\b|expte|sometid|anejo de|en la localidad|perteneciente al)|\.?$")
+VACIAS = {"de", "del", "la", "el", "los", "las", "zona", "su", "sus", "con", "anejo", "anejos", "agregado", "agregados", "barrio"}
+TIPOS = {"regable", "regadio", "secano", "monte"}  # «X (Secano)» no es «X»
+# Actos sobre alguien concreto: por este camino tampoco se enlazan
+PARTICULAR = re.compile(r"notificaci|\brecursos?\b|adjudica|licencia|suelo rustico")
 
 
 def sin_tildes(s):
@@ -39,6 +49,62 @@ def numeros(s):
     («Páramo Bajo Sector II» no es «Páramo Bajo Demarcación 6»)."""
     romanos = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6}
     return sorted(romanos.get(x) or int(x) for x in re.findall(r"\b(?:[iv]+|\d{1,2})\b", sin_tildes(s)) if x in romanos or x.isdigit())
+
+
+def pueblos(s):
+    """«Asturianos, Entrepeñas y Cerezal» → ([{asturianos}, {entrepeñas}, {cerezal}], tipos).
+    Cada pueblo, como lista de palabras sin artículos ni números."""
+    s = re.sub(r"\W*(?:de )?iniciativa privada\W*", " ", sin_tildes(s))
+    s = re.sub(r"\((?:" + "|".join(PROV) + r")\)", " ", s)
+    tipos = {w for w in re.findall(r"[a-z]+", s) if w in TIPOS}
+    out = []
+    for x in re.split(r"[,;/()\-–]|\b[ye]\b|\b(?:con|y) sus? (?:anejo|agregado)s?\b", s):
+        w = [p for p in re.findall(r"[a-z]+", x) if p not in VACIAS and p not in TIPOS and not re.fullmatch(r"[iv]+", p)]
+        if w:
+            out.append(w)
+    return out, tipos
+
+
+def mismos_pueblos(a, b):
+    """Los mismos pueblos, en cualquier orden. Uno puede estar abreviado («Báscones» es
+    «Báscones de Ojeda») si hay varios, pero la primera palabra tiene que ser la misma."""
+    if len(a) != len(b):
+        return False
+    if len(a) == 1:  # un solo nombre no se puede abreviar: «San Martín» no es «San Martín del Castañar»
+        return set(a[0]) == set(b[0])
+    libres = list(b)
+    for x in sorted(a, key=len, reverse=True):
+        iguales = [y for y in libres if x[0] == y[0] and (set(x) <= set(y) or set(y) <= set(x))]
+        if not iguales:
+            return False
+        libres.remove(max(iguales, key=lambda y: len(set(x) & set(y))))
+    return True
+
+
+def otra_epoca(fecha, zona):
+    """True si la disposición es de otra concentración de los mismos pueblos: más de 10 años
+    posterior a la última fecha de la zona, o más de 35 anterior."""
+    return bool(zona) and not -35 <= int(fecha[:4]) - int(zona[:4]) <= 10
+
+
+def por_pueblos(t, fecha, zonas):
+    """Zonas con los mismos pueblos que nombra el título t (sin tildes), diga o no «zona de»:
+    «zona regable del Bajo Carrión», «iniciativa privada de Mahide». zonas: provincia →
+    [(id, pueblos, tipos, números, fecha)]. Devuelve los id: más de uno es que hay duda."""
+    if "concentracion parcelaria" not in t or PARTICULAR.search(t):
+        return []
+    provs = set(re.findall(r"\((?:[^()]*[,\-] ?)?(" + "|".join(PROV) + r")\)", t)) or set(re.findall(r"\b(" + "|".join(PROV) + r")\b", t))
+    if len(provs) != 1:
+        return []
+    cerca = zonas.get(PROV[provs.pop()], [])
+    for m in INICIO.finditer(t):
+        for f in FIN.finditer(t, m.end()):
+            nombre = t[m.end():f.start()]
+            ps, tipos = pueblos(nombre)
+            ids = [i for i, zp, zt, zn, zf in cerca if zt == tipos and zn == numeros(nombre) and mismos_pueblos(zp, ps) and not otra_epoca(fecha, zf)]
+            if ids:
+                return ids
+    return []
 
 
 def citas_gazeta(d, c):
@@ -84,13 +150,16 @@ def citas_gazeta(d, c):
 def main():
     d = json.load(open(os.path.join(RAIZ, "data", "zonas.json"), encoding="utf-8"))
     c = {k: i for i, k in enumerate(d["cols"])}
-    exacto, limpio, sin_articulo, nums, nombres = {}, {}, {}, {}, {}
+    exacto, limpio, sin_articulo, nums, nombres, zonas_pueblos = {}, {}, {}, {}, {}, {}
     for z in d["zonas"]:
         p, t = z[c["prov"]], z[c["titulo"]]
         exacto.setdefault((p, norm(re.sub(r"\((?:" + "|".join(PROV) + r")\)", "", sin_tildes(t)))), []).append(z[c["id"]])
         limpio.setdefault((p, limpiar(t)), []).append(z[c["id"]])
         nums[z[c["id"]]] = numeros(t)
         nombres[z[c["id"]]] = clave(t)
+        ps, tipos = pueblos(t)
+        if ps:
+            zonas_pueblos.setdefault(p, []).append((z[c["id"]], ps, tipos, numeros(t), z[c["fecha"]]))
         sin_articulo.setdefault((p, clave(t), str(numeros(t))), []).append(z[c["id"]])
     out, vistos, personas, dudosos = {}, set(), 0, 0
     gazeta = citas_gazeta(d, c)
@@ -111,6 +180,7 @@ def main():
             estricto = not hallados  # sin la palabra «zona» solo vale si el nombre y el número son los mismos
             if estricto and "licencia" not in t:
                 hallados = SIN_ZONA.findall(t)
+            enlazada = False
             for nombre, p in hallados:
                 ids = exacto.get((PROV[p], norm(nombre)))
                 if not ids:
@@ -123,10 +193,20 @@ def main():
                 if estricto:
                     ids = [i for i in ids if numeros(nombre) == nums[i] and clave(nombre) == nombres[i]]
                 for zid in ids:
+                    enlazada = True
                     if (zid, r["id"]) in vistos:
                         continue
                     vistos.add((zid, r["id"]))
                     out.setdefault(zid, []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
+            if enlazada:
+                continue
+            ids = por_pueblos(t, r["fecha"], zonas_pueblos)
+            if len(ids) == 1:
+                if (ids[0], r["id"]) not in vistos:
+                    vistos.add((ids[0], r["id"]))
+                    out.setdefault(ids[0], []).append([r["boletin"], r["fecha"], r["id"], r["titulo"], r["pdf"]])
+            else:
+                dudosos += len(ids) > 1
     for v in out.values():
         v.sort(key=lambda x: x[1])
     json.dump({"nota": "Disposiciones del BOE (1953-1988) y del BOCyL (1983-2026) emparejadas por el nombre de la zona en su título. Sin comprobar.",

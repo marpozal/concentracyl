@@ -94,6 +94,11 @@ def main():
     with open(ESTADO, "w", encoding="utf-8") as f:
         json.dump({"hasta": ultimo.isoformat()}, f)
     print(f"BOCyL leído hasta el {ultimo}: {len(filas)} disposiciones nuevas, {ahora - antes:+d} enlaces")
+    with open(ENLACES, encoding="utf-8") as f:
+        enlazadas = {x[2] for v in json.load(f)["zonas"].values() for x in v}
+    for x in filas:  # no es un fallo: puede hablar de varias zonas o de una que aún no está en el portal
+        if x["id"] not in enlazadas:
+            print(f"::warning::Disposición nueva sin zona: {x['id']} · {x['titulo'][:200]}")
     if error:
         sys.exit("ERROR: " + error)
 
